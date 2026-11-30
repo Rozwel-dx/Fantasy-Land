@@ -1,272 +1,199 @@
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# runcpu   --action=build   --tune=base   --size=test   --config=host_cpu_bench.cfg   625.x264_s
-SPEC CPU(r) 2017 Benchmark Suites
-Copyright 1995-2017 Standard Performance Evaluation Corporation (SPEC)
+(base) [root@master-node host_cpu_bench]# ./run.sh run --scene speccpu --spec-root /home/s30027115/cpu2017 --size train --label arm-spec-2 --out arm-spec-2.json
+cmd: python speccpu.py --suite intspeed --size train --iters 3 --copies 1 --out arm-spec-2.json --label arm-spec-2 --root /home/s30027115/cpu2017
+[speccpu] found SPEC CPU 2017 at /home/s30027115/cpu2017
+[speccpu] runcpu suite=intspeed size=train iters=3 copies=1
+[speccpu] config /home/s30027115/cpu2017/config/host_cpu_bench.cfg (from Example-gcc-linux-aarch64.cfg, gcc_dir=/usr)
+[speccpu] + source /home/s30027115/cpu2017/shrc && runcpu --config=host_cpu_bench.cfg --action=run --tune=base --size=train --iterations=3 --noreportable --output_format=text,csv intspeed
+/home/s30027115/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#1) 657.xz_s train base mytest-64 threads:8 [2026-11-30 14:21:44]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/657.xz_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/657.xz_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#1) 998.specrand_is train base mytest-64 threads:8 [2026-11-30 14:22:14]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 600.perlbench_s train base mytest-64 threads:8 [2026-11-30 14:22:15]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/600.perlbench_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/600.perlbench_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 602.gcc_s train base mytest-64 threads:8 [2026-11-30 14:22:46]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/602.gcc_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/602.gcc_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 605.mcf_s train base mytest-64 threads:8 [2026-11-30 14:23:50]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/605.mcf_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/605.mcf_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 620.omnetpp_s train base mytest-64 threads:8 [2026-11-30 14:25:21]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/620.omnetpp_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/620.omnetpp_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 623.xalancbmk_s train base mytest-64 threads:8 [2026-11-30 14:26:53]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/623.xalancbmk_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/623.xalancbmk_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 625.x264_s train base mytest-64 threads:8 [2026-11-30 14:27:55]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/625.x264_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/625.x264_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 631.deepsjeng_s train base mytest-64 threads:8 [2026-11-30 14:28:21]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/631.deepsjeng_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/631.deepsjeng_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 641.leela_s train base mytest-64 threads:8 [2026-11-30 14:29:35]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/641.leela_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/641.leela_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 648.exchange2_s train base mytest-64 threads:8 [2026-11-30 14:31:04]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 657.xz_s train base mytest-64 threads:8 [2026-11-30 14:31:44]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/657.xz_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/657.xz_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 998.specrand_is train base mytest-64 threads:8 [2026-11-30 14:32:14]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#3) 600.perlbench_s train base mytest-64 threads:8 [2026-11-30 14:32:15]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/600.perlbench_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/600.perlbench_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#3) 602.gcc_s train base mytest-64 threads:8 [2026-11-30 14:32:46]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/602.gcc_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/602.gcc_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#3) 605.mcf_s train base mytest-64 threads:8 [2026-11-30 14:33:50]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/605.mcf_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/605.mcf_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#3) 620.omnetpp_s train base mytest-64 threads:8 [2026-11-30 14:35:22]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/620.omnetpp_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/620.omnetpp_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#3) 623.xalancbmk_s train base mytest-64 threads:8 [2026-11-30 14:36:58]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/623.xalancbmk_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/623.xalancbmk_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#3) 625.x264_s train base mytest-64 threads:8 [2026-11-30 14:38:00]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/625.x264_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/625.x264_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#3) 631.deepsjeng_s train base mytest-64 threads:8 [2026-11-30 14:38:25]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/631.deepsjeng_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/631.deepsjeng_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#3) 641.leela_s train base mytest-64 threads:8 [2026-11-30 14:39:43]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/641.leela_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/641.leela_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#3) 648.exchange2_s train base mytest-64 threads:8 [2026-11-30 14:41:13]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#3) 657.xz_s train base mytest-64 threads:8 [2026-11-30 14:41:53]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/657.xz_s/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/657.xz_s/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#3) 998.specrand_is train base mytest-64 threads:8 [2026-11-30 14:42:24]
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-64.0000 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-64.0000 -f compare.cmd -E -e compare.err -o compare.stdout
+Success: 3x600.perlbench_s 3x602.gcc_s 3x605.mcf_s 3x620.omnetpp_s 3x623.xalancbmk_s 3x625.x264_s 3x631.deepsjeng_s 3x641.leela_s 3x648.exchange2_s 3x657.xz_s 3x998.specrand_is
+Producing Raw Reports
+ label: mytest-64
+  workload: train
+   metric: SPECspeed2017_int_base
+    format: raw -> /home/s30027115/cpu2017/result/CPU2017.005.intspeed.train.rsf
+Parsing flags for 600.perlbench_s base: done
+Parsing flags for 602.gcc_s base: done
+Parsing flags for 605.mcf_s base: done
+Parsing flags for 620.omnetpp_s base: done
+Parsing flags for 623.xalancbmk_s base: done
+Parsing flags for 625.x264_s base: done
+Parsing flags for 631.deepsjeng_s base: done
+Parsing flags for 641.leela_s base: done
+Parsing flags for 648.exchange2_s base: done
+Parsing flags for 657.xz_s base: done
+Doing flag reduction: done
+    format: CSV -> /home/s30027115/cpu2017/result/CPU2017.005.intspeed.train.csv
+    format: Text -> /home/s30027115/cpu2017/result/CPU2017.005.intspeed.train.txt
+The log for this run is in /home/s30027115/cpu2017/result/CPU2017.005.log
 
-runcpu v5825
-Using 'linux-x86_64' tools
-Reading file manifests... read 32271 entries from 2 files in 0.08s (395710 files/s)
-Loading runcpu modules.................
-Locating benchmarks...found 47 benchmarks in 53 benchsets.
-Reading config file '/home/sq/cpu2017/config/host_cpu_bench.cfg'
-1 configuration selected:
+runcpu finished at 2026-11-30 14:42:34; 2164 total seconds elapsed
+[speccpu] wrote arm-spec-2.json
+result scene=speccpu kind=spec step=1 skipped=1 spec_score=0.0 spec_metric=SPECspeed2017_int_base seconds=2164.442 size=train suite=intspeed
+(base) [root@master-node host_cpu_bench]# ./run.sh report arm-spec-2.json
+指标详解（初次使用先看这个）
+  对比只拿带 [成绩] 的项排名；[解释] 用来说明为什么快/慢，不进总分。
 
-Action   Benchmarks
-------   ----------------------------------------------------------------------
-build    625.x264_s
--------------------------------------------------------------------------------
+  [成绩] rate_mbs
+      含义: 完成速率：bytes_in / 墙钟秒数，单位 MB/s（按 1e6 字节）。
+      怎么用: 同场景同 shape 下越大越好。打分只用这一项（没有则用 1/seconds）。
+      注意: 不是频率，也不是 IPC×Hz。时间里已经包含快慢，不要再乘主频。
 
-Setting up environment for running 625.x264_s...
-Starting runcpu for 625.x264_s...
-Running "specperl /home/sq/cpu2017/bin/sysinfo" to gather system information.
-sysinfo: r5974 of 2018-05-19 (9bcde8f2999c33d61f64985e45859ea9)
-sysinfo: Getting system information for Linux...
-sysinfo: ...getting CPU info
-sysinfo: ...getting info from numactl
-sysinfo: ...getting memory info
-sysinfo: ...getting OS info
-sysinfo: ...getting CPU vulnerability status from the kernel
-sysinfo: ...getting disk info
-sysinfo: ...trying to get DIMM info from dmidecode
-Retrieving flags file (/home/sq/cpu2017/config/flags/gcc.xml)...
-Benchmarks selected: 625.x264_s
-Compiling Binaries
-  Building 625.x264_s base mytest-m64: (build_base_mytest-m64.0000) [2026-11-26 07:18:57]
-specmake --output-sync -j208 clean TARGET=imagevalidate_625
-specmake --output-sync -j208 clean TARGET=ldecod_s
-specmake --output-sync -j208 clean TARGET=x264_s
-specmake --output-sync -j208 build TARGET=imagevalidate_625
-/usr/bin/gcc     -std=c99   -m64 -c -o image_validator/ImageValidator.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  image_validator/ImageValidator.c
-image_validator/ImageValidator.c: In function 'read_tga_file':
-image_validator/ImageValidator.c:662:9: warning: ignoring return value of 'fread' declared with attribute 'warn_unused_result' [-Wunused-result]
-  662 |         fread(tmprawdata, 2, 1, stream);             \
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-image_validator/ImageValidator.c:715:5: note: in expansion of macro 'read_le16'
-  715 |     read_le16(fin, tga->colormaporigin);
-      |     ^~~~~~~~~
-image_validator/ImageValidator.c:662:9: warning: ignoring return value of 'fread' declared with attribute 'warn_unused_result' [-Wunused-result]
-  662 |         fread(tmprawdata, 2, 1, stream);             \
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-image_validator/ImageValidator.c:716:5: note: in expansion of macro 'read_le16'
-  716 |     read_le16(fin, tga->colormaplength);
-      |     ^~~~~~~~~
-image_validator/ImageValidator.c:662:9: warning: ignoring return value of 'fread' declared with attribute 'warn_unused_result' [-Wunused-result]
-  662 |         fread(tmprawdata, 2, 1, stream);             \
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-image_validator/ImageValidator.c:718:5: note: in expansion of macro 'read_le16'
-  718 |     read_le16(fin, tga->x_origin);
-      |     ^~~~~~~~~
-image_validator/ImageValidator.c:662:9: warning: ignoring return value of 'fread' declared with attribute 'warn_unused_result' [-Wunused-result]
-  662 |         fread(tmprawdata, 2, 1, stream);             \
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-image_validator/ImageValidator.c:719:5: note: in expansion of macro 'read_le16'
-  719 |     read_le16(fin, tga->y_origin);
-      |     ^~~~~~~~~
-image_validator/ImageValidator.c:662:9: warning: ignoring return value of 'fread' declared with attribute 'warn_unused_result' [-Wunused-result]
-  662 |         fread(tmprawdata, 2, 1, stream);             \
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-image_validator/ImageValidator.c:720:5: note: in expansion of macro 'read_le16'
-  720 |     read_le16(fin, tga->width);
-      |     ^~~~~~~~~
-image_validator/ImageValidator.c:662:9: warning: ignoring return value of 'fread' declared with attribute 'warn_unused_result' [-Wunused-result]
-  662 |         fread(tmprawdata, 2, 1, stream);             \
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-image_validator/ImageValidator.c:721:5: note: in expansion of macro 'read_le16'
-  721 |     read_le16(fin, tga->height);
-      |     ^~~~~~~~~
-image_validator/ImageValidator.c:728:9: warning: ignoring return value of 'fread' declared with attribute 'warn_unused_result' [-Wunused-result]
-  728 |         fread(tga->image_id, tga->idlength, 1, fin);
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-image_validator/ImageValidator.c:662:9: warning: ignoring return value of 'fread' declared with attribute 'warn_unused_result' [-Wunused-result]
-  662 |         fread(tmprawdata, 2, 1, stream);             \
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-image_validator/ImageValidator.c:672:9: note: in expansion of macro 'read_le16'
-  672 |         read_le16(stream, tmpmap);            \
-      |         ^~~~~~~~~
-image_validator/ImageValidator.c:684:13: note: in expansion of macro 'read_16bit_pixel'
-  684 |             read_16bit_pixel(stream, dest);         \
-      |             ^~~~~~~~~~~~~~~~
-image_validator/ImageValidator.c:736:13: note: in expansion of macro 'read_pixel'
-  736 |             read_pixel(fin, tga->colormapdata[i], tga->colormapdepth);
-      |             ^~~~~~~~~~
-image_validator/ImageValidator.c:662:9: warning: ignoring return value of 'fread' declared with attribute 'warn_unused_result' [-Wunused-result]
-  662 |         fread(tmprawdata, 2, 1, stream);             \
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-image_validator/ImageValidator.c:672:9: note: in expansion of macro 'read_le16'
-  672 |         read_le16(stream, tmpmap);            \
-      |         ^~~~~~~~~
-image_validator/ImageValidator.c:684:13: note: in expansion of macro 'read_16bit_pixel'
-  684 |             read_16bit_pixel(stream, dest);         \
-      |             ^~~~~~~~~~~~~~~~
-image_validator/ImageValidator.c:747:13: note: in expansion of macro 'read_pixel'
-  747 |             read_pixel(fin, tga->imagedata[h][w], tga->bitsperpixel);
-      |             ^~~~~~~~~~
-/usr/bin/gcc     -std=c99   -m64      -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize        -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline image_validator/ImageValidator.o             -lm         -o imagevalidate_625
-specmake --output-sync -j208 options TARGET=imagevalidate_625
-COMP: "/usr/bin/gcc     -std=c99   -m64 -c -o options.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  <source>"
-C: CC="/usr/bin/gcc     -std=c99   -m64"
-C: COBJOPT="-c -o options"
-P: CPUFLAGS="-DSPEC -DNDEBUG"
-P: BENCH_FLAGS="-Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678"
-P: BENCH_CFLAGS=""
-O: OPTIMIZE="-g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize"
-O: COPTIMIZE=""
-P: PORTABILITY=""
-P: CPORTABILITY=""
-O: EXTRA_CFLAGS=""
-O: EXTRA_OPTIMIZE="-fopenmp -DSPEC_OPENMP"
-O: EXTRA_COPTIMIZE="-fno-strict-aliasing -fgnu89-inline"
-P: EXTRA_PORTABILITY="-DSPEC_LP64"
-P: EXTRA_CPORTABILITY=""
-LINK: "/usr/bin/gcc     -std=c99   -m64      -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize        -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline <objects>   -lm         -o options  "
-C: LD="/usr/bin/gcc     -std=c99   -m64"
-O: OPTIMIZE="-g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize"
-O: EXTRA_OPTIMIZE="-fopenmp -DSPEC_OPENMP"
-O: EXTRA_COPTIMIZE="-fno-strict-aliasing -fgnu89-inline"
-C: MATH_LIBS="-lm"
-C: LDOUT="-o options"
-specmake --output-sync -j208 compiler-version TARGET=imagevalidate_625
- CC_VERSION_OPTION:
-Using built-in specs.
-COLLECT_GCC=/usr/bin/gcc
-COLLECT_LTO_WRAPPER=/usr/lib/gcc/x86_64-linux-gnu/11/lto-wrapper
-OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa
-OFFLOAD_TARGET_DEFAULT=1
-Target: x86_64-linux-gnu
-Configured with: ../src/configure -v --with-pkgversion='Ubuntu 11.4.0-1ubuntu1~22.04' --with-bugurl=file:///usr/share/doc/gcc-11/README.Bugs --enable-languages=c,ada,c++,go,brig,d,fortran,objc,obj-c++,m2 --prefix=/usr --with-gcc-major-version-only --program-suffix=-11 --program-prefix=x86_64-linux-gnu- --enable-shared --enable-linker-build-id --libexecdir=/usr/lib --without-included-gettext --enable-threads=posix --libdir=/usr/lib --enable-nls --enable-bootstrap --enable-clocale=gnu --enable-libstdcxx-debug --enable-libstdcxx-time=yes --with-default-libstdcxx-abi=new --enable-gnu-unique-object --disable-vtable-verify --enable-plugin --enable-default-pie --with-system-zlib --enable-libphobos-checking=release --with-target-system-zlib=auto --enable-objc-gc=auto --enable-multiarch --disable-werror --enable-cet --with-arch-32=i686 --with-abi=m64 --with-multilib-list=m32,m64,mx32 --enable-multilib --with-tune=generic --enable-offload-targets=nvptx-none=/build/gcc-11-XeT9lY/gcc-11-11.4.0/debian/tmp-nvptx/usr,am
-dgcn-amdhsa=/build/gcc-11-XeT9lY/gcc-11-11.4.0/debian/tmp-gcn/usr --without-cuda-driver --enable-checking=release --build=x86_64-linux-gnu --host=x86_64-linux-gnu --target=x86_64-linux-gnu --with-build-config=bootstrap-lto-lean --enable-link-serialization=2
-Thread model: posix
-Supported LTO compression algorithms: zlib zstd
-gcc version 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04)
-specmake --output-sync -j208 build TARGET=ldecod_s
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/leaky_bucket.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/leaky_bucket.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/filehandle.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/filehandle.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/intra4x4_pred.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/intra4x4_pred.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/nalucommon.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/nalucommon.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/nal.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/nal.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/win32.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/win32.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/errorconcealment.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/errorconcealment.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/intra16x16_pred.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/intra16x16_pred.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/blk_prediction.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/blk_prediction.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/intra8x8_pred.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/intra8x8_pred.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/decoder_test.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/decoder_test.c
-ldecod_src/decoder_test.c: In function 'WriteOneFrame':
-ldecod_src/decoder_test.c:134:11: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
-  134 |           write(hFileOutput, pbBuf+i*iStride, iWidth);
-      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-ldecod_src/decoder_test.c:141:11: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
-  141 |           write(hFileOutput, pbBuf+i*iStrideUV, iWidthUV);
-      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-ldecod_src/decoder_test.c:145:11: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
-  145 |           write(hFileOutput, pbBuf+i*iStrideUV, iWidthUV);
-      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-ldecod_src/decoder_test.c:160:13: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
-  160 |             write(hFileOutput, pbBuf+i*iStride, iWidth);
-      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-ldecod_src/decoder_test.c:168:13: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
-  168 |             write(hFileOutput, pbBuf+i*iStrideUV, iWidthUV);
-      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-ldecod_src/decoder_test.c:172:13: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
-  172 |             write(hFileOutput, pbBuf+i*iStrideUV, iWidthUV);
-      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/io_raw.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/io_raw.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/nalu.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/nalu.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/transform8x8.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/transform8x8.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/rtp.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/rtp.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/biaridecod.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/biaridecod.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/configfile.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/configfile.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/img_io.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/img_io.c
-In file included from /usr/include/string.h:535,
-                 from ldecod_src/inc/global.h:31,
-                 from ldecod_src/img_io.c:15:
-In function 'strncat',
-    inlined from 'OpenFrameFile' at ldecod_src/img_io.c:241:3:
-/usr/include/x86_64-linux-gnu/bits/string_fortified.h:138:10: warning: '__builtin___strncat_chk' specified bound depends on the length of the source argument [-Wstringop-overflow=]
-  138 |   return __builtin___strncat_chk (__dest, __src, __len,
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  139 |                                   __glibc_objsize (__dest));
-      |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~
-ldecod_src/img_io.c: In function 'OpenFrameFile':
-ldecod_src/img_io.c:241:3: note: length computed here
-  241 |   strncat(infile, input_file->ftail, strlen(input_file->ftail));
-      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/annexb.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/annexb.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/config_common.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/config_common.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/erc_api.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/erc_api.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/parsetcommon.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/parsetcommon.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/mb_access.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/mb_access.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/mv_prediction.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/mv_prediction.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/loopFilter.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/loopFilter.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/context_ini.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/context_ini.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/fmo.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/fmo.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/intra16x16_pred_normal.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/intra16x16_pred_normal.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/quant.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/quant.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/img_process.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/img_process.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/transform.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/transform.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/intra16x16_pred_mbaff.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/intra16x16_pred_mbaff.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/input.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/input.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/intra4x4_pred_normal.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/intra4x4_pred_normal.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/output.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/output.c
-ldecod_src/output.c: In function 'write_out_picture.constprop':
-ldecod_src/output.c:561:38: warning: '_ViewId' directive writing 7 bytes into a region of size between 1 and 255 [-Wformat-overflow=]
-  561 |         sprintf(out_ViewFileName, "%s_ViewId%04d.yuv", chBuf, p->view_id);
-      |                                      ^~~~~~~
-ldecod_src/output.c:561:35: note: directive argument in the range [0, 2147483647]
-  561 |         sprintf(out_ViewFileName, "%s_ViewId%04d.yuv", chBuf, p->view_id);
-      |                                   ^~~~~~~~~~~~~~~~~~~
-In file included from /usr/include/stdio.h:894,
-                 from ldecod_src/inc/win32.h:19,
-                 from ldecod_src/inc/global.h:37,
-                 from ldecod_src/output.c:21:
-/usr/include/x86_64-linux-gnu/bits/stdio2.h:38:10: note: '__builtin___sprintf_chk' output between 16 and 276 bytes into a destination of size 255
-   38 |   return __builtin___sprintf_chk (__s, __USE_FORTIFY_LEVEL - 1,
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   39 |                                   __glibc_objsize (__s), __fmt,
-      |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   40 |                                   __va_arg_pack ());
-      |                                   ~~~~~~~~~~~~~~~~~
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/header.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/header.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/intra4x4_pred_mbaff.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/intra4x4_pred_mbaff.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/ldecod.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/ldecod.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/mc_direct.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/mc_direct.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/sei.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/sei.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/loop_filter_mbaff.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/loop_filter_mbaff.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/vlc.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/vlc.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/loop_filter_normal.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/loop_filter_normal.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/mbuffer_mvc.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/mbuffer_mvc.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/intra_chroma_pred.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/intra_chroma_pred.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/mb_prediction.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/mb_prediction.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/parset.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/parset.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/cabac.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/cabac.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/erc_do_i.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/erc_do_i.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/image.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/image.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/io_tiff.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/io_tiff.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/block.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/block.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/erc_do_p.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/erc_do_p.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/intra8x8_pred_normal.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/intra8x8_pred_normal.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/mc_prediction.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/mc_prediction.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/intra8x8_pred_mbaff.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/intra8x8_pred_mbaff.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/memalloc.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/memalloc.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/mbuffer.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/mbuffer.c
-/usr/bin/gcc     -std=c99   -m64 -c -o ldecod_src/macroblock.o -DSPEC -DNDEBUG -Ildecod_src/inc -Ix264_src -Ix264_src/extras -Ix264_src/common -DSPEC_AUTO_BYTEORDER=0x12345678  -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize           -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline   -DSPEC_LP64  ldecod_src/macroblock.c
-/usr/bin/gcc     -std=c99   -m64      -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize        -fopenmp -DSPEC_OPENMP -fno-strict-aliasing -fgnu89-inline ldecod_src/nal.o ldecod_src/mbuffer_mvc.o ldecod_src/image.o ldecod_src/mb_access.o ldecod_src/memalloc.o ldecod_src/mc_prediction.o ldecod_src/mb_prediction.o ldecod_src/intra4x4_pred_mbaff.o ldecod_src/loop_filter_mbaff.o ldecod_src/context_ini.o ldecod_src/configfile.o ldecod_src/cabac.o ldecod_src/sei.o ldecod_src/leaky_bucket.o ldecod_src/filehandle.o ldecod_src/errorconcealment.o ldecod_src/decoder_test.o ldecod_src/img_process.o ldecod_src/mv_prediction.o ldecod_src/fmo.o ldecod_src/output.o ldecod_src/mc_direct.o ldecod_src/rtp.o ldecod_src/nalucommon.o ldecod_src/config_common.o ldecod_src/intra_chroma_pred.o ldecod_src/transform8x8.o ldecod_src/blk_prediction.o ldecod_src/intra8x8_pred_mbaff.o ldecod_src/erc_do_i.o ldecod_src/io_tiff.o ldecod_src/mbuffer.o ldecod_src/block.o ldecod_src/intra4x4_pred.o ldecod_src/tran
-sform.o ldecod_src/annexb.o ldecod_src/ldecod.o ldecod_src/macroblock.o ldecod_src/vlc.o ldecod_src/parset.o ldecod_src/loop_filter_normal.o ldecod_src/parsetcommon.o ldecod_src/erc_do_p.o ldecod_src/loopFilter.o ldecod_src/intra16x16_pred_mbaff.o ldecod_src/intra4x4_pred_normal.o ldecod_src/intra16x16_pred_normal.o ldecod_src/win32.o ldecod_src/intra16x16_pred.o ldecod_src/intra8x8_pred_normal.o ldecod_src/io_raw.o ldecod_src/img_io.o ldecod_src/nalu.o ldecod_src/quant.o ldecod_src/intra8x8_pred.o ldecod_src/erc_api.o ldecod_src/header.o ldecod_src/biaridecod.o ldecod_src/input.o             -lm         -o ldecod_s
-/usr/bin/ld: ldecod_src/decoder_test.o:/home/sq/cpu2017/benchspec/CPU/625.x264_s/build/build_base_mytest-m64.0000/ldecod_src/inc/configfile.h:21: multiple definition of `cfgparams'; ldecod_src/configfile.o:/home/sq/cpu2017/benchspec/CPU/625.x264_s/build/build_base_mytest-m64.0000/ldecod_src/inc/configfile.h:21: first defined here
-/usr/bin/ld: ldecod_src/config_common.o:/home/sq/cpu2017/benchspec/CPU/625.x264_s/build/build_base_mytest-m64.0000/ldecod_src/inc/configfile.h:21: multiple definition of `cfgparams'; ldecod_src/configfile.o:/home/sq/cpu2017/benchspec/CPU/625.x264_s/build/build_base_mytest-m64.0000/ldecod_src/inc/configfile.h:21: first defined here
-collect2: error: ld returned 1 exit status
-specmake: *** [/home/sq/cpu2017/benchspec/Makefile.defaults:337: ldecod_s] Error 1
-Error with make.ldecod_s 'specmake --output-sync -j208 build TARGET=ldecod_s':
-  ----------------------------------------------------------------------------
-  Please review this file:
-    "/home/sq/cpu2017/benchspec/CPU/625.x264_s/build/build_base_mytest-m64.0000/make.ldecod_s.out"
-  ----------------------------------------------------------------------------
-  Command returned exit code 2
-  Error with make!
-*** Error building 625.x264_s base
+  [成绩] seconds
+      含义: 做完固定 iters 的墙钟时间（CLOCK_MONOTONIC）。
+      怎么用: 同工作量下越小越好，和 rate_mbs 互为倒数关系。
+      注意: 不要把不同 iters/shape 的 seconds 直接比。
 
-Build successes for intspeed: None
-Build errors for intspeed: 625.x264_s(base; CE)
+  [成绩] points
+      含义: 这次对比里的相对分 = 100 × 本机 rate / 本轮最高 rate。
+      怎么用: 100 分是本轮该场景最快的 CPU，不是绝对满分。「单核分」= kind=cpu 且 cpu_util>=0.2 的几何平均；「多核分」= kind=mt 且 cpu_util>=1.0 的几何平均。
+      注意: 换一组对比对象，分数会变。copy/launch/operator 不进 CPU 总分。
 
-Build Complete
-The log for this run is in /home/sq/cpu2017/result/CPU2017.006.log
+  [成绩] bytes_in
+      含义: 计时窗口里处理的输入字节数（所有 iters 合计）。
+      怎么用: rate_mbs = bytes_in / 1e6 / seconds。两边必须同一份工作量。
+      注意: 不是 DRAM 峰值带宽，也不是 PCIe 带宽。
 
-runcpu finished at 2026-11-26 07:19:01; 5 total seconds elapsed
+  [成绩] units_s / unit_name
+      含义: 业务单位速率：samples/s、tokens/s、batches/s、inits/s。
+      怎么用: 和 rate_mbs 同源（同一段墙钟）。看吞吐时用这个更直观。
+      注意: 不要把 tokens/s 和 samples/s 混成一个数。
+
+  [门槛] cpu_util
+      含义: 进程 CPU 时间 / 墙钟。接近 1 表示核在干活。
+      怎么用: <0.2 时多半在等设备/IO，这一行不要当 CPU 算力分。
+      注意: 高占用只说明没在睡，不说明算得快。
+
+  [解释] ipc
+      含义: instructions / cycles，每个时钟周期完成多少条指令。
+      怎么用: 同场景、相近 ISA 下可参考：更高通常表示 stall 更少。跨 x86/ARM 不能当总分。
+      注意: 没有全局标准值。preprocess 这类 transpose 常见 0.3–0.8；查表型 tokenize 可以更高。频率更高时内存型负载 IPC 往往更低。
+
+  [解释] miss_rate
+      含义: cache-misses / cache-references。
+      怎么用: 同场景下更高说明更多访问落到更外层缓存或 DRAM。
+      注意: 不同 CPU 的缓存容量不同，绝对值不能跨机当标准线。
+
+  [解释] mhz
+      含义: 实测频率 = cycles / CPU 时间 / 1e6，不是规格书主频。
+      怎么用: 对比时若明显低于对方且成绩差，先看有没有降频。
+      注意: 不要用规格书 GHz 去乘 IPC。访存型负载常常吃不满 turbo。
+
+  [门槛] idle_check.busy_pct
+      含义: 压测前 1 秒内，绑定核上非 idle 时间占比（user/system/irq 等，不含 iowait）。
+      怎么用: 默认阈值 5%。超过会告警（可 --fail-if-busy 直接退出）。说明这颗核上已有其它任务，rate_mbs/IPC 会偏。
+      注意: 1% 过严：定时器、ksoftirqd 常超过 1%。空闲机 2–4% 也常见，故默认 5%。
+
+  [解释] pmu
+      含义: 硬件计数是否采到：ok / multiplexed / unavailable。
+      怎么用: unavailable 时仍可按 rate_mbs 打分，只是没有 IPC/miss/mhz。
+      注意: multiplexed 表示计数器被分时，IPC 精度下降。
+
+  [门槛] kind
+      含义: 场景类别：spec / cpu / mt / torch / copy / launch / operator。
+      怎么用: 单核场景 kind=cpu 进「单核 CPU 分」，多核场景 kind=mt（agent）进「多核分」，两者分开几何平均。kind=torch 是 torch eager 参照，不进任何总分。spec 是步骤 1 基线单独对比；copy/launch/operator 也按场景单独对比。
+      注意: 不要把 SPEC 分数、预处理 MB/s、下发 us、以及单核/多核分合成一个数。
+
+  [门槛] step
+      含义: 规划步骤：1 speccpu，2 dataloader，3 拷贝，4 预处理/下发/完整算子，5 tokenize。
+      怎么用: 和 kind 一起看覆盖范围。
+      注意: 不要按 step 把不同 kind 合成一个总分。
+
+  [成绩] spec_score
+      含义: SPEC CPU 2017 套件分（如 SPECspeed2017_int_base）。没有官方 metric 时退回 1/seconds。
+      怎么用: 同 suite、同 size 下越大越好。kind=spec 用它打相对分，不进 CPU 总分。
+      注意: train 不是 SPEC 官方发表分（对外发表要用 ref）；内部 x86/ARM 对比用 train 就够。不要和 rate_mbs 混用。
+
+  [门槛] checksum
+      含义: 防止编译器把循环优化掉的校验和。
+      怎么用: 同场景同 shape 两边必须一致，否则工作量变了不能比。
+      注意: 不是正确性测试套件，只保证两边跑的是同一条路径。
+
+  [门槛] device_check
+      含义: 插卡场景开跑前的空闲卡检查：backend、device_id、util/进程/显存摘要。
+      怎么用: 必须有空闲卡才执行 h2d/d2h/launch/operator。空闲 = 计算占用<5%、无 compute 进程、已用显存<容量的10%。GPU 用 nvidia-smi 或 xpu-smi，NPU 用 npu-smi。失败退出码 4，不跑这些场景。
+      注意: 显存剩余够用不算空闲。忙卡上的拷贝/下发会偏，本工具直接拒绝。
+
+报告  label=arm-spec-2  host=master-node  machine=aarch64
+  本命令只解读一份结果，不打相对分。多机对比请用: ./run.sh compare a.json b.json
+
+  idle_check  arm-spec-2  cpu=all busy_pct=0.66 threshold=5.0
+  spec_check  arm-spec-2  installed=True action=found root=/home/s30027115/cpu2017
+
+scene=speccpu kind=spec shape=1x0x0x0 iters=3
+  arm-spec-2: skipped (invalid run: 'reportable' flag not set during run; Input set must be 'refspeed' for a valid run (set to 'train' for this run); Unknown flags were used! See; https://www.spec.org/cpu2017/Docs/runcpu.html#flagsurl; for information about how to get rid of this error.; 'reportable' flag not set during run; Input set must be 'refspeed' for a valid run (set to 'train' for this run); Unknown flags were used! See; https://www.spec.org/cpu2017/Docs/runcpu.html#flagsurl; for information about how to get rid of this error.)
+  点评: 该场景未跑：invalid run: 'reportable' flag not set during run; Input set must be 'refspeed' for a valid run (set to 'train' for this run); Unknown flags were used! See; https://www.spec.org/cpu2017/Docs/runcpu.html#flagsurl; for information about how to get rid of this error.; 'reportable' flag not set during run; Input set must be 'refspeed' for a valid run (set to 'train' for this run); Unknown flags were used! See; https://www.spec.org/cpu2017/Docs/runcpu.html#flagsurl; for information about how to get rid of this error.
+
+(base) [root@master-node host_cpu_bench]#
