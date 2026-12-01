@@ -1,24 +1,5 @@
-Ascend	CUDA	PPU
-aclrtMemcpy	cudaMemcpy	hggcMemcpy
-aclrtMemcpyAsync	cudaMemcpyAsync	hggcMemcpyAsync
-
-对应 Runtime SO
-
-从你的输出看，真正的 Runtime 库是：
-
-Plain Text
-/usr/local/PPU_SDK/targets/x86_64-linux/lib/libhggcrt.13.0.so
-
-里面直接导出了：
-
-Plain Text
-hggcMemcpy@@libhggcrt.so.13
-hggcMemcpyAsync@@libhggcrt.so.13
-
-
-ppu-smi输出：
-(base) [root@localhost ~]# ppu-smi
-Tue Dec  1 11:22:17 2026
+(base) [root@localhost host_cpu_bench]# ppu-smi
+Tue Dec  1 14:51:43 2026
 +---------------------------------------------------------------------------------+
 | PPU-SMI 1.31          Driver Version: 2.2.1-rc0f8b  HGGC Version: 13.3          |
 +---------------------------------+------------------------+----------------------+
@@ -27,35 +8,35 @@ Tue Dec  1 11:22:17 2026
 |                                 |                        |               MIG M. |
 +=================================+========================+======================+
 | 0  ZW-M890P          N/A        | 00000000:E7:00.0       |                    0 |
-| N/A  38C   N/A      215W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+| N/A  34C   N/A      215W / 850W | 3179MiB / 147456MiB    |   0%        Default  |
 |                                 |                        |             Disabled |
 +---------------------------------+------------------------+----------------------+
 | 1  ZW-M890P          N/A        | 00000000:E9:00.0       |                    0 |
-| N/A  38C   N/A      156W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+| N/A  35C   N/A      156W / 850W | 1MiB / 147456MiB       |   0%        Default  |
 |                                 |                        |             Disabled |
 +---------------------------------+------------------------+----------------------+
 | 2  ZW-M890P          N/A        | 00000000:A7:00.0       |                    0 |
-| N/A  44C   N/A      156W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+| N/A  40C   N/A      154W / 850W | 1MiB / 147456MiB       |   0%        Default  |
 |                                 |                        |             Disabled |
 +---------------------------------+------------------------+----------------------+
 | 3  ZW-M890P          N/A        | 00000000:A9:00.0       |                    0 |
-| N/A  33C   N/A      153W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+| N/A  28C   N/A      151W / 850W | 1MiB / 147456MiB       |   0%        Default  |
 |                                 |                        |             Disabled |
 +---------------------------------+------------------------+----------------------+
 | 4  ZW-M890P          N/A        | 00000000:65:00.0       |                    0 |
-| N/A  34C   N/A      155W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+| N/A  30C   N/A      153W / 850W | 1MiB / 147456MiB       |   0%        Default  |
 |                                 |                        |             Disabled |
 +---------------------------------+------------------------+----------------------+
 | 5  ZW-M890P          N/A        | 00000000:63:00.0       |                    0 |
-| N/A  37C   N/A      155W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+| N/A  33C   N/A      154W / 850W | 1MiB / 147456MiB       |   0%        Default  |
 |                                 |                        |             Disabled |
 +---------------------------------+------------------------+----------------------+
 | 6  ZW-M890P          N/A        | 00000000:25:00.0       |                    0 |
-| N/A  37C   N/A      153W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+| N/A  33C   N/A      152W / 850W | 1MiB / 147456MiB       |   0%        Default  |
 |                                 |                        |             Disabled |
 +---------------------------------+------------------------+----------------------+
 | 7  ZW-M890P          N/A        | 00000000:23:00.0       |                    0 |
-| N/A  34C   N/A      149W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+| N/A  30C   N/A      148W / 850W | 1MiB / 147456MiB       |   0%        Default  |
 |                                 |                        |             Disabled |
 +---------------------------------+------------------------+----------------------+
 
@@ -64,5 +45,15 @@ Tue Dec  1 11:22:17 2026
 | PPU    GI   CI   PID      Type  Process name                         PPU Memory |
 |        ID   ID                                                       Usage      |
 +=================================================================================+
-| No running processes found                                                      |
+| 0      N/A  N/A  2033679  C     python3                                 3178MiB |
 +---------------------------------------------------------------------------------+
+(base) [root@localhost host_cpu_bench]# ./run.sh run --scene h2d --backend ppu --cpu 0 --iters 20 --label ppu --out ppu-h2d.json
+cmd: taskset -c 0 ./host-cpu-bench --scene h2d --backend ppu --cpu 0 --iters 20 --label ppu --out ppu-h2d.json
+host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
+model name      : Hygon C86-4G (OPN:7490)
+bind_cpu=0 pid=2048837
+idle_check cpu=0 busy_pct=2.00 threshold=5.00
+[error] dlopen libhggcrt.so failed
+[error] h2d/d2h/launch/operator not executed. Free a card (util<5%, no compute process, used mem<10% of capacity) or omit those scenes.
+result scene=h2d skipped=1 reason=no idle NPU/GPU
+wrote ppu-h2d.json
