@@ -1,91 +1,68 @@
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# ./run.sh run --scene speccpu --spec-root /home/sq/cpu2017 --size train --label xeon-spec-2 --out xeon-spec-2.json
-cmd: python speccpu.py --suite intspeed --size train --iters 3 --copies 1 --out xeon-spec-2.json --label xeon-spec-2 --root /home/sq/cpu2017
-[speccpu] found SPEC CPU 2017 at /home/sq/cpu2017
-[speccpu] runcpu suite=intspeed size=train iters=3 copies=1
-[speccpu] config /home/sq/cpu2017/config/host_cpu_bench.cfg (from Example-gcc-linux-x86.cfg, gcc_dir=/usr)
-[speccpu] + source /home/sq/cpu2017/shrc && runcpu --config=host_cpu_bench.cfg --action=run --tune=base --size=train --iterations=3 --output_format=text,csv intspeed
-[speccpu] wrote xeon-spec-2.json
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# cd ../../cpu2017/
-root@ubuntu1:/home/sq/cpu2017# source shrc
-root@ubuntu1:/home/sq/cpu2017# cd ../cpu-skill-main/host_cpu_bench/
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# rm -f xeon-spec-2.json
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# ./run.sh run --scene speccpu --spec-root /home/sq/cpu2017 --size train --label xeon-spec-2 --out xeon-spec-2.json
-cmd: python speccpu.py --suite intspeed --size train --iters 3 --copies 1 --out xeon-spec-2.json --label xeon-spec-2 --root /home/sq/cpu2017
-[speccpu] found SPEC CPU 2017 at /home/sq/cpu2017
-[speccpu] runcpu suite=intspeed size=train iters=3 copies=1
-[speccpu] config /home/sq/cpu2017/config/host_cpu_bench.cfg (from Example-gcc-linux-x86.cfg, gcc_dir=/usr)
-[speccpu] + source /home/sq/cpu2017/shrc && runcpu --config=host_cpu_bench.cfg --action=run --tune=base --size=train --iterations=3 --output_format=text,csv intspeed
-[speccpu] wrote xeon-spec-2.json
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# ./run.sh report xeon-spec-2.json
-报告  label=xeon-spec-2  host=ubuntu1  machine=x86_64
-  本命令只解读一份结果，不打相对分。多机对比请用: ./run.sh compare a.json b.json
+Ascend	CUDA	PPU
+aclrtMemcpy	cudaMemcpy	hggcMemcpy
+aclrtMemcpyAsync	cudaMemcpyAsync	hggcMemcpyAsync
 
-  idle_check  xeon-spec-2  cpu=all busy_pct=0.0 threshold=5.0
-  spec_check  xeon-spec-2  installed=True action=found root=/home/sq/cpu2017
+对应 Runtime SO
 
-scene=speccpu kind=spec shape=1x0x0x0 iters=3
-  xeon-spec-2: skipped (runcpu timed out after 10800s)
-  点评: 该场景未跑：runcpu timed out after 10800s
+从你的输出看，真正的 Runtime 库是：
 
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# vim xeon-spec-2.json
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# cat xeon-spec-2.json
-{
-  "schema": "host_cpu_bench/v1",
-  "label": "xeon-spec-2",
-  "host": "ubuntu1",
-  "machine": "x86_64",
-  "spec_check": {
-    "installed": true,
-    "root": "/home/sq/cpu2017",
-    "action": "found",
-    "suite": "intspeed",
-    "size": "train"
-  },
-  "runs": [
-    {
-      "scene": "speccpu",
-      "kind": "spec",
-      "step": 1,
-      "backend": "intspeed-train",
-      "skipped": true,
-      "skip_reason": "runcpu timed out after 10800s",
-      "bind_cpu": -1,
-      "n": 1,
-      "c": 0,
-      "h": 0,
-      "w": 0,
-      "iters": 3,
-      "seconds": 0.0,
-      "rate_mbs": 0.0,
-      "units_s": 0.0,
-      "unit_name": "spec_ratio",
-      "ipc": 0.0,
-      "miss_rate": 0.0,
-      "mhz": 0.0,
-      "cpu_util": 0.0,
-      "pmu": "unavailable",
-      "cycles": 0,
-      "instructions": 0,
-      "misses": 0,
-      "refs": 0,
-      "bytes_in": 0,
-      "units_done": 0,
-      "checksum": 0,
-      "spec_suite": "intspeed",
-      "spec_size": "train",
-      "spec_score": null,
-      "spec_metric": null,
-      "spec_config": null,
-      "spec_result": null,
-      "benchmarks": []
-    }
-  ],
-  "idle_check": {
-    "cpu": "all",
-    "window_s": 1.0,
-    "busy_pct": 0.0,
-    "threshold_pct": 5.0,
-    "warn": false
-  }
-}
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench#
+Plain Text
+/usr/local/PPU_SDK/targets/x86_64-linux/lib/libhggcrt.13.0.so
+
+里面直接导出了：
+
+Plain Text
+hggcMemcpy@@libhggcrt.so.13
+hggcMemcpyAsync@@libhggcrt.so.13
+
+
+ppu-smi输出：
+(base) [root@localhost ~]# ppu-smi
+Tue Dec  1 11:22:17 2026
++---------------------------------------------------------------------------------+
+| PPU-SMI 1.31          Driver Version: 2.2.1-rc0f8b  HGGC Version: 13.3          |
++---------------------------------+------------------------+----------------------+
+| PPU  Name        Persistence M. | Bus-Id                 | Volatile Uncorr. ECC |
+| Fan  Temp  Perf   Pwr:Usage/Cap | Memory-Usage           | PPU-Util  Compute M. |
+|                                 |                        |               MIG M. |
++=================================+========================+======================+
+| 0  ZW-M890P          N/A        | 00000000:E7:00.0       |                    0 |
+| N/A  38C   N/A      215W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+|                                 |                        |             Disabled |
++---------------------------------+------------------------+----------------------+
+| 1  ZW-M890P          N/A        | 00000000:E9:00.0       |                    0 |
+| N/A  38C   N/A      156W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+|                                 |                        |             Disabled |
++---------------------------------+------------------------+----------------------+
+| 2  ZW-M890P          N/A        | 00000000:A7:00.0       |                    0 |
+| N/A  44C   N/A      156W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+|                                 |                        |             Disabled |
++---------------------------------+------------------------+----------------------+
+| 3  ZW-M890P          N/A        | 00000000:A9:00.0       |                    0 |
+| N/A  33C   N/A      153W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+|                                 |                        |             Disabled |
++---------------------------------+------------------------+----------------------+
+| 4  ZW-M890P          N/A        | 00000000:65:00.0       |                    0 |
+| N/A  34C   N/A      155W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+|                                 |                        |             Disabled |
++---------------------------------+------------------------+----------------------+
+| 5  ZW-M890P          N/A        | 00000000:63:00.0       |                    0 |
+| N/A  37C   N/A      155W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+|                                 |                        |             Disabled |
++---------------------------------+------------------------+----------------------+
+| 6  ZW-M890P          N/A        | 00000000:25:00.0       |                    0 |
+| N/A  37C   N/A      153W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+|                                 |                        |             Disabled |
++---------------------------------+------------------------+----------------------+
+| 7  ZW-M890P          N/A        | 00000000:23:00.0       |                    0 |
+| N/A  34C   N/A      149W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+|                                 |                        |             Disabled |
++---------------------------------+------------------------+----------------------+
+
++---------------------------------------------------------------------------------+
+| Processes:                                                                      |
+| PPU    GI   CI   PID      Type  Process name                         PPU Memory |
+|        ID   ID                                                       Usage      |
++=================================================================================+
+| No running processes found                                                      |
++---------------------------------------------------------------------------------+
