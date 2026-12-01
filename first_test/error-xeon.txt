@@ -1,59 +1,218 @@
-(base) [root@localhost host_cpu_bench]# ppu-smi
-Tue Dec  1 14:51:43 2026
-+---------------------------------------------------------------------------------+
-| PPU-SMI 1.31          Driver Version: 2.2.1-rc0f8b  HGGC Version: 13.3          |
-+---------------------------------+------------------------+----------------------+
-| PPU  Name        Persistence M. | Bus-Id                 | Volatile Uncorr. ECC |
-| Fan  Temp  Perf   Pwr:Usage/Cap | Memory-Usage           | PPU-Util  Compute M. |
-|                                 |                        |               MIG M. |
-+=================================+========================+======================+
-| 0  ZW-M890P          N/A        | 00000000:E7:00.0       |                    0 |
-| N/A  34C   N/A      215W / 850W | 3179MiB / 147456MiB    |   0%        Default  |
-|                                 |                        |             Disabled |
-+---------------------------------+------------------------+----------------------+
-| 1  ZW-M890P          N/A        | 00000000:E9:00.0       |                    0 |
-| N/A  35C   N/A      156W / 850W | 1MiB / 147456MiB       |   0%        Default  |
-|                                 |                        |             Disabled |
-+---------------------------------+------------------------+----------------------+
-| 2  ZW-M890P          N/A        | 00000000:A7:00.0       |                    0 |
-| N/A  40C   N/A      154W / 850W | 1MiB / 147456MiB       |   0%        Default  |
-|                                 |                        |             Disabled |
-+---------------------------------+------------------------+----------------------+
-| 3  ZW-M890P          N/A        | 00000000:A9:00.0       |                    0 |
-| N/A  28C   N/A      151W / 850W | 1MiB / 147456MiB       |   0%        Default  |
-|                                 |                        |             Disabled |
-+---------------------------------+------------------------+----------------------+
-| 4  ZW-M890P          N/A        | 00000000:65:00.0       |                    0 |
-| N/A  30C   N/A      153W / 850W | 1MiB / 147456MiB       |   0%        Default  |
-|                                 |                        |             Disabled |
-+---------------------------------+------------------------+----------------------+
-| 5  ZW-M890P          N/A        | 00000000:63:00.0       |                    0 |
-| N/A  33C   N/A      154W / 850W | 1MiB / 147456MiB       |   0%        Default  |
-|                                 |                        |             Disabled |
-+---------------------------------+------------------------+----------------------+
-| 6  ZW-M890P          N/A        | 00000000:25:00.0       |                    0 |
-| N/A  33C   N/A      152W / 850W | 1MiB / 147456MiB       |   0%        Default  |
-|                                 |                        |             Disabled |
-+---------------------------------+------------------------+----------------------+
-| 7  ZW-M890P          N/A        | 00000000:23:00.0       |                    0 |
-| N/A  30C   N/A      148W / 850W | 1MiB / 147456MiB       |   0%        Default  |
-|                                 |                        |             Disabled |
-+---------------------------------+------------------------+----------------------+
-
-+---------------------------------------------------------------------------------+
-| Processes:                                                                      |
-| PPU    GI   CI   PID      Type  Process name                         PPU Memory |
-|        ID   ID                                                       Usage      |
-+=================================================================================+
-| 0      N/A  N/A  2033679  C     python3                                 3178MiB |
-+---------------------------------------------------------------------------------+
-(base) [root@localhost host_cpu_bench]# ./run.sh run --scene h2d --backend ppu --cpu 0 --iters 20 --label ppu --out ppu-h2d.json
-cmd: taskset -c 0 ./host-cpu-bench --scene h2d --backend ppu --cpu 0 --iters 20 --label ppu --out ppu-h2d.json
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-bind_cpu=0 pid=2048837
-idle_check cpu=0 busy_pct=2.00 threshold=5.00
-[error] dlopen libhggcrt.so failed
-[error] h2d/d2h/launch/operator not executed. Free a card (util<5%, no compute process, used mem<10% of capacity) or omit those scenes.
-result scene=h2d skipped=1 reason=no idle NPU/GPU
-wrote ppu-h2d.json
+{
+  "schema": "host_cpu_bench/v1",
+  "label": "ppu",
+  "host": "localhost.localdomain",
+  "machine": "x86_64",
+  "idle_check": {"cpu": 66, "window_s": 1.0, "busy_pct": 0.990, "threshold_pct": 5.000, "warn": false},
+  "device_check": {"ok": true, "backend": "ppu", "device_id": 0, "detail": "cuda: nvidia-smi not found, cannot verify idle GPU | xpu: xpu-smi not found | ascend: npu-smi not found, cannot verify idle NPU | ppu: 8 PPU(s) from ppu-smi; ppu dev0 util=0% mem=1/147456MB procs=0 idle; ppu dev1 util=0% mem=1/147456MB procs=0 idle; ppu dev2 util=0% mem=1/147456MB procs=0 idle; ppu dev3 util=0% mem=1/147456MB procs=0 idle; ppu dev4 util=0% mem=1/147456MB procs=0 idle; ppu dev5 util=0% mem=1/147456MB procs=0 idle; ppu dev6 util=0% mem=1/147456MB procs=0 idle; ppu dev7 util=0% mem=1/147456MB procs=0 idle | claimed ppu id=0"},
+  "runs": [
+    {
+      "scene": "dataloader",
+      "kind": "cpu",
+      "step": 2,
+      "backend": "cpu",
+      "skipped": false,
+      "bind_cpu": 66,
+      "n": 8, "c": 64, "h": 128, "w": 128,
+      "iters": 800,
+      "seconds": 0.158500,
+      "rate_mbs": 84038.189,
+      "units_s": 40378.590,
+      "unit_name": "batches",
+      "ipc": 4.634,
+      "miss_rate": 0.0000,
+      "mhz": 3011.2,
+      "cpu_util": 0.996,
+      "pmu": "ok",
+      "cycles": 475353921,
+      "instructions": 2202889752,
+      "misses": 0,
+      "refs": 0,
+      "bytes_in": 13320039200,
+      "units_done": 6400,
+      "checksum": 13817827118925
+    },
+    {
+      "scene": "h2d",
+      "kind": "copy",
+      "step": 3,
+      "backend": "ppu",
+      "skipped": false,
+      "bind_cpu": 66,
+      "n": 8, "c": 64, "h": 128, "w": 128,
+      "iters": 800,
+      "seconds": 1.761515,
+      "rate_mbs": 15238.895,
+      "units_s": 454.154,
+      "unit_name": "copies",
+      "ipc": 0.566,
+      "miss_rate": 0.0000,
+      "mhz": 3023.1,
+      "cpu_util": 0.992,
+      "pmu": "ok",
+      "cycles": 5283430052,
+      "instructions": 2989916416,
+      "misses": 0,
+      "refs": 0,
+      "bytes_in": 26843545600,
+      "units_done": 800,
+      "checksum": 418016
+    },
+    {
+      "scene": "d2h",
+      "kind": "copy",
+      "step": 3,
+      "backend": "ppu",
+      "skipped": false,
+      "bind_cpu": 66,
+      "n": 8, "c": 64, "h": 128, "w": 128,
+      "iters": 800,
+      "seconds": 3.546575,
+      "rate_mbs": 7568.864,
+      "units_s": 225.570,
+      "unit_name": "copies",
+      "ipc": 0.284,
+      "miss_rate": 0.0000,
+      "mhz": 3020.9,
+      "cpu_util": 0.993,
+      "pmu": "ok",
+      "cycles": 10638136611,
+      "instructions": 3023083981,
+      "misses": 0,
+      "refs": 0,
+      "bytes_in": 26843545600,
+      "units_done": 800,
+      "checksum": 510800
+    },
+    {
+      "scene": "preprocess",
+      "kind": "cpu",
+      "step": 4,
+      "backend": "cpu",
+      "skipped": false,
+      "bind_cpu": 66,
+      "n": 8, "c": 64, "h": 128, "w": 128,
+      "iters": 800,
+      "seconds": 12.860294,
+      "rate_mbs": 2087.320,
+      "units_s": 497.656,
+      "unit_name": "samples",
+      "ipc": 2.451,
+      "miss_rate": 0.0000,
+      "mhz": 3015.0,
+      "cpu_util": 0.995,
+      "pmu": "ok",
+      "cycles": 38578870829,
+      "instructions": 94562500320,
+      "misses": 0,
+      "refs": 0,
+      "bytes_in": 26843545600,
+      "units_done": 6400,
+      "checksum": 19157200
+    },
+    {
+      "scene": "launch",
+      "kind": "launch",
+      "step": 4,
+      "backend": "ppu",
+      "skipped": false,
+      "bind_cpu": 66,
+      "n": 8, "c": 64, "h": 128, "w": 128,
+      "iters": 800,
+      "seconds": 0.183953,
+      "rate_mbs": 3.340,
+      "units_s": 278332.416,
+      "unit_name": "launches",
+      "ipc": 0.913,
+      "miss_rate": 0.0000,
+      "mhz": 3018.0,
+      "cpu_util": 0.994,
+      "pmu": "ok",
+      "cycles": 551756828,
+      "instructions": 503991219,
+      "misses": 0,
+      "refs": 0,
+      "bytes_in": 614400,
+      "units_done": 51200,
+      "checksum": 20825200
+    },
+    {
+      "scene": "operator",
+      "kind": "operator",
+      "step": 4,
+      "backend": "ppu",
+      "skipped": false,
+      "bind_cpu": 66,
+      "n": 8, "c": 64, "h": 128, "w": 128,
+      "iters": 800,
+      "seconds": 7.148571,
+      "rate_mbs": 7510.185,
+      "units_s": 111.910,
+      "unit_name": "ops",
+      "ipc": 0.410,
+      "miss_rate": 0.0000,
+      "mhz": 3021.9,
+      "cpu_util": 0.993,
+      "pmu": "ok",
+      "cycles": 21444479447,
+      "instructions": 8791063362,
+      "misses": 0,
+      "refs": 0,
+      "bytes_in": 53687091200,
+      "units_done": 800,
+      "checksum": 1811767853168
+    },
+    {
+      "scene": "tokenize",
+      "kind": "cpu",
+      "step": 5,
+      "backend": "cpu",
+      "skipped": false,
+      "bind_cpu": 66,
+      "n": 8, "c": 64, "h": 128, "w": 128,
+      "iters": 800,
+      "seconds": 0.513253,
+      "rate_mbs": 204.300,
+      "units_s": 204300156.524,
+      "unit_name": "tokens",
+      "ipc": 3.847,
+      "miss_rate": 0.0000,
+      "mhz": 3016.9,
+      "cpu_util": 0.994,
+      "pmu": "ok",
+      "cycles": 1539638661,
+      "instructions": 5922558258,
+      "misses": 0,
+      "refs": 0,
+      "bytes_in": 104857600,
+      "units_done": 104857600,
+      "checksum": 108488800
+    },
+    {
+      "scene": "agent",
+      "kind": "mt",
+      "step": 5,
+      "backend": "cpu",
+      "skipped": false,
+      "bind_cpu": 66,
+      "n": 8, "c": 64, "h": 128, "w": 128,
+      "iters": 800,
+      "seconds": 433.099124,
+      "rate_mbs": 31734.075,
+      "units_s": 945.742,
+      "unit_name": "tokens",
+      "ipc": 2.980,
+      "miss_rate": 0.0000,
+      "mhz": 3015.2,
+      "cpu_util": 7.950,
+      "pmu": "ok",
+      "cycles": 10382286584566,
+      "instructions": 30943354982922,
+      "misses": 0,
+      "refs": 0,
+      "bytes_in": 13744000204800,
+      "units_done": 409600,
+      "checksum": 321456000
+    }
+  ]
+}
