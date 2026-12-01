@@ -3,196 +3,20 @@ cmd: python speccpu.py --suite intspeed --size train --iters 3 --copies 1 --out 
 [speccpu] found SPEC CPU 2017 at /home/sq/cpu2017
 [speccpu] runcpu suite=intspeed size=train iters=3 copies=1
 [speccpu] config /home/sq/cpu2017/config/host_cpu_bench.cfg (from Example-gcc-linux-x86.cfg, gcc_dir=/usr)
-[speccpu] + source /home/sq/cpu2017/shrc && runcpu --config=host_cpu_bench.cfg --action=run --tune=base --size=train --iterations=3 --noreportable --output_format=text,csv intspeed
-nchspec/CPU/631.deepsjeng_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#1) 641.leela_s train base mytest-m64 threads:4 [2026-11-30 06:13:37]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/641.leela_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/641.leela_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#1) 648.exchange2_s train base mytest-m64 threads:4 [2026-11-30 06:14:50]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#1) 657.xz_s train base mytest-m64 threads:4 [2026-11-30 06:15:15]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/657.xz_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/657.xz_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#1) 998.specrand_is train base mytest-m64 threads:4 [2026-11-30 06:15:36]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#2) 600.perlbench_s train base mytest-m64 threads:4 [2026-11-30 06:15:37]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/600.perlbench_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/600.perlbench_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#2) 602.gcc_s train base mytest-m64 threads:4 [2026-11-30 06:15:52]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/602.gcc_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/602.gcc_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#2) 605.mcf_s train base mytest-m64 threads:4 [2026-11-30 06:16:25]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/605.mcf_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/605.mcf_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#2) 620.omnetpp_s train base mytest-m64 threads:4 [2026-11-30 06:17:12]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/620.omnetpp_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/620.omnetpp_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#2) 623.xalancbmk_s train base mytest-m64 threads:4 [2026-11-30 06:17:45]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/623.xalancbmk_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/623.xalancbmk_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#2) 625.x264_s train base mytest-m64 threads:4 [2026-11-30 06:18:13]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/625.x264_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/625.x264_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#2) 631.deepsjeng_s train base mytest-m64 threads:4 [2026-11-30 06:18:40]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/631.deepsjeng_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/631.deepsjeng_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#2) 641.leela_s train base mytest-m64 threads:4 [2026-11-30 06:19:40]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/641.leela_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/641.leela_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#2) 648.exchange2_s train base mytest-m64 threads:4 [2026-11-30 06:20:53]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#2) 657.xz_s train base mytest-m64 threads:4 [2026-11-30 06:21:17]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/657.xz_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/657.xz_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#2) 998.specrand_is train base mytest-m64 threads:4 [2026-11-30 06:21:39]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#3) 600.perlbench_s train base mytest-m64 threads:4 [2026-11-30 06:21:40]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/600.perlbench_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/600.perlbench_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#3) 602.gcc_s train base mytest-m64 threads:4 [2026-11-30 06:21:54]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/602.gcc_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/602.gcc_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#3) 605.mcf_s train base mytest-m64 threads:4 [2026-11-30 06:22:27]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/605.mcf_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/605.mcf_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#3) 620.omnetpp_s train base mytest-m64 threads:4 [2026-11-30 06:23:14]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/620.omnetpp_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/620.omnetpp_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#3) 623.xalancbmk_s train base mytest-m64 threads:4 [2026-11-30 06:23:47]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/623.xalancbmk_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/623.xalancbmk_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#3) 625.x264_s train base mytest-m64 threads:4 [2026-11-30 06:24:15]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/625.x264_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/625.x264_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#3) 631.deepsjeng_s train base mytest-m64 threads:4 [2026-11-30 06:24:42]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/631.deepsjeng_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/631.deepsjeng_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#3) 641.leela_s train base mytest-m64 threads:4 [2026-11-30 06:25:42]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/641.leela_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/641.leela_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#3) 648.exchange2_s train base mytest-m64 threads:4 [2026-11-30 06:26:55]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#3) 657.xz_s train base mytest-m64 threads:4 [2026-11-30 06:27:19]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/657.xz_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/657.xz_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#3) 998.specrand_is train base mytest-m64 threads:4 [2026-11-30 06:27:41]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-Success: 3x600.perlbench_s 3x602.gcc_s 3x605.mcf_s 3x620.omnetpp_s 3x623.xalancbmk_s 3x625.x264_s 3x631.deepsjeng_s 3x641.leela_s 3x648.exchange2_s 3x657.xz_s 3x998.specrand_is
-Producing Raw Reports
- label: mytest-m64
-  workload: train
-   metric: SPECspeed2017_int_base
-    format: raw -> /home/sq/cpu2017/result/CPU2017.016.intspeed.train.rsf
-Parsing flags for 600.perlbench_s base: done
-Parsing flags for 602.gcc_s base: done
-Parsing flags for 605.mcf_s base: done
-Parsing flags for 620.omnetpp_s base: done
-Parsing flags for 623.xalancbmk_s base: done
-Parsing flags for 625.x264_s base: done
-Parsing flags for 631.deepsjeng_s base: done
-Parsing flags for 641.leela_s base: done
-Parsing flags for 648.exchange2_s base: done
-Parsing flags for 657.xz_s base: done
-Doing flag reduction: done
-    format: CSV -> /home/sq/cpu2017/result/CPU2017.016.intspeed.train.csv
-    format: Text -> /home/sq/cpu2017/result/CPU2017.016.intspeed.train.txt
-The log for this run is in /home/sq/cpu2017/result/CPU2017.016.log
-
-runcpu finished at 2026-11-30 06:27:46; 1170 total seconds elapsed
+[speccpu] + source /home/sq/cpu2017/shrc && runcpu --config=host_cpu_bench.cfg --action=run --tune=base --size=train --iterations=3 --output_format=text,csv intspeed
 [speccpu] wrote xeon-spec-2.json
-result scene=speccpu kind=spec step=1 skipped=1 spec_score=0.0 spec_metric=SPECspeed2017_int_base seconds=1170.350 size=train suite=intspeed
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# ./run.sh report xeon-spec
-xeon-spec-2.json  xeon-spec.json
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# cd ../../cpu2017/
+root@ubuntu1:/home/sq/cpu2017# source shrc
+root@ubuntu1:/home/sq/cpu2017# cd ../cpu-skill-main/host_cpu_bench/
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# rm -f xeon-spec-2.json
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# ./run.sh run --scene speccpu --spec-root /home/sq/cpu2017 --size train --label xeon-spec-2 --out xeon-spec-2.json
+cmd: python speccpu.py --suite intspeed --size train --iters 3 --copies 1 --out xeon-spec-2.json --label xeon-spec-2 --root /home/sq/cpu2017
+[speccpu] found SPEC CPU 2017 at /home/sq/cpu2017
+[speccpu] runcpu suite=intspeed size=train iters=3 copies=1
+[speccpu] config /home/sq/cpu2017/config/host_cpu_bench.cfg (from Example-gcc-linux-x86.cfg, gcc_dir=/usr)
+[speccpu] + source /home/sq/cpu2017/shrc && runcpu --config=host_cpu_bench.cfg --action=run --tune=base --size=train --iterations=3 --output_format=text,csv intspeed
+[speccpu] wrote xeon-spec-2.json
 root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# ./run.sh report xeon-spec-2.json
-指标详解（初次使用先看这个）
-  对比只拿带 [成绩] 的项排名；[解释] 用来说明为什么快/慢，不进总分。
-
-  [成绩] rate_mbs
-      含义: 完成速率：bytes_in / 墙钟秒数，单位 MB/s（按 1e6 字节）。
-      怎么用: 同场景同 shape 下越大越好。打分只用这一项（没有则用 1/seconds）。
-      注意: 不是频率，也不是 IPC×Hz。时间里已经包含快慢，不要再乘主频。
-
-  [成绩] seconds
-      含义: 做完固定 iters 的墙钟时间（CLOCK_MONOTONIC）。
-      怎么用: 同工作量下越小越好，和 rate_mbs 互为倒数关系。
-      注意: 不要把不同 iters/shape 的 seconds 直接比。
-
-  [成绩] points
-      含义: 这次对比里的相对分 = 100 × 本机 rate / 本轮最高 rate。
-      怎么用: 100 分是本轮该场景最快的 CPU，不是绝对满分。「单核分」= kind=cpu 且 cpu_util>=0.2 的几何平均；「多核分」= kind=mt 且 cpu_util>=1.0 的几何平均。
-      注意: 换一组对比对象，分数会变。copy/launch/operator 不进 CPU 总分。
-
-  [成绩] bytes_in
-      含义: 计时窗口里处理的输入字节数（所有 iters 合计）。
-      怎么用: rate_mbs = bytes_in / 1e6 / seconds。两边必须同一份工作量。
-      注意: 不是 DRAM 峰值带宽，也不是 PCIe 带宽。
-
-  [成绩] units_s / unit_name
-      含义: 业务单位速率：samples/s、tokens/s、batches/s、inits/s。
-      怎么用: 和 rate_mbs 同源（同一段墙钟）。看吞吐时用这个更直观。
-      注意: 不要把 tokens/s 和 samples/s 混成一个数。
-
-  [门槛] cpu_util
-      含义: 进程 CPU 时间 / 墙钟。接近 1 表示核在干活。
-      怎么用: <0.2 时多半在等设备/IO，这一行不要当 CPU 算力分。
-      注意: 高占用只说明没在睡，不说明算得快。
-
-  [解释] ipc
-      含义: instructions / cycles，每个时钟周期完成多少条指令。
-      怎么用: 同场景、相近 ISA 下可参考：更高通常表示 stall 更少。跨 x86/ARM 不能当总分。
-      注意: 没有全局标准值。preprocess 这类 transpose 常见 0.3–0.8；查表型 tokenize 可以更高。频率更高时内存型负载 IPC 往往更低。
-
-  [解释] miss_rate
-      含义: cache-misses / cache-references。
-      怎么用: 同场景下更高说明更多访问落到更外层缓存或 DRAM。
-      注意: 不同 CPU 的缓存容量不同，绝对值不能跨机当标准线。
-
-  [解释] mhz
-      含义: 实测频率 = cycles / CPU 时间 / 1e6，不是规格书主频。
-      怎么用: 对比时若明显低于对方且成绩差，先看有没有降频。
-      注意: 不要用规格书 GHz 去乘 IPC。访存型负载常常吃不满 turbo。
-
-  [门槛] idle_check.busy_pct
-      含义: 压测前 1 秒内，绑定核上非 idle 时间占比（user/system/irq 等，不含 iowait）。
-      怎么用: 默认阈值 5%。超过会告警（可 --fail-if-busy 直接退出）。说明这颗核上已有其它任务，rate_mbs/IPC 会偏。
-      注意: 1% 过严：定时器、ksoftirqd 常超过 1%。空闲机 2–4% 也常见，故默认 5%。
-
-  [解释] pmu
-      含义: 硬件计数是否采到：ok / multiplexed / unavailable。
-      怎么用: unavailable 时仍可按 rate_mbs 打分，只是没有 IPC/miss/mhz。
-      注意: multiplexed 表示计数器被分时，IPC 精度下降。
-
-  [门槛] kind
-      含义: 场景类别：spec / cpu / mt / torch / copy / launch / operator。
-      怎么用: 单核场景 kind=cpu 进「单核 CPU 分」，多核场景 kind=mt（agent）进「多核分」，两者分开几何平均。kind=torch 是 torch eager 参照，不进任何总分。spec 是步骤 1 基线单独对比；copy/launch/operator 也按场景单独对比。
-      注意: 不要把 SPEC 分数、预处理 MB/s、下发 us、以及单核/多核分合成一个数。
-
-  [门槛] step
-      含义: 规划步骤：1 speccpu，2 dataloader，3 拷贝，4 预处理/下发/完整算子，5 tokenize。
-      怎么用: 和 kind 一起看覆盖范围。
-      注意: 不要按 step 把不同 kind 合成一个总分。
-
-  [成绩] spec_score
-      含义: SPEC CPU 2017 套件分（如 SPECspeed2017_int_base）。没有官方 metric 时退回 1/seconds。
-      怎么用: 同 suite、同 size 下越大越好。kind=spec 用它打相对分，不进 CPU 总分。
-      注意: train 不是 SPEC 官方发表分（对外发表要用 ref）；内部 x86/ARM 对比用 train 就够。不要和 rate_mbs 混用。
-
-  [门槛] checksum
-      含义: 防止编译器把循环优化掉的校验和。
-      怎么用: 同场景同 shape 两边必须一致，否则工作量变了不能比。
-      注意: 不是正确性测试套件，只保证两边跑的是同一条路径。
-
-  [门槛] device_check
-      含义: 插卡场景开跑前的空闲卡检查：backend、device_id、util/进程/显存摘要。
-      怎么用: 必须有空闲卡才执行 h2d/d2h/launch/operator。空闲 = 计算占用<5%、无 compute 进程、已用显存<容量的10%。GPU 用 nvidia-smi 或 xpu-smi，NPU 用 npu-smi。失败退出码 4，不跑这些场景。
-      注意: 显存剩余够用不算空闲。忙卡上的拷贝/下发会偏，本工具直接拒绝。
-
 报告  label=xeon-spec-2  host=ubuntu1  machine=x86_64
   本命令只解读一份结果，不打相对分。多机对比请用: ./run.sh compare a.json b.json
 
@@ -200,5 +24,68 @@ root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# ./run.sh report xeon-spec-2
   spec_check  xeon-spec-2  installed=True action=found root=/home/sq/cpu2017
 
 scene=speccpu kind=spec shape=1x0x0x0 iters=3
-  xeon-spec-2: skipped (invalid run: 'reportable' flag not set during run; Input set must be 'refspeed' for a valid run (set to 'train' for this run); Unknown flags were used! See; https://www.spec.org/cpu2017/Docs/runcpu.html#flagsurl; for information about how to get rid of this error.; 'reportable' flag not set during run; Input set must be 'refspeed' for a valid run (set to 'train' for this run); Unknown flags were used! See; https://www.spec.org/cpu2017/Docs/runcpu.html#flagsurl; for information about how to get rid of this error.)
-  点评: 该场景未跑：invalid run: 'reportable' flag not set during run; Input set must be 'refspeed' for a valid run (set to 'train' for this run); Unknown flags were used! See; https://www.spec.org/cpu2017/Docs/runcpu.html#flagsurl; for information about how to get rid of this error.; 'reportable' flag not set during run; Input set must be 'refspeed' for a valid run (set to 'train' for this run); Unknown flags were used! See; https://www.spec.org/cpu2017/Docs/runcpu.html#flagsurl; for information about how to get rid of this error.
+  xeon-spec-2: skipped (runcpu timed out after 10800s)
+  点评: 该场景未跑：runcpu timed out after 10800s
+
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# vim xeon-spec-2.json
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# cat xeon-spec-2.json
+{
+  "schema": "host_cpu_bench/v1",
+  "label": "xeon-spec-2",
+  "host": "ubuntu1",
+  "machine": "x86_64",
+  "spec_check": {
+    "installed": true,
+    "root": "/home/sq/cpu2017",
+    "action": "found",
+    "suite": "intspeed",
+    "size": "train"
+  },
+  "runs": [
+    {
+      "scene": "speccpu",
+      "kind": "spec",
+      "step": 1,
+      "backend": "intspeed-train",
+      "skipped": true,
+      "skip_reason": "runcpu timed out after 10800s",
+      "bind_cpu": -1,
+      "n": 1,
+      "c": 0,
+      "h": 0,
+      "w": 0,
+      "iters": 3,
+      "seconds": 0.0,
+      "rate_mbs": 0.0,
+      "units_s": 0.0,
+      "unit_name": "spec_ratio",
+      "ipc": 0.0,
+      "miss_rate": 0.0,
+      "mhz": 0.0,
+      "cpu_util": 0.0,
+      "pmu": "unavailable",
+      "cycles": 0,
+      "instructions": 0,
+      "misses": 0,
+      "refs": 0,
+      "bytes_in": 0,
+      "units_done": 0,
+      "checksum": 0,
+      "spec_suite": "intspeed",
+      "spec_size": "train",
+      "spec_score": null,
+      "spec_metric": null,
+      "spec_config": null,
+      "spec_result": null,
+      "benchmarks": []
+    }
+  ],
+  "idle_check": {
+    "cpu": "all",
+    "window_s": 1.0,
+    "busy_pct": 0.0,
+    "threshold_pct": 5.0,
+    "warn": false
+  }
+}
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench#
