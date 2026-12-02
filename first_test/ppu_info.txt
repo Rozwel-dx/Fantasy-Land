@@ -1,8 +1,37 @@
-(base) [root@localhost host_cpu_bench]# find /usr/local/PPU_SDK -maxdepth 3 -name 'hgcc*' -o -name 'hggc*compile*' 2>/dev/null
-/usr/local/PPU_SDK/bin/hgcc
-(base) [root@localhost host_cpu_bench]# nm -D /usr/local/PPU_SDK/targets/x86_64-linux/lib/libacblas.so /usr/local/PPU_SDK/targets/x86_64-linux/lib/libhgml.so 2>/dev/null | grep -iE 'add|axpy|elementwise|binary'
-0000000000006d30 T acblasAxpyEx@@libacblas.so
-0000000000006f30 T acblasDaxpy_v2@@libacblas.so
-0000000000006e50 T acblasSaxpy_v2@@libacblas.so
-000000000000f550 T hgmlDeviceGetAddressingMode@@libhgml.so
-                 U readdir@@GLIBC_2.2.5
+现在我需要你先用 hgcc 把 kernel 编出来，把 fatbin 给我。请在 PPU 服务器上执行：
+
+cat > /tmp/host_bench_add.cu <<'EOF'
+extern "C" __global__ void host_bench_add(const float *a, const float *b, float *c, int n) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < n) c[i] = a[i] + b[i];
+}
+EOF
+
+# 编成 fatbin（如果 -fatbin 不认识，换 -cubin 试试）
+/usr/local/PPU_SDK/bin/hgcc -fatbin -o /tmp/host_bench_add.fatbin /tmp/host_bench_add.cu
+
+ls -la /tmp/host_bench_add.fatbin
+# 输出成 C 数组（我直接内嵌用）
+xxd -i /tmp/host_bench_add.fatbin
+把这两样发我：
+
+ls -la 的文件大小（确认 fatbin 多大，能不能内嵌）。
+xxd -i 的完整输出（这就是我要内嵌的字节数组）。
+同时帮我确认两个头文件里的类型定义（我要照着写 C 结构）
+# hggcKernel_t 和 hggcStream_t 是什么类型（指针还是句柄）
+grep -n -E 'typedef.*hggcKernel_t|typedef.*hggcStream_t|typedef.*hggcLibrary_t' \
+  /usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h \
+  /usr/local/PPU_SDK/targets/x86_64-linux/include/hggcTypedefs.h 2>/dev/null
+
+# dim3 结构体定义（hggcLaunchKernel 用到的 gridDim/blockDim）
+grep -n -B2 -A8 'struct dim3\|typedef.*dim3' \
+  /usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h \
+  /usr/local/PPU_SDK/targets/x86_64-linux/include/hggcTypedefs.h 2>/dev/null
+我拿到这些之后会做的
+把 fatbin 字节内嵌进 device.c（像 CUDA 内嵌 PTX 那样）。
+加 hggcLibraryLoadData + hggcLibraryGetKernel + hggcLaunchKernel 的函数指针。
+给 PPU 写一个 ppu_prepare_launch（加载 kernel、prepare 时完成第一次下发），device_launch_once/device_operator_once 改成真 Add 下发。
+编译验证（在 PPU 服务器上）。
+注：XPU（昆仑芯）那边要真 Add 需要昆仑芯自己的编译器编 kernel，和 PPU 是两套。我们先把 PPU 做通，XPU 的 kernel 编译方式你如果知道也一并告诉我（或先只对齐 PPU）。
+
+先把上面的 fatbin 和两个 typedef 贴给我。
