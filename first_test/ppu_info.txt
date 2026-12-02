@@ -1,0 +1,596 @@
+(base) [root@localhost host_cpu_bench]# grep -n -B2 -A15 -E 'hggcLaunchKernel|hggcLibraryLoadData|hggcLibraryLoadFromFile|hggcGetKernel|hggcLibraryGetKernel|hggcModuleLoadData|hggcFuncGetAttributes' \
+>   /usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h \
+>   /usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h \
+>   /usr/local/PPU_SDK/targets/x86_64-linux/include/hggc.h 2>/dev/null
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-110-#define hggcSignalExternalSemaphoresAsync  __HGGCRT_API_PTSZ(hggcSignalExternalSemaphoresAsync)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-111-#define hggcWaitExternalSemaphoresAsync    __HGGCRT_API_PTSZ(hggcWaitExternalSemaphoresAsync)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:112:    #define hggcLaunchKernel               __HGGCRT_API_PTSZ(hggcLaunchKernel)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:113:    #define hggcLaunchKernelExC            __HGGCRT_API_PTSZ(hggcLaunchKernelExC)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-114-    #define hggcLaunchHostFunc             __HGGCRT_API_PTSZ(hggcLaunchHostFunc)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-115-    #define hggcLaunchHostFunc_v2          __HGGCRT_API_PTSZ(hggcLaunchHostFunc_v2)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-116-    #define hggcMemPrefetchAsync           __HGGCRT_API_PTSZ(hggcMemPrefetchAsync)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-117-    #define hggcMemPrefetchBatchAsync           __HGGCRT_API_PTSZ(hggcMemPrefetchBatchAsync)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-118-    #define hggcMemDiscardBatchAsync            __HGGCRT_API_PTSZ(hggcMemDiscardBatchAsync)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-119-    #define hggcMemDiscardAndPrefetchBatchAsync __HGGCRT_API_PTSZ(hggcMemDiscardAndPrefetchBatchAsync)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-120-    #define hggcLaunchCooperativeKernel    __HGGCRT_API_PTSZ(hggcLaunchCooperativeKernel)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-121-    #define hggcStreamCopyAttributes       __HGGCRT_API_PTSZ(hggcStreamCopyAttributes)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-122-    #define hggcStreamGetAttribute         __HGGCRT_API_PTSZ(hggcStreamGetAttribute)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-123-    #define hggcStreamSetAttribute         __HGGCRT_API_PTSZ(hggcStreamSetAttribute)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-124-    #define hggcMallocAsync                __HGGCRT_API_PTSZ(hggcMallocAsync)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-125-    #define hggcFreeAsync                  __HGGCRT_API_PTSZ(hggcFreeAsync)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-126-    #define hggcMallocFromPoolAsync        __HGGCRT_API_PTSZ(hggcMallocFromPoolAsync)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-127-    #define hggcGetDriverEntryPoint        __HGGCRT_API_PTSZ(hggcGetDriverEntryPoint)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-128-    #define hggcGetDriverEntryPointByVersion  __HGGCRT_API_PTSZ(hggcGetDriverEntryPointByVersion)
+--
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-324- */
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-325-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:326:extern __host__ hggcError_t HGGCRTAPI hggcLibraryLoadData(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-327-    hggcLibrary_t *library,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-328-    const void *code,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-329-    enum hggcJitOption *jitOptions,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-330-    void **jitOptionsValues,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-331-    unsigned int numJitOptions,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-332-    enum hggcLibraryOption *libraryOptions,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-333-    void** libraryOptionValues,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-334-    unsigned int numLibraryOptions);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-335-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:336:extern __host__ hggcError_t HGGCRTAPI hggcLibraryLoadFromFile(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-337-    hggcLibrary_t *library,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-338-    const char *fileName,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-339-    enum hggcJitOption *jitOptions,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-340-    void **jitOptionsValues,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-341-    unsigned int numJitOptions,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-342-    enum hggcLibraryOption *libraryOptions,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-343-    void **libraryOptionValues,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-344-    unsigned int numLibraryOptions);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-345-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-346-extern __host__ hggcError_t HGGCRTAPI hggcLibraryUnload(hggcLibrary_t library);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-347-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:348:extern __host__ hggcError_t HGGCRTAPI hggcLibraryGetKernel(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-349-    hggcKernel_t *pKernel,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-350-    hggcLibrary_t library,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-351-    const char *name);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-352-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-353-extern __host__ hggcError_t HGGCRTAPI hggcLibraryGetGlobal(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-354-    void **dptr,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-355-    size_t *bytes,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-356-    hggcLibrary_t library,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-357-    const char *name);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-358-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-359-extern __host__ hggcError_t HGGCRTAPI hggcLibraryGetManaged(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-360-    void **dptr,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-361-    size_t *bytes,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-362-    hggcLibrary_t library,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-363-    const char *name);
+--
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-368-    const char *symbol);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-369-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:370:extern __host__ hggcError_t HGGCRTAPI hggcLibraryGetKernelCount(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-371-    unsigned int *count,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-372-    hggcLibrary_t lib);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-373-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-374-extern __host__ hggcError_t HGGCRTAPI hggcLibraryEnumerateKernels(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-375-    hggcKernel_t *kernels,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-376-    unsigned int numKernels,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-377-    hggcLibrary_t lib);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-378-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-379-extern __host__ hggcError_t HGGCRTAPI hggcKernelSetAttributeForDevice(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-380-    hggcKernel_t kernel,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-381-    enum hggcFuncAttribute attr,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-382-    int value,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-383-    int device);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-384-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-385-extern __host__ hggcError_t HGGCRTAPI hggcGetFuncBySymbol(
+--
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-387-    const void* symbolPtr);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-388-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:389:extern __host__ hggcError_t HGGCRTAPI hggcGetKernel(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-390-    hggcKernel_t *kernelPtr,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-391-    const void *entryFuncAddr);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-392-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-393-/** @} */ /* END HGGCRT_MODULE */
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-394-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-395-/**
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-396- * \defgroup HGGCRT_MEMCPY Memory Copy Handling
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-397- *
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-398- * @{
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-399- */
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-400-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-401-extern __host__ hggcError_t HGGCRTAPI hggcMemcpy(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-402-    void *dst,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-403-    const void *src,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-404-    size_t count,
+--
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1192- */
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1193-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:1194:extern __host__ hggcError_t HGGCRTAPI hggcLaunchKernel(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1195-    const void *func,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1196-    dim3 gridDim,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1197-    dim3 blockDim,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1198-    void **args,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1199-    size_t sharedMem,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1200-    hggcStream_t stream);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1201-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:1202:extern __host__ hggcError_t HGGCRTAPI hggcLaunchKernelExC(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1203-    const hggcLaunchConfig_t *config,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1204-    const void *func,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1205-    void **args);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1206-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1207-extern __host__ hggcError_t HGGCRTAPI hggcLaunchCooperativeKernel(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1208-    const void *func,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1209-    dim3 gridDim,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1210-    dim3 blockDim,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1211-    void **args,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1212-    size_t sharedMem,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1213-    hggcStream_t stream);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1214-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1215-extern __host__ hggcError_t HGGCRTAPI hggcFuncSetCacheConfig(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1216-    const void *func,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1217-    enum hggcFuncCache cacheConfig);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1218-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:1219:extern __host__ __hggcrt_builtin__ hggcError_t HGGCRTAPI hggcFuncGetAttributes(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1220-    struct hggcFuncAttributes *attr,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1221-    const void *func);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1222-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1223-extern __host__ __hggcrt_builtin__ hggcError_t HGGCRTAPI hggcFuncSetAttribute(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1224-    const void *func,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1225-    enum hggcFuncAttribute attr,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1226-    int value);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1227-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1228-extern __host__ __hggcrt_builtin__ hggcError_t HGGCRTAPI hggcFuncGetName(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1229-    const char **name,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1230-    const void *func);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1231-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1232-extern __host__ __hggcrt_builtin__ hggcError_t HGGCRTAPI hggcFuncGetParamInfo(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1233-    const void *func,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-1234-    size_t paramIndex,
+--
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2062-    #undef hggcStreamAttachMemAsync
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2063-    #undef hggcStreamSynchronize
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:2064:    #undef hggcLaunchKernel
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:2065:    #undef hggcLaunchKernelExC
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2066-    #undef hggcLaunchHostFunc
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2067-    #undef hggcLaunchHostFunc_v2
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2068-    #undef hggcMemPrefetchAsync
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2069-    #undef hggcMemPrefetchBatchAsync
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2070-    #undef hggcMemDiscardBatchAsync
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2071-    #undef hggcMemDiscardAndPrefetchBatchAsync
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2072-    #undef hggcLaunchCooperativeKernel
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2073-    #undef hggcSignalExternalSemaphoresAsync
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2074-    #undef hggcWaitExternalSemaphoresAsync
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2075-    #undef hggcGraphInstantiateWithParams
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2076-    #undef hggcGraphUpload
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2077-    #undef hggcGraphLaunch
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2078-    #undef hggcStreamBeginCapture
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2079-    #undef hggcStreamBeginRecaptureToGraph
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2080-    #undef hggcStreamBeginCaptureToGraph
+--
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2136-    extern __host__ __hggcrt_builtin__ hggcError_t HGGCRTAPI hggcStreamAttachMemAsync(hggcStream_t stream, void *devPtr, size_t length, unsigned int flags);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2137-    extern __host__ hggcError_t HGGCRTAPI hggcStreamSynchronize(hggcStream_t stream);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:2138:    extern __host__ hggcError_t HGGCRTAPI hggcLaunchKernel(const void *func, dim3 gridDim, dim3 blockDim, void **args, size_t sharedMem, hggcStream_t stream);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:2139:    extern __host__ hggcError_t HGGCRTAPI hggcLaunchKernelExC(const hggcLaunchConfig_t *config, const void *func, void **args);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2140-    extern __host__ hggcError_t HGGCRTAPI hggcLaunchCooperativeKernel(const void *func, dim3 gridDim, dim3 blockDim, void **args, size_t sharedMem, hggcStream_t stream);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2141-    extern __host__ hggcError_t HGGCRTAPI hggcLaunchHostFunc(hggcStream_t stream, hggcHostFn_t fn, void *userData);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2142-    extern __host__ hggcError_t HGGCRTAPI hggcLaunchHostFunc_v2(hggcStream_t stream, hggcHostFn_t fn, void *userData, unsigned int syncMode);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2143-    extern __host__ hggcError_t HGGCRTAPI hggcMemPrefetchAsync(const void *devPtr, size_t count, struct hggcMemLocation location, unsigned int flags, hggcStream_t stream);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2144-    extern __host__ hggcError_t HGGCRTAPI hggcMemPrefetchBatchAsync(void **dptrs, size_t *sizes, size_t count, struct hggcMemLocation *prefetchLocs, size_t *prefetchLocIdxs, size_t numPrefetchLocs, unsigned long long flags, hggcStream_t stream);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2145-    extern __host__ hggcError_t HGGCRTAPI hggcMemDiscardBatchAsync(void **dptrs, size_t *sizes, size_t count, unsigned long long flags, hggcStream_t stream);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2146-    extern __host__ hggcError_t HGGCRTAPI hggcMemDiscardAndPrefetchBatchAsync(void **dptrs, size_t *sizes, size_t count, struct hggcMemLocation *prefetchLocs, size_t *prefetchLocIdxs, size_t numPrefetchLocs, unsigned long long flags, hggcStream_t stream);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2147-    extern __host__ hggcError_t HGGCRTAPI hggcSignalExternalSemaphoresAsync(const hggcExternalSemaphore_t *extSemArray, const struct hggcExternalSemaphoreSignalParams *paramsArray, unsigned int numExtSems, hggcStream_t stream __dv(0));
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2148-    extern __host__ hggcError_t HGGCRTAPI hggcWaitExternalSemaphoresAsync(const hggcExternalSemaphore_t *extSemArray, const struct hggcExternalSemaphoreWaitParams *paramsArray, unsigned int numExtSems, hggcStream_t stream __dv(0));
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2149-    extern __host__ hggcError_t HGGCRTAPI hggcGraphInstantiateWithParams(hggcGraphExec_t *pGraphExec, hggcGraph_t graph, hggcGraphInstantiateParams *instantiateParams);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2150-    extern __host__ hggcError_t HGGCRTAPI hggcGraphUpload(hggcGraphExec_t graphExec, hggcStream_t stream);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2151-    extern __host__ hggcError_t HGGCRTAPI hggcGraphLaunch(hggcGraphExec_t graphExec, hggcStream_t stream);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2152-    extern __host__ hggcError_t HGGCRTAPI hggcStreamBeginCapture(hggcStream_t stream, enum hggcStreamCaptureMode mode);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2153-    extern __host__ hggcError_t HGGCRTAPI hggcStreamBeginRecaptureToGraph(hggcStream_t stream, enum hggcStreamCaptureMode mode, hggcGraph_t graph, struct hggcGraphRecaptureCallbackData *callbackData __dv(0));
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2154-    extern __host__ hggcError_t HGGCRTAPI hggcStreamBeginCaptureToGraph(hggcStream_t stream, hggcGraph_t graph, const hggcGraphNode_t *dependencies, const hggcGraphEdgeData *dependencyData, size_t numDependencies, enum hggcStreamCaptureMode mode);
+--
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2169-#elif defined(__HGGCRT_API_PER_THREAD_DEFAULT_STREAM)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2170-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:2171:    #undef hggcLaunchKernel
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:2172:    static __inline__ __host__ hggcError_t hggcLaunchKernel(const void *func,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2173-                                                            dim3 gridDim, dim3 blockDim,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2174-                                                            void **args, size_t sharedMem,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2175-                                                            hggcStream_t stream)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2176-    {
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:2177:        return hggcLaunchKernel_ptsz(func, gridDim, blockDim, args, sharedMem, stream);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2178-    }
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:2179:    #define hggcLaunchKernel __HGGCRT_API_PTSZ(hggcLaunchKernel)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:2180:    #undef hggcLaunchKernelExC
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:2181:    static __inline__ __host__ hggcError_t hggcLaunchKernelExC(const hggcLaunchConfig_t *config,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2182-                                                               const void *func,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2183-                                                                  void **args)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2184-    {
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:2185:        return hggcLaunchKernelExC_ptsz(config, func, args);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2186-    }
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h:2187:    #define hggcLaunchKernelExC __HGGCRT_API_PTSZ(hggcLaunchKernelExC)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2188-#endif
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2189-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2190-#if defined(__cplusplus)
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2191-}
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2192-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2193-#endif
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2194-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2195-#undef EXCLUDE_FROM_RTC
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2196-#endif
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2197-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2198-#undef __dv
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2199-#undef __HGGC_DEPRECATED
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2200-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h-2201-#endif
+--
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h-323-                                      void *stream = 0);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h-324-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h:325:extern __host__ hggcError_t HGGCRTAPI hggcLaunchKernel(const void *func, dim3 gridDim, dim3 blockDim, void **args, size_t sharedMem, hggcStream_t stream);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h-326-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h-327-// Internal only entries
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h-328-extern void** HGGCRTAPI __hggcRegisterFatBinary(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h-329-  void *fatCubin
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h-330-);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h-331-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h-332-extern void HGGCRTAPI __hggcUnregisterFatBinary(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h-333-  void **fatCubinHandle
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h-334-);
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h-335-
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h-336-extern void HGGCRTAPI __hggcRegisterFunction(
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h-337-        void   **fatCubinHandle,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h-338-  const char    *hostFun,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h-339-        char    *deviceFun,
+/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h-340-  const char    *deviceName,
+(base) [root@localhost host_cpu_bench]# grep -n -A12 -E 'hggcMemcpyKind|HggcMemcpyKind|HostToDevice|DeviceToHost|DeviceToDevice' \
+>   /usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h 2>/dev/null
+405:    enum hggcMemcpyKind kind);
+406-
+407-extern __host__ hggcError_t HGGCRTAPI hggcMemcpyPeer(
+408-    void *dst,
+409-    int dstDevice,
+410-    const void *src,
+411-    int srcDevice,
+412-    size_t count);
+413-
+414-extern __host__ hggcError_t HGGCRTAPI hggcMemcpy2D(
+415-    void *dst,
+416-    size_t dpitch,
+417-    const void *src,
+--
+421:    enum hggcMemcpyKind kind);
+422-
+423-extern __host__ hggcError_t HGGCRTAPI hggcMemcpy2DToArray(
+424-    hggcArray_t dst,
+425-    size_t wOffset,
+426-    size_t hOffset,
+427-    const void *src,
+428-    size_t spitch,
+429-    size_t width,
+430-    size_t height,
+431:    enum hggcMemcpyKind kind);
+432-
+433-extern __host__ hggcError_t HGGCRTAPI hggcMemcpy2DFromArray(
+434-    void *dst,
+435-    size_t dpitch,
+436-    hggcArray_const_t src,
+437-    size_t wOffset,
+438-    size_t hOffset,
+439-    size_t width,
+440-    size_t height,
+441:    enum hggcMemcpyKind kind);
+442-
+443-extern __host__ hggcError_t HGGCRTAPI hggcMemcpy2DArrayToArray(
+444-    hggcArray_t dst,
+445-    size_t wOffsetDst,
+446-    size_t hOffsetDst,
+447-    hggcArray_const_t src,
+448-    size_t wOffsetSrc,
+449-    size_t hOffsetSrc,
+450-    size_t width,
+451-    size_t height,
+452:    enum hggcMemcpyKind kind __dv(hggcMemcpyDeviceToDevice));
+453-
+454-extern __host__ hggcError_t HGGCRTAPI hggcMemcpyToSymbol(
+455-    const void *symbol,
+456-    const void *src,
+457-    size_t count,
+458-    size_t offset __dv(0),
+459:    enum hggcMemcpyKind kind __dv(hggcMemcpyHostToDevice));
+460-
+461-extern __host__ hggcError_t HGGCRTAPI hggcMemcpyFromSymbol(
+462-    void *dst,
+463-    const void *symbol,
+464-    size_t count,
+465-    size_t offset __dv(0),
+466:    enum hggcMemcpyKind kind __dv(hggcMemcpyDeviceToHost));
+467-
+468-extern __host__ __hggcrt_builtin__ hggcError_t HGGCRTAPI hggcMemcpyAsync(
+469-    void *dst,
+470-    const void *src,
+471-    size_t count,
+472:    enum hggcMemcpyKind kind,
+473-    hggcStream_t stream __dv(0));
+474-
+475-extern __host__ hggcError_t HGGCRTAPI hggcMemcpyPeerAsync(
+476-    void *dst,
+477-    int dstDevice,
+478-    const void *src,
+479-    int srcDevice,
+480-    size_t count,
+481-    hggcStream_t stream __dv(0));
+482-
+483-extern __host__ hggcError_t HGGCRTAPI hggcMemcpyBatchAsync(
+484-    void *const *dsts,
+--
+518:    enum hggcMemcpyKind kind,
+519-    hggcStream_t stream __dv(0));
+520-
+521-extern __host__ hggcError_t HGGCRTAPI hggcMemcpy2DToArrayAsync(
+522-    hggcArray_t dst,
+523-    size_t wOffset,
+524-    size_t hOffset,
+525-    const void *src,
+526-    size_t spitch,
+527-    size_t width,
+528-    size_t height,
+529:    enum hggcMemcpyKind kind,
+530-    hggcStream_t stream __dv(0));
+531-
+532-extern __host__ hggcError_t HGGCRTAPI hggcMemcpy2DFromArrayAsync(
+533-    void *dst,
+534-    size_t dpitch,
+535-    hggcArray_const_t src,
+536-    size_t wOffset,
+537-    size_t hOffset,
+538-    size_t width,
+539-    size_t height,
+540:    enum hggcMemcpyKind kind,
+541-    hggcStream_t stream __dv(0));
+542-
+543-extern __host__ hggcError_t HGGCRTAPI hggcMemcpyToSymbolAsync(
+544-    const void *symbol,
+545-    const void *src,
+546-    size_t count,
+547-    size_t offset,
+548:    enum hggcMemcpyKind kind,
+549-    hggcStream_t stream __dv(0));
+550-
+551-extern __host__ hggcError_t HGGCRTAPI hggcMemcpyFromSymbolAsync(
+552-    void *dst,
+553-    const void *symbol,
+554-    size_t count,
+555-    size_t offset,
+556:    enum hggcMemcpyKind kind,
+557-    hggcStream_t stream __dv(0));
+558-
+559-extern __HGGC_DEPRECATED __host__ hggcError_t HGGCRTAPI hggcMemcpyToArray(
+560-    hggcArray_t dst,
+561-    size_t wOffset,
+562-    size_t hOffset,
+563-    const void *src,
+564-    size_t count,
+565:    enum hggcMemcpyKind kind);
+566-
+567-extern __HGGC_DEPRECATED __host__ hggcError_t HGGCRTAPI hggcMemcpyFromArray(
+568-    void *dst,
+569-    hggcArray_const_t src,
+570-    size_t wOffset,
+571-    size_t hOffset,
+572-    size_t count,
+573:    enum hggcMemcpyKind kind);
+574-
+575-extern __HGGC_DEPRECATED __host__ hggcError_t HGGCRTAPI hggcMemcpyArrayToArray(
+576-    hggcArray_t dst,
+577-    size_t wOffsetDst,
+578-    size_t hOffsetDst,
+579-    hggcArray_const_t src,
+580-    size_t wOffsetSrc,
+581-    size_t hOffsetSrc,
+582-    size_t count,
+583:    enum hggcMemcpyKind kind __dv(hggcMemcpyDeviceToDevice));
+584-
+585-extern __HGGC_DEPRECATED __host__ hggcError_t HGGCRTAPI hggcMemcpyToArrayAsync(
+586-    hggcArray_t dst,
+587-    size_t wOffset,
+588-    size_t hOffset,
+589-    const void *src,
+590-    size_t count,
+591:    enum hggcMemcpyKind kind,
+592-    hggcStream_t stream __dv(0));
+593-
+594-extern __HGGC_DEPRECATED __host__ hggcError_t HGGCRTAPI hggcMemcpyFromArrayAsync(
+595-    void *dst,
+596-    hggcArray_const_t src,
+597-    size_t wOffset,
+598-    size_t hOffset,
+599-    size_t count,
+600:    enum hggcMemcpyKind kind,
+601-    hggcStream_t stream __dv(0));
+602-
+603-extern __host__ hggcError_t HGGCRTAPI hggcMemcpy3D(const struct hggcMemcpy3DParms *p);
+604-
+605-extern __host__ hggcError_t HGGCRTAPI hggcMemcpy3DPeer(const struct hggcMemcpy3DPeerParms *p);
+606-
+607-extern __host__ __hggcrt_builtin__ hggcError_t HGGCRTAPI hggcMemcpy3DAsync(
+608-    const struct hggcMemcpy3DParms *p,
+609-    hggcStream_t stream __dv(0));
+610-
+611-extern __host__ hggcError_t HGGCRTAPI hggcMemcpy3DPeerAsync(
+612-    const struct hggcMemcpy3DPeerParms *p,
+--
+1351:    enum hggcMemcpyKind kind);
+1352-
+1353-extern __host__ hggcError_t HGGCRTAPI hggcGraphAddMemcpyNodeFromSymbol(
+1354-    hggcGraphNode_t* pGraphNode,
+1355-    hggcGraph_t graph,
+1356-    const hggcGraphNode_t* pDependencies,
+1357-    size_t numDependencies,
+1358-    void* dst,
+1359-    const void* symbol,
+1360-    size_t count,
+1361-    size_t offset,
+1362:    enum hggcMemcpyKind kind);
+1363-
+1364-extern __host__ hggcError_t HGGCRTAPI hggcGraphAddMemcpyNode1D(
+1365-    hggcGraphNode_t *pGraphNode,
+1366-    hggcGraph_t graph,
+1367-    const hggcGraphNode_t *pDependencies,
+1368-    size_t numDependencies,
+1369-    void* dst,
+1370-    const void* src,
+1371-    size_t count,
+1372:    enum hggcMemcpyKind kind);
+1373-
+1374-extern __host__ hggcError_t HGGCRTAPI hggcGraphMemcpyNodeGetParams(
+1375-    hggcGraphNode_t node,
+1376-    struct hggcMemcpy3DParms *pNodeParams);
+1377-
+1378-extern __host__ hggcError_t HGGCRTAPI hggcGraphMemcpyNodeSetParams(
+1379-    hggcGraphNode_t node,
+1380-    const struct hggcMemcpy3DParms *pNodeParams);
+1381-
+1382-extern __host__ hggcError_t HGGCRTAPI hggcGraphMemcpyNodeSetParamsToSymbol(
+1383-    hggcGraphNode_t node,
+1384-    const void* symbol,
+--
+1388:    enum hggcMemcpyKind kind);
+1389-
+1390-extern __host__ hggcError_t HGGCRTAPI hggcGraphMemcpyNodeSetParamsFromSymbol(
+1391-    hggcGraphNode_t node,
+1392-    void* dst,
+1393-    const void* symbol,
+1394-    size_t count,
+1395-    size_t offset,
+1396:    enum hggcMemcpyKind kind);
+1397-
+1398-extern __host__ hggcError_t HGGCRTAPI hggcGraphMemcpyNodeSetParams1D(
+1399-    hggcGraphNode_t node,
+1400-    void* dst,
+1401-    const void* src,
+1402-    size_t count,
+1403:    enum hggcMemcpyKind kind);
+1404-
+1405-extern __host__ hggcError_t HGGCRTAPI hggcGraphAddMemsetNode(
+1406-    hggcGraphNode_t *pGraphNode,
+1407-    hggcGraph_t graph,
+1408-    const hggcGraphNode_t *pDependencies,
+1409-    size_t numDependencies,
+1410-    const struct hggcMemsetParams *pMemsetParams);
+1411-
+1412-extern __host__ hggcError_t HGGCRTAPI hggcGraphMemsetNodeGetParams(
+1413-    hggcGraphNode_t node,
+1414-    struct hggcMemsetParams *pNodeParams);
+1415-
+--
+1660:    enum hggcMemcpyKind kind);
+1661-
+1662- extern __host__ hggcError_t HGGCRTAPI hggcGraphExecMemcpyNodeSetParamsFromSymbol(
+1663-    hggcGraphExec_t hGraphExec,
+1664-    hggcGraphNode_t node,
+1665-    void* dst,
+1666-    const void* symbol,
+1667-    size_t count,
+1668-    size_t offset,
+1669:    enum hggcMemcpyKind kind);
+1670-
+1671- extern __host__ hggcError_t HGGCRTAPI hggcGraphExecMemcpyNodeSetParams1D(
+1672-    hggcGraphExec_t hGraphExec,
+1673-    hggcGraphNode_t node,
+1674-    void* dst,
+1675-    const void* src,
+1676-    size_t count,
+1677:    enum hggcMemcpyKind kind);
+1678-
+1679-extern __host__ hggcError_t HGGCRTAPI hggcGraphExecMemsetNodeSetParams(
+1680-    hggcGraphExec_t hGraphExec,
+1681-    hggcGraphNode_t node,
+1682-    const struct hggcMemsetParams *pNodeParams);
+1683-
+1684-extern __host__ hggcError_t HGGCRTAPI hggcGraphExecHostNodeSetParams(
+1685-    hggcGraphExec_t hGraphExec,
+1686-    hggcGraphNode_t node,
+1687-    const struct hggcHostNodeParams *pNodeParams);
+1688-
+1689-extern __host__ hggcError_t HGGCRTAPI hggcGraphExecChildGraphNodeSetParams(
+--
+2094:    extern __host__ hggcError_t HGGCRTAPI hggcMemcpy(void *dst, const void *src, size_t count, enum hggcMemcpyKind kind);
+2095:    extern __host__ hggcError_t HGGCRTAPI hggcMemcpyToSymbol(const void *symbol, const void *src, size_t count, size_t offset __dv(0), enum hggcMemcpyKind kind __dv(hggcMemcpyHostToDevice));
+2096:    extern __host__ hggcError_t HGGCRTAPI hggcMemcpyFromSymbol(void *dst, const void *symbol, size_t count, size_t offset __dv(0), enum hggcMemcpyKind kind __dv(hggcMemcpyDeviceToHost));
+2097:    extern __host__ hggcError_t HGGCRTAPI hggcMemcpy2D(void *dst, size_t dpitch, const void *src, size_t spitch, size_t width, size_t height, enum hggcMemcpyKind kind);
+2098:    extern __host__ hggcError_t HGGCRTAPI hggcMemcpyToArray(hggcArray_t dst, size_t wOffset, size_t hOffset, const void *src, size_t count, enum hggcMemcpyKind kind);
+2099:    extern __host__ hggcError_t HGGCRTAPI hggcMemcpy2DToArray(hggcArray_t dst, size_t wOffset, size_t hOffset, const void *src, size_t spitch, size_t width, size_t height, enum hggcMemcpyKind kind);
+2100:    extern __host__ hggcError_t HGGCRTAPI hggcMemcpyFromArray(void *dst, hggcArray_const_t src, size_t wOffset, size_t hOffset, size_t count, enum hggcMemcpyKind kind);
+2101:    extern __host__ hggcError_t HGGCRTAPI hggcMemcpy2DFromArray(void *dst, size_t dpitch, hggcArray_const_t src, size_t wOffset, size_t hOffset, size_t width, size_t height, enum hggcMemcpyKind kind);
+2102:    extern __host__ hggcError_t HGGCRTAPI hggcMemcpyArrayToArray(hggcArray_t dst, size_t wOffsetDst, size_t hOffsetDst, hggcArray_const_t src, size_t wOffsetSrc, size_t hOffsetSrc, size_t count, enum hggcMemcpyKind kind __dv(hggcMemcpyDeviceToDevice));
+2103:    extern __host__ hggcError_t HGGCRTAPI hggcMemcpy2DArrayToArray(hggcArray_t dst, size_t wOffsetDst, size_t hOffsetDst, hggcArray_const_t src, size_t wOffsetSrc, size_t hOffsetSrc, size_t width, size_t height, enum hggcMemcpyKind kind __dv(hggcMemcpyDeviceToDevice));
+2104-    extern __host__ hggcError_t HGGCRTAPI hggcMemcpy3D(const struct hggcMemcpy3DParms *p);
+2105-    extern __host__ hggcError_t HGGCRTAPI hggcMemcpy3DPeer(const struct hggcMemcpy3DPeerParms *p);
+2106-    extern __host__ hggcError_t HGGCRTAPI hggcMemcpyBatchAsync(void *const *dsts, const void *const *srcs, const size_t *sizes, size_t count, struct hggcMemcpyAttributes *attrs, size_t *attrsIdxs, size_t numAttrs, hggcStream_t stream);
+2107-    extern __host__ hggcError_t HGGCRTAPI hggcMemcpy3DBatchAsync(size_t numOps, struct hggcMemcpy3DBatchOp *opList, unsigned long long flags, hggcStream_t stream);
+2108-    extern __host__ hggcError_t HGGCRTAPI hggcMemcpyWithAttributesAsync(void *dst, const void *src, size_t size, struct hggcMemcpyAttributes *attr, hggcStream_t stream);
+2109-    extern __host__ hggcError_t HGGCRTAPI hggcMemcpy3DWithAttributesAsync(struct hggcMemcpy3DBatchOp *op, unsigned long long flags, hggcStream_t stream);
+2110-    extern __host__ hggcError_t HGGCRTAPI hggcMemset(void *devPtr, int value, size_t count);
+2111-    extern __host__ hggcError_t HGGCRTAPI hggcMemset2D(void *devPtr, size_t pitch, int value, size_t width, size_t height);
+2112-    extern __host__ hggcError_t HGGCRTAPI hggcMemset3D(struct hggcPitchedPtr pitchedDevPtr, int value, struct hggcExtent extent);
+2113:    extern __host__ __hggcrt_builtin__ hggcError_t HGGCRTAPI hggcMemcpyAsync(void *dst, const void *src, size_t count, enum hggcMemcpyKind kind, hggcStream_t stream __dv(0));
+2114:    extern __host__ hggcError_t HGGCRTAPI hggcMemcpyToSymbolAsync(const void *symbol, const void *src, size_t count, size_t offset, enum hggcMemcpyKind kind, hggcStream_t stream __dv(0));
+2115:    extern __host__ hggcError_t HGGCRTAPI hggcMemcpyFromSymbolAsync(void *dst, const void *symbol, size_t count, size_t offset, enum hggcMemcpyKind kind, hggcStream_t stream __dv(0));
+2116:    extern __host__ __hggcrt_builtin__ hggcError_t HGGCRTAPI hggcMemcpy2DAsync(void *dst, size_t dpitch, const void *src, size_t spitch, size_t width, size_t height, enum hggcMemcpyKind kind, hggcStream_t stream __dv(0));
+2117:    extern __host__ hggcError_t HGGCRTAPI hggcMemcpyToArrayAsync(hggcArray_t dst, size_t wOffset, size_t hOffset, const void *src, size_t count, enum hggcMemcpyKind kind, hggcStream_t stream __dv(0));
+2118:    extern __host__ hggcError_t HGGCRTAPI hggcMemcpy2DToArrayAsync(hggcArray_t dst, size_t wOffset, size_t hOffset, const void *src, size_t spitch, size_t width, size_t height, enum hggcMemcpyKind kind, hggcStream_t stream __dv(0));
+2119:    extern __host__ hggcError_t HGGCRTAPI hggcMemcpyFromArrayAsync(void *dst, hggcArray_const_t src, size_t wOffset, size_t hOffset, size_t count, enum hggcMemcpyKind kind, hggcStream_t stream __dv(0));
+2120:    extern __host__ hggcError_t HGGCRTAPI hggcMemcpy2DFromArrayAsync(void *dst, size_t dpitch, hggcArray_const_t src, size_t wOffset, size_t hOffset, size_t width, size_t height, enum hggcMemcpyKind kind, hggcStream_t stream __dv(0));
+2121-    extern __host__ __hggcrt_builtin__ hggcError_t HGGCRTAPI hggcMemcpy3DAsync(const struct hggcMemcpy3DParms *p, hggcStream_t stream __dv(0));
+2122-    extern __host__ hggcError_t HGGCRTAPI hggcMemcpy3DPeerAsync(const struct hggcMemcpy3DPeerParms *p, hggcStream_t stream __dv(0));
+2123-    extern __host__ __hggcrt_builtin__ hggcError_t HGGCRTAPI hggcMemsetAsync(void *devPtr, int value, size_t count, hggcStream_t stream __dv(0));
+2124-    extern __host__ __hggcrt_builtin__ hggcError_t HGGCRTAPI hggcMemset2DAsync(void *devPtr, size_t pitch, int value, size_t width, size_t height, hggcStream_t stream __dv(0));
+2125-    extern __host__ __hggcrt_builtin__ hggcError_t HGGCRTAPI hggcMemset3DAsync(struct hggcPitchedPtr pitchedDevPtr, int value, struct hggcExtent extent, hggcStream_t stream __dv(0));
+2126-    extern __host__ hggcError_t HGGCRTAPI hggcStreamQuery(hggcStream_t stream);
+2127-    extern __host__ __hggcrt_builtin__ hggcError_t HGGCRTAPI hggcStreamGetDevice(hggcStream_t hStream, int *device);
+2128-    extern __host__ hggcError_t HGGCRTAPI hggcStreamGetDevResource(hggcStream_t hStream, hggcDevResource *resource, enum hggcDevResourceType type);
+2129-    extern __host__ __hggcrt_builtin__ hggcError_t HGGCRTAPI hggcStreamGetFlags(hggcStream_t hStream, unsigned int *flags);
+2130-    extern __host__ __hggcrt_builtin__ hggcError_t HGGCRTAPI hggcStreamGetId(hggcStream_t hStream, unsigned long long *streamId);
+2131-    extern __host__ __hggcrt_builtin__ hggcError_t HGGCRTAPI hggcStreamGetPriority(hggcStream_t hStream, int *priority);
+2132-    extern __host__ __hggcrt_builtin__ hggcError_t HGGCRTAPI hggcEventRecord(hggcEvent_t event, hggcStream_t stream __dv(0));
+(base) [root@localhost host_cpu_bench]# nm -D /usr/local/PPU_SDK/targets/x86_64-linux/lib/libhggcrt.13.0.so | grep -iE 'Module|Library|Kernel|Launch|Func|Fatbin|rtc' | awk '{print $3}'
+__hggcInitModule@@libhggcrt.so.13
+__hggcRegisterFatBinary@@libhggcrt.so.13
+__hggcRegisterFatBinaryEnd@@libhggcrt.so.13
+__hggcRegisterFunction@@libhggcrt.so.13
+__hggcUnregisterFatBinary@@libhggcrt.so.13
+hggcFuncGetAttributes@@libhggcrt.so.13
+hggcFuncGetName@@libhggcrt.so.13
+hggcFuncGetParamCount@@libhggcrt.so.13
+hggcFuncGetParamInfo@@libhggcrt.so.13
+hggcFuncSetAttribute@@libhggcrt.so.13
+hggcFuncSetCacheConfig@@libhggcrt.so.13
+hggcFuncSetSharedMemConfig@@libhggcrt.so.13
+hggcGetFuncBySymbol@@libhggcrt.so.13
+hggcGetKernel@@libhggcrt.so.13
+hggcGraphAddKernelNode@@libhggcrt.so.13
+hggcGraphExecKernelNodeSetParams@@libhggcrt.so.13
+hggcGraphKernelNodeCopyAttributes@@libhggcrt.so.13
+hggcGraphKernelNodeGetAttribute@@libhggcrt.so.13
+hggcGraphKernelNodeGetParams@@libhggcrt.so.13
+hggcGraphKernelNodeSetAttribute@@libhggcrt.so.13
+hggcGraphKernelNodeSetParams@@libhggcrt.so.13
+hggcGraphLaunch@@libhggcrt.so.13
+hggcGraphLaunch_ptsz@@libhggcrt.so.13
+hggcKernelSetAttributeForDevice@@libhggcrt.so.13
+hggcLaunchCooperativeKernel@@libhggcrt.so.13
+hggcLaunchCooperativeKernel_ptsz@@libhggcrt.so.13
+hggcLaunchHostFunc@@libhggcrt.so.13
+hggcLaunchHostFunc_ptsz@@libhggcrt.so.13
+hggcLaunchHostFunc_v2@@libhggcrt.so.13
+hggcLaunchHostFunc_v2_ptsz@@libhggcrt.so.13
+hggcLaunchKernel@@libhggcrt.so.13
+hggcLaunchKernelExC@@libhggcrt.so.13
+hggcLaunchKernelExC_ptsz@@libhggcrt.so.13
+hggcLaunchKernel_ptsz@@libhggcrt.so.13
+hggcLibraryEnumerateKernels@@libhggcrt.so.13
+hggcLibraryGetGlobal@@libhggcrt.so.13
+hggcLibraryGetKernel@@libhggcrt.so.13
+hggcLibraryGetKernelCount@@libhggcrt.so.13
+hggcLibraryGetManaged@@libhggcrt.so.13
+hggcLibraryGetUnifiedFunction@@libhggcrt.so.13
+hggcLibraryLoadData@@libhggcrt.so.13
+hggcLibraryLoadFromFile@@libhggcrt.so.13
+hggcLibraryUnload@@libhggcrt.so.13
+(base) [root@localhost host_cpu_bench]# find /usr/local/PPU_SDK /usr/local/xpu-5.0.21.10 -name '*.cu' -o -name '*.cpp' -o -name '*.c' 2>/dev/null | xargs grep -l 'hggcLaunchKernel\|xpu_launch_async' 2>/dev/null | head
+(base) [root@localhost host_cpu_bench]#
