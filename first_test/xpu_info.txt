@@ -1,0 +1,259 @@
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# find /usr/local/xpu-5.0.21.10 /usr/include -name '*.h' 2>/dev/null | xargs grep -l 'xpu_launch_async' 2>/dev/null
+/usr/local/xpu-5.0.21.10/include/xpu/runtime.h
+/usr/local/xpu-5.0.21.10/include/cudaKL.h
+/usr/local/xpu-5.0.21.10/include/cuda.h
+/usr/local/xpu-5.0.21.10/include/cuda_etbl/tools_cuda_api_meta.h
+/usr/local/xpu-5.0.21.10/include/cudaTypedefs.h
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# grep -n -B2 -A20 -E 'xpu_launch_async|xpu_launch_config|xpu_launch_argument_set' /usr/local/xpu-5.0.21.10/include/xpu/runtime.h
+323-///
+324-///         调用配置是传给XPURT的参数，运行时会解析配置信息，并根据配置进行函数调用。
+325:/// \note   调用 \ref xpu_launch_async 之前需要先调用本函数
+326-/// \param[in] nclusters  Number of Clusters needed to compute this kernel
+327-/// \param[in] ncores     Number of Cores needed in each Cluster
+328-/// \param[in] stream     Stream to launch this kernel on
+329-#ifndef XPURT_HEADER_INCLUDE_INTERNAL
+330-
+331:DLL_PUBLIC int xpu_launch_config(
+332-        int nclusters,
+333-        int ncores,
+334-#if defined(__cplusplus)
+335-        XPUStream stream = NULL
+336-#else
+337-        XPUStream stream
+338-#endif
+339-        );
+340-
+341-#else
+342-
+343:DLL_PUBLIC int xpu_launch_config(uint64_t nclusters_u64, ...);
+344-
+345-#endif // XPURT_HEADER_INCLUDE_INTERNAL
+346-
+347-struct xpu_dim3
+348-{
+349-    unsigned int x, y, z;
+350-#if defined(__cplusplus)
+351-#if __cplusplus >= 201103L
+352-    constexpr xpu_dim3(unsigned int vx = 1, unsigned int vy = 1, unsigned int vz = 1) : x(vx), y(vy), z(vz) {}
+353-    //__host__ __device__ constexpr xpu_dim3(uint3 v) : x(v.x), y(v.y), z(v.z) {}
+354-    //__host__ __device__ constexpr operator uint3(void) const { return uint3{x, y, z}; }
+355-#else
+356-    xpu_dim3(unsigned int vx = 1, unsigned int vy = 1, unsigned int vz = 1) : x(vx), y(vy), z(vz) {}
+357-    //__host__ __device__ xpu_dim3(uint3 v) : x(v.x), y(v.y), z(v.z) {}
+358-    //__host__ __device__ operator uint3(void) const { uint3 t; t.x = x; t.y = y; t.z = z; return t; }
+359-#endif
+360-#endif /* __cplusplus */
+361-};
+362-
+363-typedef struct xpu_dim3 xpu_dim3;
+364-
+365-// sharedMem保持类型为int
+366:DLL_PUBLIC int xpu_launch_config_v2(
+367-        xpu_dim3 gridDim,
+368-        xpu_dim3 blockDim,
+369-#if defined(__cplusplus)
+370-        int sharedMem = 0,
+371-        XPUStream stream = NULL
+372-#else
+373-        int sharedMem,
+374-        XPUStream stream
+375-#endif
+376-        );
+377-
+378-/// \brief  设定下一次函数调用的参数。
+379-///
+380-///         XPURT不会解析函数参数，而是直接将其透传给被调用的XPU函数。本函数会将 \p arg
+381-///         指向的内容拷贝到参数 \p offset 偏移的位置，拷贝大小为 \p size ，这里
+382-///         \p offset 要求4字节对齐，\p size 无此限制，但是该函数会将 \p size 向上
+383-///         对齐到4，并将参数对齐部分补0。
+384:/// \note   调用 \ref xpu_launch_async 之前需要先调用本函数
+385-/// \param[in] arg     存储参数的CPU内存地址
+386-/// \param[in] size    需要拷贝的参数字节数
+387-/// \param[in] offset  目标参数的偏移字节数
+388:DLL_PUBLIC int xpu_launch_argument_set(const void *arg, size_t size, size_t offset);
+389-
+390-/// \brief  调用一个XPU函数。
+391-///
+392-///         该函数为异步函数，如果调用配置中指定了Stream，该函数会在指定Stream上调用，否则使用
+393-///         默认Stream进行调用。指定Stream的情况下，所指定的Stream必须是在当前工作设备上创建的。
+394-///
+395:///         确保在调用XPU函数之前使用 \ref xpu_launch_config 和 \ref xpu_launch_argument_set
+396-///         配置了调用配置和调用参数。
+397-/// \param[in] func  待调用的XPU函数
+398:DLL_PUBLIC int xpu_launch_async(XPUFunc func);
+399-
+400-/// \brief  等待目标Stream上所有的函数调用完成。
+401-///
+402-///         如果不指定Stream，则等待默认Stream上所有的函数调用完成。
+403-/// \param[in] stream  待同步的XPU Stream
+404-DLL_PUBLIC int xpu_wait(
+405-#if defined(__cplusplus)
+406-        XPUStream stream = NULL
+407-#else
+408-        XPUStream stream
+409-#endif
+410-        );
+411-
+412-/// \brief  获取上一次调用的函数的执行时间（ns）。
+413-/// \note  该函数进可用于模拟器模式与PROFILING模式
+414-/// \param[out] value  返回函数的执行时间（ns）
+415-DLL_PUBLIC int xpu_last_kernel_exec_time(uint64_t *value);
+416-
+417-/// \brief  在有 klprof 处于 daemon 运行的前提下，
+418-///
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# grep -n -B2 -A20 -E 'xpu_launch_async|xpu_launch_config|xpu_launch_argument_set' /usr/local/xpu-5.0.21.10/include/cudaKL.h
+35-#endif
+36-
+37:CUresult CUDAAPI cu_xpu_launch_config_v2(dim3 gridDim, dim3 blockDim, int share_mem_size,
+38-                        uint64_t scratch_base, int scratch_size, uint64_t tba_base,
+39-                        uint64_t tma_base, int grid_id, void *stream);
+40-
+41:CUresult CUDAAPI cu_xpu_launch_argument_set_v2(const void *arg, size_t size, size_t offset);
+42-
+43:CUresult CUDAAPI cu_xpu_launch_async_v2(void *func);
+44-
+45-CUresult CUDAAPI cu_xpu_wait_v2(void *stream);
+46-
+47-#if defined(__GNUC__)
+48-  #if defined(__CUDA_API_PUSH_VISIBILITY_DEFAULT)
+49-    #pragma GCC visibility pop
+50-  #endif
+51-#endif
+52-
+53-#ifdef __cplusplus
+54-};
+55-#endif
+56-
+57-#undef __CUDA_DEPRECATED
+58-
+59-#endif
+60-
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# grep -n -B2 -A20 -E 'xpu_launch_async|xpu_launch_config|xpu_launch_argument_set' /usr/local/xpu-5.0.21.10/include/cuda.h
+15453-
+15454-/**
+15455: * \brief cu_xpu_launch_config
+15456- *
+15457- * \param nclusters - nclusters
+15458- * \param ncores    - ncores
+15459- * \param stream    - stream
+15460- *
+15461- * \return
+15462- * ::CUDA_SUCCESS,
+15463- * ::CUDA_ERROR_UNKNOWN
+15464- * \note_null_stream
+15465- * \notefnerr
+15466- *
+15467- * \sa
+15468- * ::cuGraphicsMapResources,
+15469- * ::cudaGraphicsUnmapResources
+15470- */
+15471:CUresult CUDAAPI cu_xpu_launch_config(unsigned int nclusters, unsigned int ncores, void *stream_in);
+15472-
+15473-/**
+15474: * \brief cu_xpu_launch_argument_set
+15475- *
+15476- * \param arg       - arg
+15477- * \param sz        - sz
+15478- * \param offset    - offset
+15479- *
+15480- * \return
+15481- * ::CUDA_SUCCESS,
+15482- * ::CUDA_ERROR_UNKNOWN
+15483- * \note_null_stream
+15484- * \notefnerr
+15485- *
+15486- * \sa
+15487- * ::cuGraphicsMapResources,
+15488- * ::cudaGraphicsUnmapResources
+15489- */
+15490:CUresult CUDAAPI cu_xpu_launch_argument_set(const void *arg, size_t sz, size_t offset);
+15491-
+15492-/**
+15493: * \brief cu_xpu_launch_async
+15494- *
+15495- * \param kcpu       - kcpu
+15496- *
+15497- * \return
+15498- * ::CUDA_SUCCESS,
+15499- * ::CUDA_ERROR_UNKNOWN
+15500- * \note_null_stream
+15501- * \notefnerr
+15502- *
+15503- * \sa
+15504- * ::cuGraphicsMapResources,
+15505- * ::cudaGraphicsUnmapResources
+15506- */
+15507:CUresult CUDAAPI cu_xpu_launch_async(void *kcpu);
+15508-
+15509-/**
+15510- * \brief cu_xpu_wait
+15511- *
+15512- * \param stream    - stream
+15513- *
+15514- * \return
+15515- * ::CUDA_SUCCESS,
+15516- * ::CUDA_ERROR_UNKNOWN
+15517- * \note_null_stream
+15518- * \notefnerr
+15519- *
+15520- * \sa
+15521- * ::cuGraphicsMapResources,
+15522- * ::cudaGraphicsUnmapResources
+15523- */
+15524-CUresult CUDAAPI cu_xpu_wait(void *stream_in);
+15525-
+15526-/**
+15527- * \brief cu_xpu_last_kernel_exec_time
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# grep -n -B2 -A20 -E 'xpu_launch_async|xpu_launch_config|xpu_launch_argument_set' /usr/local/xpu-5.0.21.10/include/cuda_etbl/tools_cuda_api_meta.h
+591-    ACTION( cuda,        564,   cuGraphExecHostNodeSetParams,                  0)        \
+592-    ACTION( cuda,        565,   cuMemRetainAllocationHandle,                   0)        \
+593:    ACTION( cuda,        566,   cu_xpu_launch_config,                          0)        \
+594:    ACTION( cuda,        567,   cu_xpu_launch_argument_set,                    0)        \
+595:    ACTION( cuda,        568,   cu_xpu_launch_async,                           0)        \
+596-    ACTION( cuda,        569,   cu_xpu_wait,                                   0)        \
+597-    ACTION( cuda,        570,   cuModuleGetLoadingMode,                        0)        \
+598-    ACTION( cuda,        571,   cuGetProcAddress,                              0)        \
+599-    ACTION( cuda,        572,   cuMemAllocEx,                                  0)        \
+600-    ACTION( cuda,        573,   cu_xpu_last_kernel_exec_time,                  0)        \
+601-    ACTION( cuda,        574,   cu_xpu_last_memcpy_time,                       0)        \
+602-    ACTION( cuda,        575,   cuHostPointerGetAttributes,                    0)        \
+603-
+604-#endif // file guard
+605-
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# grep -n -B2 -A20 -E 'xpu_launch_async|xpu_launch_config|xpu_launch_argument_set' /usr/local/xpu-5.0.21.10/include/cudaTypedefs.h
+911-//#endif
+912-
+913:typedef CUresult (CUDAAPI * PFN_cu_xpu_launch_config_v10020)(unsigned int nclusters, unsigned int ncores, void *stream);
+914:typedef CUresult (CUDAAPI * PFN_cu_xpu_launch_argument_set_v10020)(const void *arg, size_t sz, size_t offset);
+915:typedef CUresult (CUDAAPI * PFN_cu_xpu_launch_async_v10020)(void *kcpu);
+916-typedef CUresult (CUDAAPI * PFN_cu_xpu_wait_v10020)(void *stream_in);
+917-typedef CUresult (CUDAAPI * PFN_cu_xpu_last_kernel_exec_time_v10020)(cuuint64_t *time_ns);
+918-typedef CUresult (CUDAAPI * PFN_cu_xpu_last_memcpy_time_v10020)(cuuint64_t *time_ns);
+919-typedef CUresult (CUDAAPI * PFN_cuHostPointerGetAttributes_v10020)(unsigned int numAttributes, CUpointer_attribute *attributes, void **data, const void* hostPtr);
+920-typedef CUresult (CUDAAPI *PFN_cuModuleGetLoadingMode_v11071)(CUmoduleLoadingMode *mode);
+921-typedef CUresult (CUDAAPI *PFN_cuGetProcAddress_v11071)(const char *symbol, void **pfn, int cudaVersion, cuuint64_t flags, CUdriverProcAddressQueryResult *symbolStatus);
+922-
+923-/*
+924- * Type definitions for older versioned functions in cuda.h
+925- */
+926-#if defined(__CUDA_API_VERSION_INTERNAL)
+927-    typedef CUresult (CUDAAPI *PFN_cuMemHostRegister_v4000)(void *p, size_t bytesize, unsigned int Flags);
+928-    typedef CUresult (CUDAAPI *PFN_cuGraphicsResourceSetMapFlags_v3000)(CUgraphicsResource resource, unsigned int flags);
+929-    typedef CUresult (CUDAAPI *PFN_cuLinkCreate_v5050)(unsigned int numOptions, CUjit_option *options, void **optionValues, CUlinkState *stateOut);
+930-    typedef CUresult (CUDAAPI *PFN_cuLinkAddData_v5050)(CUlinkState state, CUjitInputType type, void *data, size_t size, const char *name, unsigned int numOptions, CUjit_option *options, void **optionValues);
+931-    typedef CUresult (CUDAAPI *PFN_cuLinkAddFile_v5050)(CUlinkState state, CUjitInputType type, const char *path, unsigned int numOptions, CUjit_option *options, void **optionValues);
+932-    typedef CUresult (CUDAAPI *PFN_cuTexRefSetAddress2D_v3020)(CUtexref hTexRef, const CUDA_ARRAY_DESCRIPTOR_v2 *desc, CUdeviceptr_v2 dptr, size_t Pitch);
+933-    typedef CUresult (CUDAAPI *PFN_cuDeviceTotalMem_v2000)(unsigned int *bytes, CUdevice_v1 dev);
+934-    typedef CUresult (CUDAAPI *PFN_cuCtxCreate_v2000)(CUcontext *pctx, unsigned int flags, CUdevice_v1 dev);
+935-    typedef CUresult (CUDAAPI *PFN_cuModuleGetGlobal_v2000)(CUdeviceptr_v1 *dptr, unsigned int *bytes, CUmodule hmod, const char *name);
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# nm -D /usr/local/xpu-5.0.21.10/so/libxpurt.so | grep -iE 'launch|module|kernel|func|load' | awk '{print $3}'
+__cudaRegisterFunction@@libxpurt.so.2
+cudaLaunchKernel@@libxpurt.so.2
+xpu_kernel_debug@@libxpurt.so.2
+xpu_kernel_debug_reset@@libxpurt.so.2
+xpu_last_kernel_exec_time@@libxpurt.so.2
+xpu_launch_argument_set@@libxpurt.so.2
+xpu_launch_async@@libxpurt.so.2
+xpu_launch_config@@libxpurt.so.2
+xpu_launch_config_v2@@libxpurt.so.2
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench#
