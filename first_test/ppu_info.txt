@@ -1,37 +1,218 @@
-现在我需要你先用 hgcc 把 kernel 编出来，把 fatbin 给我。请在 PPU 服务器上执行：
-
-cat > /tmp/host_bench_add.cu <<'EOF'
-extern "C" __global__ void host_bench_add(const float *a, const float *b, float *c, int n) {
-    int i = blockIdx.x * blockDim.x + threadIdx.x;
-    if (i < n) c[i] = a[i] + b[i];
+{
+  "schema": "host_cpu_bench/v1",
+  "label": "ppu",
+  "host": "localhost.localdomain",
+  "machine": "x86_64",
+  "idle_check": {"cpu": 66, "window_s": 1.0, "busy_pct": 0.000, "threshold_pct": 5.000, "warn": false},
+  "device_check": {"ok": true, "backend": "ppu", "device_id": 0, "detail": "cuda: nvidia-smi not found, cannot verify idle GPU | xpu: xpu-smi not found | ascend: npu-smi not found, cannot verify idle NPU | ppu: 8 PPU(s) from ppu-smi; ppu dev0 util=0% mem=1/147456MB procs=0 idle; ppu dev1 util=0% mem=1/147456MB procs=0 idle; ppu dev2 util=0% mem=1/147456MB procs=0 idle; ppu dev3 util=0% mem=1/147456MB procs=0 idle; ppu dev4 util=0% mem=1/147456MB procs=0 idle; ppu dev5 util=0% mem=1/147456MB procs=0 idle; ppu dev6 util=0% mem=1/147456MB procs=0 idle; ppu dev7 util=0% mem=1/147456MB procs=0 idle | claimed ppu id=0"},
+  "runs": [
+    {
+      "scene": "dataloader",
+      "kind": "cpu",
+      "step": 2,
+      "backend": "auto",
+      "skipped": false,
+      "bind_cpu": 66,
+      "n": 8, "c": 64, "h": 128, "w": 128,
+      "iters": 800,
+      "seconds": 0.157907,
+      "rate_mbs": 84353.853,
+      "units_s": 40530.260,
+      "unit_name": "batches",
+      "ipc": 4.652,
+      "miss_rate": 0.0000,
+      "mhz": 3013.8,
+      "cpu_util": 0.995,
+      "pmu": "ok",
+      "cycles": 473571068,
+      "instructions": 2202984423,
+      "misses": 0,
+      "refs": 0,
+      "bytes_in": 13320039200,
+      "units_done": 6400,
+      "checksum": 13817827118925
+    },
+    {
+      "scene": "h2d",
+      "kind": "copy",
+      "step": 3,
+      "backend": "ppu",
+      "skipped": false,
+      "bind_cpu": 66,
+      "n": 8, "c": 64, "h": 128, "w": 128,
+      "iters": 800,
+      "seconds": 1.752756,
+      "rate_mbs": 15315.047,
+      "units_s": 456.424,
+      "unit_name": "copies",
+      "ipc": 0.570,
+      "miss_rate": 0.0000,
+      "mhz": 3015.4,
+      "cpu_util": 0.995,
+      "pmu": "ok",
+      "cycles": 5257289977,
+      "instructions": 2994576827,
+      "misses": 0,
+      "refs": 0,
+      "bytes_in": 26843545600,
+      "units_done": 800,
+      "checksum": 418016
+    },
+    {
+      "scene": "d2h",
+      "kind": "copy",
+      "step": 3,
+      "backend": "ppu",
+      "skipped": false,
+      "bind_cpu": 66,
+      "n": 8, "c": 64, "h": 128, "w": 128,
+      "iters": 800,
+      "seconds": 3.540739,
+      "rate_mbs": 7581.339,
+      "units_s": 225.942,
+      "unit_name": "copies",
+      "ipc": 0.285,
+      "miss_rate": 0.0000,
+      "mhz": 3014.3,
+      "cpu_util": 0.995,
+      "pmu": "ok",
+      "cycles": 10620573551,
+      "instructions": 3023883338,
+      "misses": 0,
+      "refs": 0,
+      "bytes_in": 26843545600,
+      "units_done": 800,
+      "checksum": 510800
+    },
+    {
+      "scene": "preprocess",
+      "kind": "cpu",
+      "step": 4,
+      "backend": "auto",
+      "skipped": false,
+      "bind_cpu": 66,
+      "n": 8, "c": 64, "h": 128, "w": 128,
+      "iters": 800,
+      "seconds": 12.866176,
+      "rate_mbs": 2086.365,
+      "units_s": 497.428,
+      "unit_name": "samples",
+      "ipc": 2.450,
+      "miss_rate": 0.0000,
+      "mhz": 3014.5,
+      "cpu_util": 0.995,
+      "pmu": "ok",
+      "cycles": 38596448398,
+      "instructions": 94562104674,
+      "misses": 0,
+      "refs": 0,
+      "bytes_in": 26843545600,
+      "units_done": 6400,
+      "checksum": 19157200
+    },
+    {
+      "scene": "launch",
+      "kind": "launch",
+      "step": 4,
+      "backend": "ppu",
+      "skipped": false,
+      "bind_cpu": 66,
+      "n": 8, "c": 64, "h": 128, "w": 128,
+      "iters": 800,
+      "seconds": 0.180859,
+      "rate_mbs": 3.397,
+      "units_s": 283094.239,
+      "unit_name": "launches",
+      "ipc": 0.917,
+      "miss_rate": 0.0000,
+      "mhz": 3017.3,
+      "cpu_util": 0.994,
+      "pmu": "ok",
+      "cycles": 542480744,
+      "instructions": 497682202,
+      "misses": 0,
+      "refs": 0,
+      "bytes_in": 614400,
+      "units_done": 51200,
+      "checksum": 20825200
+    },
+    {
+      "scene": "operator",
+      "kind": "operator",
+      "step": 4,
+      "backend": "ppu",
+      "skipped": false,
+      "bind_cpu": 66,
+      "n": 8, "c": 64, "h": 128, "w": 128,
+      "iters": 800,
+      "seconds": 7.134238,
+      "rate_mbs": 7525.274,
+      "units_s": 112.135,
+      "unit_name": "ops",
+      "ipc": 0.412,
+      "miss_rate": 0.0000,
+      "mhz": 3022.7,
+      "cpu_util": 0.992,
+      "pmu": "ok",
+      "cycles": 21400951289,
+      "instructions": 8823451655,
+      "misses": 0,
+      "refs": 0,
+      "bytes_in": 53687091200,
+      "units_done": 800,
+      "checksum": 1811767853168
+    },
+    {
+      "scene": "tokenize",
+      "kind": "cpu",
+      "step": 5,
+      "backend": "auto",
+      "skipped": false,
+      "bind_cpu": 66,
+      "n": 8, "c": 64, "h": 128, "w": 128,
+      "iters": 800,
+      "seconds": 0.518946,
+      "rate_mbs": 202.059,
+      "units_s": 202058772.426,
+      "unit_name": "tokens",
+      "ipc": 3.805,
+      "miss_rate": 0.0000,
+      "mhz": 3013.8,
+      "cpu_util": 0.995,
+      "pmu": "ok",
+      "cycles": 1556658485,
+      "instructions": 5922589880,
+      "misses": 0,
+      "refs": 0,
+      "bytes_in": 104857600,
+      "units_done": 104857600,
+      "checksum": 108488800
+    },
+    {
+      "scene": "agent",
+      "kind": "mt",
+      "step": 5,
+      "backend": "auto",
+      "skipped": false,
+      "bind_cpu": 66,
+      "n": 8, "c": 64, "h": 128, "w": 128,
+      "iters": 800,
+      "seconds": 432.774822,
+      "rate_mbs": 31757.855,
+      "units_s": 946.451,
+      "unit_name": "tokens",
+      "ipc": 2.982,
+      "miss_rate": 0.0000,
+      "mhz": 3015.0,
+      "cpu_util": 7.953,
+      "pmu": "ok",
+      "cycles": 10377044019024,
+      "instructions": 30943228448912,
+      "misses": 0,
+      "refs": 0,
+      "bytes_in": 13744000204800,
+      "units_done": 409600,
+      "checksum": 321456000
+    }
+  ]
 }
-EOF
-
-# 编成 fatbin（如果 -fatbin 不认识，换 -cubin 试试）
-/usr/local/PPU_SDK/bin/hgcc -fatbin -o /tmp/host_bench_add.fatbin /tmp/host_bench_add.cu
-
-ls -la /tmp/host_bench_add.fatbin
-# 输出成 C 数组（我直接内嵌用）
-xxd -i /tmp/host_bench_add.fatbin
-把这两样发我：
-
-ls -la 的文件大小（确认 fatbin 多大，能不能内嵌）。
-xxd -i 的完整输出（这就是我要内嵌的字节数组）。
-同时帮我确认两个头文件里的类型定义（我要照着写 C 结构）
-# hggcKernel_t 和 hggcStream_t 是什么类型（指针还是句柄）
-grep -n -E 'typedef.*hggcKernel_t|typedef.*hggcStream_t|typedef.*hggcLibrary_t' \
-  /usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h \
-  /usr/local/PPU_SDK/targets/x86_64-linux/include/hggcTypedefs.h 2>/dev/null
-
-# dim3 结构体定义（hggcLaunchKernel 用到的 gridDim/blockDim）
-grep -n -B2 -A8 'struct dim3\|typedef.*dim3' \
-  /usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h \
-  /usr/local/PPU_SDK/targets/x86_64-linux/include/hggcTypedefs.h 2>/dev/null
-我拿到这些之后会做的
-把 fatbin 字节内嵌进 device.c（像 CUDA 内嵌 PTX 那样）。
-加 hggcLibraryLoadData + hggcLibraryGetKernel + hggcLaunchKernel 的函数指针。
-给 PPU 写一个 ppu_prepare_launch（加载 kernel、prepare 时完成第一次下发），device_launch_once/device_operator_once 改成真 Add 下发。
-编译验证（在 PPU 服务器上）。
-注：XPU（昆仑芯）那边要真 Add 需要昆仑芯自己的编译器编 kernel，和 PPU 是两套。我们先把 PPU 做通，XPU 的 kernel 编译方式你如果知道也一并告诉我（或先只对齐 PPU）。
-
-先把上面的 fatbin 和两个 typedef 贴给我。
