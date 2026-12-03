@@ -1,1011 +1,191 @@
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/find.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/copy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/fill.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/binary_search.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/transform.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/mismatch.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/copy_if.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/sort.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/async/for_each.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/async/copy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/async/transform.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/async/sort.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/async/reduce.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/async/scan.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/reverse.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/temporary_buffer.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/transform_reduce.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/uninitialized_fill.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/reduce_by_key.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/get_value.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/logical.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/unique.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/reduce.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/extrema.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/count.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/unique_by_key.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/transform_scan.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/tabulate.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/adjacent_difference.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/merge.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/malloc_and_free.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/scatter.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/inner_product.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/swap_ranges.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/iter_swap.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/remove.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/assign_value.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/replace.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/adl/scan.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/bad_alloc.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/generate.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/sequence.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/equal.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/scan_by_key.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/for_each.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/set_operations.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/partition.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/gather.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/uninitialized_copy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/per_device_resource.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/copy_backward.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/find.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/copy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/fill.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/binary_search.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/transform.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/mismatch.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/copy_if.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/sort.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/reverse.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/stable_primitive_sort.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/temporary_buffer.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/transform_reduce.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/general_copy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/uninitialized_fill.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/stable_radix_sort.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/reduce_by_key.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/get_value.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/insertion_sort.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/logical.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/unique.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/execution_policy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/trivial_copy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/reduce.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/stable_merge_sort.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/extrema.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/count.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/unique_by_key.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/transform_scan.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/tabulate.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/adjacent_difference.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/merge.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/malloc_and_free.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/scatter.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/inner_product.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/swap_ranges.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/iter_swap.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/remove.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/assign_value.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/replace.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/sequential/scan.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/internal/decompose.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/generate.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/select_system.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/sequence.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/equal.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/scan_by_key.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/for_each.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/set_operations.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/partition.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/gather.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/uninitialized_copy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/distance.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/per_device_resource.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/find.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/copy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/fill.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/binary_search.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/transform.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/mismatch.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/tag.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/copy_if.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/sort.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/reverse.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/shuffle.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/temporary_buffer.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/memory.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/transform_reduce.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/uninitialized_fill.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/reduce_by_key.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/select_system_exists.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/logical.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/advance.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/unique.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/scalar/binary_search.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/reduce.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/extrema.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/count.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/unique_by_key.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/transform_scan.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/tabulate.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/adjacent_difference.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/merge.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/scatter.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/inner_product.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/swap_ranges.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/remove.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/replace.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/detail/generic/scan.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/pointer.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/generate.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/sequence.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/equal.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/scan_by_key.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/for_each.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/set_operations.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/partition.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/gather.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/uninitialized_copy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/per_device_resource.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/find.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/copy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/fill.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/binary_search.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/transform.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/mismatch.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/copy_if.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/sort.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/reverse.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/temporary_buffer.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/transform_reduce.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/uninitialized_fill.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/reduce_by_key.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/get_value.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/logical.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/unique.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/execution_policy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/reduce.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/extrema.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/count.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/unique_by_key.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/transform_scan.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/tabulate.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/adjacent_difference.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/merge.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/malloc_and_free.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/scatter.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/inner_product.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/swap_ranges.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/iter_swap.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/par.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/remove.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/assign_value.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/replace.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/detail/scan.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/memory_resource.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/memory.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/vector.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/cpp/execution_policy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/pointer.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/generate.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/sequence.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/equal.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/scan_by_key.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/for_each.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/set_operations.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/partition.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/gather.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/uninitialized_copy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/per_device_resource.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/find.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/copy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/fill.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/binary_search.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/transform.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/mismatch.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/copy_if.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/sort.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/reverse.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/reduce_intervals.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/temporary_buffer.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/transform_reduce.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/uninitialized_fill.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/reduce_by_key.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/get_value.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/logical.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/unique.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/execution_policy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/reduce.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/extrema.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/count.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/unique_by_key.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/transform_scan.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/tabulate.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/adjacent_difference.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/merge.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/malloc_and_free.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/scatter.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/inner_product.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/swap_ranges.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/iter_swap.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/par.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/default_decomposition.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/remove.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/assign_value.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/replace.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/pragma_omp.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/detail/scan.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/memory_resource.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/memory.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/vector.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/omp/execution_policy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/system_error.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system/error_code.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/logical.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/system_error.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/limits.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/advance.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/unique.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/execution_policy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/reduce.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/extrema.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/count.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/universal_vector.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/transform_scan.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/tabulate.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/random.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/device_make_unique.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/adjacent_difference.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/merge.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/mr/tls_pool.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/mr/fancy_pointer_resource.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/mr/sync_pool.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/mr/polymorphic_adaptor.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/mr/memory_resource.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/mr/disjoint_sync_pool.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/mr/pool_options.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/mr/new.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/mr/device_memory_resource.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/mr/validator.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/mr/disjoint_tls_pool.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/mr/disjoint_pool.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/mr/allocator.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/mr/universal_memory_resource.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/mr/pool.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/mr/host_memory_resource.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/scatter.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/inner_product.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/device_free.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/functional.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/remove.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/device_malloc.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/replace.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/complex.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/transform_iterator.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/transform_output_iterator.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/iterator_adaptor.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/permutation_iterator.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/constant_iterator.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/retag.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/iterator_category_to_traversal.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/any_assign.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/device_system_tag.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/tagged_iterator.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/minimum_system.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/is_iterator_category.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/retag.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/iterator_category_to_system.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/distance_from_result.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/minimum_category.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/zip_iterator_base.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/reverse_iterator_base.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/normal_iterator.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/permutation_iterator_base.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/host_system_tag.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/join_iterator.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/tuple_of_iterator_references.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/constant_iterator_base.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/universal_categories.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/iterator_category_with_system_and_traversal.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/any_system_tag.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/iterator_traversal_tags.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/discard_iterator_base.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/iterator_facade_category.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/detail/iterator_adaptor_base.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/transform_input_output_iterator.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/iterator_categories.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/reverse_iterator.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/discard_iterator.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/zip_iterator.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/iterator_facade.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/counting_iterator.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/iterator/iterator_traits.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/pair.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/device_new.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/scan.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/thrust/optional.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acrand_discrete.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgppi_arithmetic_and_logical_operations.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acdnn_ops_train.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_pti.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acrand_philox4x32_x.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_sass_metrics.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_stream.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgppdefs.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgjpeg.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgdisassembler.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpps_initialization.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgTIXCompiler.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_ad.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_awbarrier.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acrandapi.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/generated_hggcrt_meta.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgFatbin.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_pcsampling_util.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_fp8.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_events.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggcProfiler.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggcTypedefs.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acComplex.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/cooperative_groups.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/omp/omp.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_profiler_host.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_occupancy.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_memory.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acblas.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/aclibrary_types.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpps_support_functions.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_pipeline_primitives.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acdnn.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgppi_morphological_operations.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpps_arithmetic_and_logical_operations.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acsparse_v2.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acdnn_backend.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_activity.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgToolsExt.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgToolsExtPayload.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgToolsExtCounters.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgToolsExtSemanticsCounters.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgToolsExtSemanticsTime.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgToolsExtMem.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgToolsExtMemHggcRt.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgToolsExt.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgToolsExtHggcRt.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgToolsExtOpenCL.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxExtTypes.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxExtImpl.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxInitDecls.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxInit.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxImplCore.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxImplOpenCL_v3.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxExtHelperMacros.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxLinkOnce.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxImpl.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxExtImplPayload_v1.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxExtImplMemHggcRt_v1.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxTypes.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxImplSync_v3.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxImplHggc_v3.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxExtPayloadTypeInfo.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxInitDefs.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxExtPayloadHelperInternal.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxExtInit.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxExtImplMem_v1.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxImplHggcRt_v3.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgtxDetail/hgtxExtImplCounters_v1.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgToolsExtPayloadHelper.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgToolsExtSync.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgToolsExtSemanticsScope.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgtx3/hgToolsExtHggc.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_bf16.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acrand_normal.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acsparse.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_patching.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_result.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acrand_xorwow.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_profiler_target.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgrtc.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acrand_mrg32k3a.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpps.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acrand_mtgp32dc_p_11213.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_callbacks.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acrand_kernel.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_checkpoint.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acdnn_adv_train.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acdnn_adv_infer.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgppi_threshold_and_compare_operations.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acrand.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acrand_poisson.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_awbarrier_primitives.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_target.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/generated_hggc_meta.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_callbacks.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_driver_cbid.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acrand_scrambled_sobol64.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acblas_v2.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_math_constants.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpps_statistics_functions.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpp.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_pcsampling.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgEncodeAPI.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/driver_functions.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_stdint.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_pipeline.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgppi.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_common.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgppi_geometry_transforms.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/surface_types.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acviddec.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_range_profiler.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_hgtx_cbid.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgppcore.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acrand_globals.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_profiler_api.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_pipeline_helper.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgppi_statistics_functions.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/generated_hgtx_meta.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_pmsampling.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acrand_mrg32k3a_precomputed.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_metrics.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgppi_support_functions.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acsolver_common.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acrand_mtgp32_kernel.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acblas_api.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/acfft.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_driver_cbid.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgacvid.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/accommon.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgml.h
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgComplex.h
-(base) [root@localhost home]# nm -D /usr/local/PPU_SDK/targets/x86_64-linux/lib/libhggcrt.13.0.so | grep -iE 'hggc' | awk '{print $3}'
-hggcArrayGetInfo@@libhggcrt.so.13
-hggcArrayGetMemoryRequirements@@libhggcrt.so.13
-hggcArrayGetPlane@@libhggcrt.so.13
-hggcArrayGetSparseProperties@@libhggcrt.so.13
-hggcChooseDevice@@libhggcrt.so.13
-hggcCreateChannelDesc@@libhggcrt.so.13
-hggcCreateSurfaceObject@@libhggcrt.so.13
-hggcCreateTextureObject@@libhggcrt.so.13
-hggcCtxResetPersistingL2Cache@@libhggcrt.so.13
-hggcDestroyExternalMemory@@libhggcrt.so.13
-hggcDestroyExternalSemaphore@@libhggcrt.so.13
-hggcDestroySurfaceObject@@libhggcrt.so.13
-hggcDestroyTextureObject@@libhggcrt.so.13
-hggcDeviceCanAccessPeer@@libhggcrt.so.13
-hggcDeviceDisablePeerAccess@@libhggcrt.so.13
-hggcDeviceEnablePeerAccess@@libhggcrt.so.13
-hggcDeviceFlushGPUDirectRDMAWrites@@libhggcrt.so.13
-hggcDeviceGetAttribute@@libhggcrt.so.13
-hggcDeviceGetByPCIBusId@@libhggcrt.so.13
-hggcDeviceGetCacheConfig@@libhggcrt.so.13
-hggcDeviceGetDefaultMemPool@@libhggcrt.so.13
-hggcDeviceGetDevResource@@libhggcrt.so.13
-hggcDeviceGetExecutionCtx@@libhggcrt.so.13
-hggcDeviceGetGraphMemAttribute@@libhggcrt.so.13
-hggcDeviceGetHgSciSyncAttributes@@libhggcrt.so.13
-hggcDeviceGetHostAtomicCapabilities@@libhggcrt.so.13
-hggcDeviceGetLimit@@libhggcrt.so.13
-hggcDeviceGetMemPool@@libhggcrt.so.13
-hggcDeviceGetP2PAtomicCapabilities@@libhggcrt.so.13
-hggcDeviceGetP2PAttribute@@libhggcrt.so.13
-hggcDeviceGetPCIBusId@@libhggcrt.so.13
-hggcDeviceGetSharedMemConfig@@libhggcrt.so.13
-hggcDeviceGetStreamPriorityRange@@libhggcrt.so.13
-hggcDeviceGetTexture1DLinearMaxWidth@@libhggcrt.so.13
-hggcDeviceGraphMemTrim@@libhggcrt.so.13
-hggcDeviceRegisterAsyncNotification@@libhggcrt.so.13
-hggcDeviceReset@@libhggcrt.so.13
-hggcDeviceSetCacheConfig@@libhggcrt.so.13
-hggcDeviceSetGraphMemAttribute@@libhggcrt.so.13
-hggcDeviceSetLimit@@libhggcrt.so.13
-hggcDeviceSetMemPool@@libhggcrt.so.13
-hggcDeviceSetSharedMemConfig@@libhggcrt.so.13
-hggcDeviceSynchronize@@libhggcrt.so.13
-hggcDeviceUnregisterAsyncNotification@@libhggcrt.so.13
-hggcDevResourceGenerateDesc@@libhggcrt.so.13
-hggcDevSmResourceSplit@@libhggcrt.so.13
-hggcDevSmResourceSplitByCount@@libhggcrt.so.13
-hggcDriverGetVersion@@libhggcrt.so.13
-hggcEventCreate@@libhggcrt.so.13
-hggcEventCreateWithFlags@@libhggcrt.so.13
-hggcEventDestroy@@libhggcrt.so.13
-hggcEventElapsedTime@@libhggcrt.so.13
-hggcEventQuery@@libhggcrt.so.13
-hggcEventRecord@@libhggcrt.so.13
-hggcEventRecord_ptsz@@libhggcrt.so.13
-hggcEventRecordWithFlags@@libhggcrt.so.13
-hggcEventRecordWithFlags_ptsz@@libhggcrt.so.13
-hggcEventSynchronize@@libhggcrt.so.13
-hggcExecutionCtxDestroy@@libhggcrt.so.13
-hggcExecutionCtxGetDevice@@libhggcrt.so.13
-hggcExecutionCtxGetDevResource@@libhggcrt.so.13
-hggcExecutionCtxGetId@@libhggcrt.so.13
-hggcExecutionCtxRecordEvent@@libhggcrt.so.13
-hggcExecutionCtxStreamCreate@@libhggcrt.so.13
-hggcExecutionCtxSynchronize@@libhggcrt.so.13
-hggcExecutionCtxWaitEvent@@libhggcrt.so.13
-hggcExternalMemoryGetMappedBuffer@@libhggcrt.so.13
-hggcExternalMemoryGetMappedMipmappedArray@@libhggcrt.so.13
-hggcFree@@libhggcrt.so.13
-hggcFreeArray@@libhggcrt.so.13
-hggcFreeAsync@@libhggcrt.so.13
-hggcFreeAsync_ptsz@@libhggcrt.so.13
-hggcFreeHost@@libhggcrt.so.13
-hggcFreeMipmappedArray@@libhggcrt.so.13
-hggcFuncGetAttributes@@libhggcrt.so.13
-hggcFuncGetName@@libhggcrt.so.13
-hggcFuncGetParamCount@@libhggcrt.so.13
-hggcFuncGetParamInfo@@libhggcrt.so.13
-hggcFuncSetAttribute@@libhggcrt.so.13
-hggcFuncSetCacheConfig@@libhggcrt.so.13
-hggcFuncSetSharedMemConfig@@libhggcrt.so.13
-hggcGetChannelDesc@@libhggcrt.so.13
-hggcGetDevice@@libhggcrt.so.13
-hggcGetDeviceCount@@libhggcrt.so.13
-hggcGetDeviceFlags@@libhggcrt.so.13
-hggcGetDeviceProperties@@libhggcrt.so.13
-hggcGetDriverEntryPoint@@libhggcrt.so.13
-hggcGetDriverEntryPointByVersion@@libhggcrt.so.13
-hggcGetDriverEntryPointByVersion_ptsz@@libhggcrt.so.13
-hggcGetDriverEntryPoint_ptsz@@libhggcrt.so.13
-hggcGetErrorName@@libhggcrt.so.13
-hggcGetErrorString@@libhggcrt.so.13
-hggcGetExportTable@@libhggcrt.so.13
-hggcGetFuncBySymbol@@libhggcrt.so.13
-hggcGetKernel@@libhggcrt.so.13
-hggcGetLastError@@libhggcrt.so.13
-hggcGetMipmappedArrayLevel@@libhggcrt.so.13
-hggcGetSurfaceObjectResourceDesc@@libhggcrt.so.13
-hggcGetSymbolAddress@@libhggcrt.so.13
-hggcGetSymbolSize@@libhggcrt.so.13
-hggcGetTextureObjectResourceDesc@@libhggcrt.so.13
-hggcGetTextureObjectResourceViewDesc@@libhggcrt.so.13
-hggcGetTextureObjectTextureDesc@@libhggcrt.so.13
-hggcGraphAddChildGraphNode@@libhggcrt.so.13
-hggcGraphAddDependencies@@libhggcrt.so.13
-hggcGraphAddEmptyNode@@libhggcrt.so.13
-hggcGraphAddEventRecordNode@@libhggcrt.so.13
-hggcGraphAddEventWaitNode@@libhggcrt.so.13
-hggcGraphAddExternalSemaphoresSignalNode@@libhggcrt.so.13
-hggcGraphAddExternalSemaphoresWaitNode@@libhggcrt.so.13
-hggcGraphAddHostNode@@libhggcrt.so.13
-hggcGraphAddKernelNode@@libhggcrt.so.13
-hggcGraphAddMemAllocNode@@libhggcrt.so.13
-hggcGraphAddMemcpyNode@@libhggcrt.so.13
-hggcGraphAddMemcpyNode1D@@libhggcrt.so.13
-hggcGraphAddMemcpyNodeFromSymbol@@libhggcrt.so.13
-hggcGraphAddMemcpyNodeToSymbol@@libhggcrt.so.13
-hggcGraphAddMemFreeNode@@libhggcrt.so.13
-hggcGraphAddMemsetNode@@libhggcrt.so.13
-hggcGraphAddNode@@libhggcrt.so.13
-hggcGraphChildGraphNodeGetGraph@@libhggcrt.so.13
-hggcGraphClone@@libhggcrt.so.13
-hggcGraphConditionalHandleCreate@@libhggcrt.so.13
-hggcGraphConditionalHandleCreate_v2@@libhggcrt.so.13
-hggcGraphCreate@@libhggcrt.so.13
-hggcGraphDebugDotPrint@@libhggcrt.so.13
-hggcGraphDestroy@@libhggcrt.so.13
-hggcGraphDestroyNode@@libhggcrt.so.13
-hggcGraphEventRecordNodeGetEvent@@libhggcrt.so.13
-hggcGraphEventRecordNodeSetEvent@@libhggcrt.so.13
-hggcGraphEventWaitNodeGetEvent@@libhggcrt.so.13
-hggcGraphEventWaitNodeSetEvent@@libhggcrt.so.13
-hggcGraphExecChildGraphNodeSetParams@@libhggcrt.so.13
-hggcGraphExecDestroy@@libhggcrt.so.13
-hggcGraphExecEventRecordNodeSetEvent@@libhggcrt.so.13
-hggcGraphExecEventWaitNodeSetEvent@@libhggcrt.so.13
-hggcGraphExecExternalSemaphoresSignalNodeSetParams@@libhggcrt.so.13
-hggcGraphExecExternalSemaphoresWaitNodeSetParams@@libhggcrt.so.13
-hggcGraphExecGetFlags@@libhggcrt.so.13
-hggcGraphExecGetId@@libhggcrt.so.13
-hggcGraphExecHostNodeSetParams@@libhggcrt.so.13
-hggcGraphExecKernelNodeSetParams@@libhggcrt.so.13
-hggcGraphExecMemcpyNodeSetParams@@libhggcrt.so.13
-hggcGraphExecMemcpyNodeSetParams1D@@libhggcrt.so.13
-hggcGraphExecMemcpyNodeSetParamsFromSymbol@@libhggcrt.so.13
-hggcGraphExecMemcpyNodeSetParamsToSymbol@@libhggcrt.so.13
-hggcGraphExecMemsetNodeSetParams@@libhggcrt.so.13
-hggcGraphExecNodeSetParams@@libhggcrt.so.13
-hggcGraphExecUpdate@@libhggcrt.so.13
-hggcGraphExternalSemaphoresSignalNodeGetParams@@libhggcrt.so.13
-hggcGraphExternalSemaphoresSignalNodeSetParams@@libhggcrt.so.13
-hggcGraphExternalSemaphoresWaitNodeGetParams@@libhggcrt.so.13
-hggcGraphExternalSemaphoresWaitNodeSetParams@@libhggcrt.so.13
-hggcGraphGetEdges@@libhggcrt.so.13
-hggcGraphGetId@@libhggcrt.so.13
-hggcGraphGetNodes@@libhggcrt.so.13
-hggcGraphGetRootNodes@@libhggcrt.so.13
-hggcGraphHostNodeGetParams@@libhggcrt.so.13
-hggcGraphHostNodeSetParams@@libhggcrt.so.13
-hggcGraphInstantiate@@libhggcrt.so.13
-hggcGraphInstantiateWithFlags@@libhggcrt.so.13
-hggcGraphInstantiateWithParams@@libhggcrt.so.13
-hggcGraphInstantiateWithParams_ptsz@@libhggcrt.so.13
-hggcGraphKernelNodeCopyAttributes@@libhggcrt.so.13
-hggcGraphKernelNodeGetAttribute@@libhggcrt.so.13
-hggcGraphKernelNodeGetParams@@libhggcrt.so.13
-hggcGraphKernelNodeSetAttribute@@libhggcrt.so.13
-hggcGraphKernelNodeSetParams@@libhggcrt.so.13
-hggcGraphLaunch@@libhggcrt.so.13
-hggcGraphLaunch_ptsz@@libhggcrt.so.13
-hggcGraphMemAllocNodeGetParams@@libhggcrt.so.13
-hggcGraphMemcpyNodeGetParams@@libhggcrt.so.13
-hggcGraphMemcpyNodeSetParams@@libhggcrt.so.13
-hggcGraphMemcpyNodeSetParams1D@@libhggcrt.so.13
-hggcGraphMemcpyNodeSetParamsFromSymbol@@libhggcrt.so.13
-hggcGraphMemcpyNodeSetParamsToSymbol@@libhggcrt.so.13
-hggcGraphMemFreeNodeGetParams@@libhggcrt.so.13
-hggcGraphMemsetNodeGetParams@@libhggcrt.so.13
-hggcGraphMemsetNodeSetParams@@libhggcrt.so.13
-hggcGraphNodeFindInClone@@libhggcrt.so.13
-hggcGraphNodeGetContainingGraph@@libhggcrt.so.13
-hggcGraphNodeGetDependencies@@libhggcrt.so.13
-hggcGraphNodeGetDependentNodes@@libhggcrt.so.13
-hggcGraphNodeGetEnabled@@libhggcrt.so.13
-hggcGraphNodeGetLocalId@@libhggcrt.so.13
-hggcGraphNodeGetParams@@libhggcrt.so.13
-hggcGraphNodeGetToolsId@@libhggcrt.so.13
-hggcGraphNodeGetType@@libhggcrt.so.13
-hggcGraphNodeSetEnabled@@libhggcrt.so.13
-hggcGraphNodeSetParams@@libhggcrt.so.13
-hggcGraphReleaseUserObject@@libhggcrt.so.13
-hggcGraphRemoveDependencies@@libhggcrt.so.13
-hggcGraphRetainUserObject@@libhggcrt.so.13
-hggcGraphUpload@@libhggcrt.so.13
-hggcGraphUpload_ptsz@@libhggcrt.so.13
-hggcGreenCtxCreate@@libhggcrt.so.13
-hggcHostAlloc@@libhggcrt.so.13
-hggcHostGetDevicePointer@@libhggcrt.so.13
-hggcHostGetFlags@@libhggcrt.so.13
-hggcHostRegister@@libhggcrt.so.13
-hggcHostUnregister@@libhggcrt.so.13
-hggcImportExternalMemory@@libhggcrt.so.13
-hggcImportExternalSemaphore@@libhggcrt.so.13
-hggcInitDevice@@libhggcrt.so.13
-__hggcInitModule@@libhggcrt.so.13
-hggcIpcCloseMemHandle@@libhggcrt.so.13
-hggcIpcGetEventHandle@@libhggcrt.so.13
-hggcIpcGetMemHandle@@libhggcrt.so.13
-hggcIpcOpenEventHandle@@libhggcrt.so.13
-hggcIpcOpenMemHandle@@libhggcrt.so.13
-hggcKernelSetAttributeForDevice@@libhggcrt.so.13
-hggcLaunchCooperativeKernel@@libhggcrt.so.13
-hggcLaunchCooperativeKernel_ptsz@@libhggcrt.so.13
-hggcLaunchHostFunc@@libhggcrt.so.13
-hggcLaunchHostFunc_ptsz@@libhggcrt.so.13
-hggcLaunchHostFunc_v2@@libhggcrt.so.13
-hggcLaunchHostFunc_v2_ptsz@@libhggcrt.so.13
-hggcLaunchKernel@@libhggcrt.so.13
-hggcLaunchKernelExC@@libhggcrt.so.13
-hggcLaunchKernelExC_ptsz@@libhggcrt.so.13
-hggcLaunchKernel_ptsz@@libhggcrt.so.13
-hggcLibraryEnumerateKernels@@libhggcrt.so.13
-hggcLibraryGetGlobal@@libhggcrt.so.13
-hggcLibraryGetKernel@@libhggcrt.so.13
-hggcLibraryGetKernelCount@@libhggcrt.so.13
-hggcLibraryGetManaged@@libhggcrt.so.13
-hggcLibraryGetUnifiedFunction@@libhggcrt.so.13
-hggcLibraryLoadData@@libhggcrt.so.13
-hggcLibraryLoadFromFile@@libhggcrt.so.13
-hggcLibraryUnload@@libhggcrt.so.13
-hggcLogsCurrent@@libhggcrt.so.13
-hggcLogsDumpToFile@@libhggcrt.so.13
-hggcLogsDumpToMemory@@libhggcrt.so.13
-hggcLogsRegisterCallback@@libhggcrt.so.13
-hggcLogsUnregisterCallback@@libhggcrt.so.13
-hggcMalloc@@libhggcrt.so.13
-hggcMalloc3D@@libhggcrt.so.13
-hggcMalloc3DArray@@libhggcrt.so.13
-hggcMallocArray@@libhggcrt.so.13
-hggcMallocAsync@@libhggcrt.so.13
-hggcMallocAsync_ptsz@@libhggcrt.so.13
-hggcMallocFromPoolAsync@@libhggcrt.so.13
-hggcMallocFromPoolAsync_ptsz@@libhggcrt.so.13
-hggcMallocHost@@libhggcrt.so.13
-hggcMallocManaged@@libhggcrt.so.13
-hggcMallocMipmappedArray@@libhggcrt.so.13
-hggcMallocPitch@@libhggcrt.so.13
-hggcMemAdvise@@libhggcrt.so.13
-hggcMemcpy@@libhggcrt.so.13
-hggcMemcpy2D@@libhggcrt.so.13
-hggcMemcpy2DArrayToArray@@libhggcrt.so.13
-hggcMemcpy2DArrayToArray_ptds@@libhggcrt.so.13
-hggcMemcpy2DAsync@@libhggcrt.so.13
-hggcMemcpy2DAsync_ptsz@@libhggcrt.so.13
-hggcMemcpy2DFromArray@@libhggcrt.so.13
-hggcMemcpy2DFromArrayAsync@@libhggcrt.so.13
-hggcMemcpy2DFromArrayAsync_ptsz@@libhggcrt.so.13
-hggcMemcpy2DFromArray_ptds@@libhggcrt.so.13
-hggcMemcpy2D_ptds@@libhggcrt.so.13
-hggcMemcpy2DToArray@@libhggcrt.so.13
-hggcMemcpy2DToArrayAsync@@libhggcrt.so.13
-hggcMemcpy2DToArrayAsync_ptsz@@libhggcrt.so.13
-hggcMemcpy2DToArray_ptds@@libhggcrt.so.13
-hggcMemcpy3D@@libhggcrt.so.13
-hggcMemcpy3DAsync@@libhggcrt.so.13
-hggcMemcpy3DAsync_ptsz@@libhggcrt.so.13
-hggcMemcpy3DBatchAsync@@libhggcrt.so.13
-hggcMemcpy3DBatchAsync_ptsz@@libhggcrt.so.13
-hggcMemcpy3DPeer@@libhggcrt.so.13
-hggcMemcpy3DPeerAsync@@libhggcrt.so.13
-hggcMemcpy3DPeerAsync_ptsz@@libhggcrt.so.13
-hggcMemcpy3DPeer_ptds@@libhggcrt.so.13
-hggcMemcpy3D_ptds@@libhggcrt.so.13
-hggcMemcpy3DWithAttributesAsync@@libhggcrt.so.13
-hggcMemcpy3DWithAttributesAsync_ptsz@@libhggcrt.so.13
-hggcMemcpyArrayToArray@@libhggcrt.so.13
-hggcMemcpyArrayToArray_ptds@@libhggcrt.so.13
-hggcMemcpyAsync@@libhggcrt.so.13
-hggcMemcpyAsync_ptsz@@libhggcrt.so.13
-hggcMemcpyBatchAsync@@libhggcrt.so.13
-hggcMemcpyBatchAsync_ptsz@@libhggcrt.so.13
-hggcMemcpyFromArray@@libhggcrt.so.13
-hggcMemcpyFromArrayAsync@@libhggcrt.so.13
-hggcMemcpyFromArrayAsync_ptsz@@libhggcrt.so.13
-hggcMemcpyFromArray_ptds@@libhggcrt.so.13
-hggcMemcpyFromSymbol@@libhggcrt.so.13
-hggcMemcpyFromSymbolAsync@@libhggcrt.so.13
-hggcMemcpyFromSymbolAsync_ptsz@@libhggcrt.so.13
-hggcMemcpyFromSymbol_ptds@@libhggcrt.so.13
-hggcMemcpyPeer@@libhggcrt.so.13
-hggcMemcpyPeerAsync@@libhggcrt.so.13
-hggcMemcpy_ptds@@libhggcrt.so.13
-hggcMemcpyToArray@@libhggcrt.so.13
-hggcMemcpyToArrayAsync@@libhggcrt.so.13
-hggcMemcpyToArrayAsync_ptsz@@libhggcrt.so.13
-hggcMemcpyToArray_ptds@@libhggcrt.so.13
-hggcMemcpyToSymbol@@libhggcrt.so.13
-hggcMemcpyToSymbolAsync@@libhggcrt.so.13
-hggcMemcpyToSymbolAsync_ptsz@@libhggcrt.so.13
-hggcMemcpyToSymbol_ptds@@libhggcrt.so.13
-hggcMemcpyWithAttributesAsync@@libhggcrt.so.13
-hggcMemcpyWithAttributesAsync_ptsz@@libhggcrt.so.13
-hggcMemDiscardAndPrefetchBatchAsync@@libhggcrt.so.13
-hggcMemDiscardAndPrefetchBatchAsync_ptsz@@libhggcrt.so.13
-hggcMemDiscardBatchAsync@@libhggcrt.so.13
-hggcMemDiscardBatchAsync_ptsz@@libhggcrt.so.13
-hggcMemGetDefaultMemPool@@libhggcrt.so.13
-hggcMemGetInfo@@libhggcrt.so.13
-hggcMemGetMemPool@@libhggcrt.so.13
-hggcMemPoolCreate@@libhggcrt.so.13
-hggcMemPoolDestroy@@libhggcrt.so.13
-hggcMemPoolExportPointer@@libhggcrt.so.13
-hggcMemPoolExportToShareableHandle@@libhggcrt.so.13
-hggcMemPoolGetAccess@@libhggcrt.so.13
-hggcMemPoolGetAttribute@@libhggcrt.so.13
-hggcMemPoolImportFromShareableHandle@@libhggcrt.so.13
-hggcMemPoolImportPointer@@libhggcrt.so.13
-hggcMemPoolSetAccess@@libhggcrt.so.13
-hggcMemPoolSetAttribute@@libhggcrt.so.13
-hggcMemPoolTrimTo@@libhggcrt.so.13
-hggcMemPrefetchAsync@@libhggcrt.so.13
-hggcMemPrefetchAsync_ptsz@@libhggcrt.so.13
-hggcMemPrefetchBatchAsync@@libhggcrt.so.13
-hggcMemPrefetchBatchAsync_ptsz@@libhggcrt.so.13
-hggcMemRangeGetAttribute@@libhggcrt.so.13
-hggcMemRangeGetAttributes@@libhggcrt.so.13
-hggcMemset@@libhggcrt.so.13
-hggcMemset2D@@libhggcrt.so.13
-hggcMemset2DAsync@@libhggcrt.so.13
-hggcMemset2DAsync_ptsz@@libhggcrt.so.13
-hggcMemset2D_ptds@@libhggcrt.so.13
-hggcMemset3D@@libhggcrt.so.13
-hggcMemset3DAsync@@libhggcrt.so.13
-hggcMemset3DAsync_ptsz@@libhggcrt.so.13
-hggcMemset3D_ptds@@libhggcrt.so.13
-hggcMemsetAsync@@libhggcrt.so.13
-hggcMemsetAsync_ptsz@@libhggcrt.so.13
-hggcMemSetMemPool@@libhggcrt.so.13
-hggcMemset_ptds@@libhggcrt.so.13
-hggcMipmappedArrayGetMemoryRequirements@@libhggcrt.so.13
-hggcMipmappedArrayGetSparseProperties@@libhggcrt.so.13
-hggcOccupancyAvailableDynamicSMemPerBlock@@libhggcrt.so.13
-hggcOccupancyMaxActiveBlocksPerMultiprocessor@@libhggcrt.so.13
-hggcOccupancyMaxActiveBlocksPerMultiprocessorWithFlags@@libhggcrt.so.13
-hggcOccupancyMaxActiveClusters@@libhggcrt.so.13
-hggcOccupancyMaxPotentialClusterSize@@libhggcrt.so.13
-hggcPeekAtLastError@@libhggcrt.so.13
-hggcPointerGetAttributes@@libhggcrt.so.13
-__hggcPopCallConfiguration@@libhggcrt.so.13
-hggcProfilerInitialize@@libhggcrt.so.13
-hggcProfilerStart@@libhggcrt.so.13
-hggcProfilerStop@@libhggcrt.so.13
-__hggcPushCallConfiguration@@libhggcrt.so.13
-__hggcRegisterFatBinary@@libhggcrt.so.13
-__hggcRegisterFatBinaryEnd@@libhggcrt.so.13
-__hggcRegisterFunction@@libhggcrt.so.13
-__hggcRegisterManagedVar@@libhggcrt.so.13
-__hggcRegisterVar@@libhggcrt.so.13
-hggcRuntimeGetVersion@@libhggcrt.so.13
-hggcSetDevice@@libhggcrt.so.13
-hggcSetDeviceFlags@@libhggcrt.so.13
-hggcSetValidDevices@@libhggcrt.so.13
-hggcSignalExternalSemaphoresAsync@@libhggcrt.so.13
-hggcSignalExternalSemaphoresAsync_ptsz@@libhggcrt.so.13
-hggcStreamAddCallback@@libhggcrt.so.13
-hggcStreamAddCallback_ptsz@@libhggcrt.so.13
-hggcStreamAttachMemAsync@@libhggcrt.so.13
-hggcStreamAttachMemAsync_ptsz@@libhggcrt.so.13
-hggcStreamBeginCapture@@libhggcrt.so.13
-hggcStreamBeginCapture_ptsz@@libhggcrt.so.13
-hggcStreamBeginCaptureToGraph@@libhggcrt.so.13
-hggcStreamBeginCaptureToGraph_ptsz@@libhggcrt.so.13
-hggcStreamBeginRecaptureToGraph@@libhggcrt.so.13
-hggcStreamBeginRecaptureToGraph_ptsz@@libhggcrt.so.13
-hggcStreamCopyAttributes@@libhggcrt.so.13
-hggcStreamCopyAttributes_ptsz@@libhggcrt.so.13
-hggcStreamCreate@@libhggcrt.so.13
-hggcStreamCreateWithFlags@@libhggcrt.so.13
-hggcStreamCreateWithPipe@@libhggcrt.so.13
-hggcStreamCreateWithPriority@@libhggcrt.so.13
-hggcStreamDestroy@@libhggcrt.so.13
-hggcStreamEndCapture@@libhggcrt.so.13
-hggcStreamEndCapture_ptsz@@libhggcrt.so.13
-hggcStreamGetAttribute@@libhggcrt.so.13
-hggcStreamGetAttribute_ptsz@@libhggcrt.so.13
-hggcStreamGetCaptureInfo@@libhggcrt.so.13
-hggcStreamGetCaptureInfo_ptsz@@libhggcrt.so.13
-hggcStreamGetDevice@@libhggcrt.so.13
-hggcStreamGetDevice_ptsz@@libhggcrt.so.13
-hggcStreamGetDevResource@@libhggcrt.so.13
-hggcStreamGetDevResource_ptsz@@libhggcrt.so.13
-hggcStreamGetFlags@@libhggcrt.so.13
-hggcStreamGetFlags_ptsz@@libhggcrt.so.13
-hggcStreamGetId@@libhggcrt.so.13
-hggcStreamGetId_ptsz@@libhggcrt.so.13
-hggcStreamGetPriority@@libhggcrt.so.13
-hggcStreamGetPriority_ptsz@@libhggcrt.so.13
-hggcStreamIsCapturing@@libhggcrt.so.13
-hggcStreamIsCapturing_ptsz@@libhggcrt.so.13
-hggcStreamQuery@@libhggcrt.so.13
-hggcStreamQuery_ptsz@@libhggcrt.so.13
-hggcStreamSetAttribute@@libhggcrt.so.13
-hggcStreamSetAttribute_ptsz@@libhggcrt.so.13
-hggcStreamSynchronize@@libhggcrt.so.13
-hggcStreamSynchronize_ptsz@@libhggcrt.so.13
-hggcStreamUpdateCaptureDependencies@@libhggcrt.so.13
-hggcStreamUpdateCaptureDependencies_ptsz@@libhggcrt.so.13
-hggcStreamWaitEvent@@libhggcrt.so.13
-hggcStreamWaitEvent_ptsz@@libhggcrt.so.13
-hggcThreadExchangeStreamCaptureMode@@libhggcrt.so.13
-__hggcUnregisterFatBinary@@libhggcrt.so.13
-hggcUserObjectCreate@@libhggcrt.so.13
-hggcUserObjectRelease@@libhggcrt.so.13
-hggcUserObjectRetain@@libhggcrt.so.13
-hggcWaitExternalSemaphoresAsync@@libhggcrt.so.13
-hggcWaitExternalSemaphoresAsync_ptsz@@libhggcrt.so.13
-libhggcrt.so.13
-(base) [root@localhost home]# grep -rniE 'hggcMemcpy|MemcpyKind|HostToDevice|DeviceToHost|DeviceToDevice|H2D|D2H' /usr/local/PPU_SDK/ --include='*.h' 2>/dev/null | head -80
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgrt/details/hggc_bf16_libdevice_declares.h:96:__DEVICE__ unsigned int __ppumath_h2div_2bf16(const unsigned int a, const unsigned int b);
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgrt/details/system/clang/13.0.1/include/altivec.h:3421:  return __builtin_altivec_vextsh2d(__a);
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgrt/details/system/clang/13.0.1/include/gcc_imm/13.3.0/gcc_x86imm_builtins.h:2554:__HGGC_V4SI __builtin_ia32_vcvtph2dq128_mask (__HGGC_V8HF, __HGGC_V4SI, __HGGC_UQI);
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgrt/details/system/clang/13.0.1/include/gcc_imm/13.3.0/gcc_x86imm_builtins.h:2555:__HGGC_V8SI __builtin_ia32_vcvtph2dq256_mask (__HGGC_V8HF, __HGGC_V8SI, __HGGC_UQI);
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgrt/details/system/clang/13.0.1/include/gcc_imm/13.3.0/gcc_x86imm_builtins.h:2558:__HGGC_V4SI __builtin_ia32_vcvttph2dq128_mask (__HGGC_V8HF, __HGGC_V4SI, __HGGC_UQI);
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgrt/details/system/clang/13.0.1/include/gcc_imm/13.3.0/gcc_x86imm_builtins.h:2559:__HGGC_V8SI __builtin_ia32_vcvttph2dq256_mask (__HGGC_V8HF, __HGGC_V8SI, __HGGC_UQI);
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgrt/details/system/clang/13.0.1/include/gcc_imm/13.3.0/gcc_x86imm_builtins.h:2873:__HGGC_V16SI __builtin_ia32_vcvtph2dq512_mask_round (__HGGC_V16HF, __HGGC_V16SI, __HGGC_UHI, __HGGC_INT);
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgrt/details/system/clang/13.0.1/include/gcc_imm/13.3.0/gcc_x86imm_builtins.h:2875:__HGGC_V16SI __builtin_ia32_vcvttph2dq512_mask_round (__HGGC_V16HF, __HGGC_V16SI, __HGGC_UHI, __HGGC_INT);
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:67:    MAP(hggcrt,   31,                                              hggcMemcpy,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:68:    MAP(hggcrt,   32,                                            hggcMemcpy2D,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:69:    MAP(hggcrt,   33,                                       hggcMemcpyToArray,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:70:    MAP(hggcrt,   34,                                     hggcMemcpy2DToArray,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:71:    MAP(hggcrt,   35,                                     hggcMemcpyFromArray,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:72:    MAP(hggcrt,   36,                                   hggcMemcpy2DFromArray,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:73:    MAP(hggcrt,   37,                                  hggcMemcpyArrayToArray,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:74:    MAP(hggcrt,   38,                                hggcMemcpy2DArrayToArray,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:75:    MAP(hggcrt,   39,                                      hggcMemcpyToSymbol,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:76:    MAP(hggcrt,   40,                                    hggcMemcpyFromSymbol,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:77:    MAP(hggcrt,   41,                                         hggcMemcpyAsync,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:78:    MAP(hggcrt,   42,                                  hggcMemcpyToArrayAsync,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:79:    MAP(hggcrt,   43,                                hggcMemcpyFromArrayAsync,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:80:    MAP(hggcrt,   44,                                       hggcMemcpy2DAsync,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:81:    MAP(hggcrt,   45,                                hggcMemcpy2DToArrayAsync,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:82:    MAP(hggcrt,   46,                              hggcMemcpy2DFromArrayAsync,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:83:    MAP(hggcrt,   47,                                 hggcMemcpyToSymbolAsync,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:84:    MAP(hggcrt,   48,                               hggcMemcpyFromSymbolAsync,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:180:    MAP(hggcrt,  144,                                            hggcMemcpy3D,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:181:    MAP(hggcrt,  145,                                       hggcMemcpy3DAsync,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:196:    MAP(hggcrt,  160,                                          hggcMemcpyPeer,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:197:    MAP(hggcrt,  161,                                     hggcMemcpyPeerAsync,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:198:    MAP(hggcrt,  162,                                        hggcMemcpy3DPeer,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:199:    MAP(hggcrt,  163,                                   hggcMemcpy3DPeerAsync,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:251:    MAP(hggcrt,  215,                                         hggcMemcpy_ptds,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:252:    MAP(hggcrt,  216,                                       hggcMemcpy2D_ptds,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:253:    MAP(hggcrt,  217,                                  hggcMemcpyToArray_ptds,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:254:    MAP(hggcrt,  218,                                hggcMemcpy2DToArray_ptds,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:255:    MAP(hggcrt,  219,                                hggcMemcpyFromArray_ptds,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:256:    MAP(hggcrt,  220,                              hggcMemcpy2DFromArray_ptds,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:257:    MAP(hggcrt,  221,                             hggcMemcpyArrayToArray_ptds,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:258:    MAP(hggcrt,  222,                           hggcMemcpy2DArrayToArray_ptds,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:259:    MAP(hggcrt,  223,                                 hggcMemcpyToSymbol_ptds,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:260:    MAP(hggcrt,  224,                               hggcMemcpyFromSymbol_ptds,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:261:    MAP(hggcrt,  225,                                    hggcMemcpyAsync_ptsz,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:262:    MAP(hggcrt,  226,                             hggcMemcpyToArrayAsync_ptsz,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:263:    MAP(hggcrt,  227,                           hggcMemcpyFromArrayAsync_ptsz,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:264:    MAP(hggcrt,  228,                                  hggcMemcpy2DAsync_ptsz,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:265:    MAP(hggcrt,  229,                           hggcMemcpy2DToArrayAsync_ptsz,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:266:    MAP(hggcrt,  230,                         hggcMemcpy2DFromArrayAsync_ptsz,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:267:    MAP(hggcrt,  231,                            hggcMemcpyToSymbolAsync_ptsz,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:268:    MAP(hggcrt,  232,                          hggcMemcpyFromSymbolAsync_ptsz,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:281:    MAP(hggcrt,  245,                                       hggcMemcpy3D_ptds,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:282:    MAP(hggcrt,  246,                                  hggcMemcpy3DAsync_ptsz,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:285:    MAP(hggcrt,  249,                                   hggcMemcpy3DPeer_ptds,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/sanitizer_runtime_cbid.h:286:    MAP(hggcrt,  250,                              hggcMemcpy3DPeerAsync_ptsz,  0)    \
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_fp16.h:294:__HGGC_HOSTDEVICE_FP16_DECL__ __half2 __h2div(const __half2 a, const __half2 b);
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:60:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpy_v3020 = 31,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:61:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpy2D_v3020 = 32,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:62:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpyToArray_v3020 = 33,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:63:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpy2DToArray_v3020 = 34,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:64:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpyFromArray_v3020 = 35,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:65:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpy2DFromArray_v3020 = 36,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:66:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpyArrayToArray_v3020 = 37,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:67:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpy2DArrayToArray_v3020 = 38,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:68:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpyToSymbol_v3020 = 39,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:69:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpyFromSymbol_v3020 = 40,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:70:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpyAsync_v3020 = 41,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:71:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpyToArrayAsync_v3020 = 42,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:72:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpyFromArrayAsync_v3020 = 43,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:73:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpy2DAsync_v3020 = 44,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:74:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpy2DToArrayAsync_v3020 = 45,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:75:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpy2DFromArrayAsync_v3020 = 46,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:76:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpyToSymbolAsync_v3020 = 47,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:77:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpyFromSymbolAsync_v3020 = 48,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:173:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpy3D_v3020 = 144,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:174:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpy3DAsync_v3020 = 145,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:189:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpyPeer_v4000 = 160,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:190:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpyPeerAsync_v4000 = 161,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:191:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpy3DPeer_v4000 = 162,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:192:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpy3DPeerAsync_v4000 = 163,
-/usr/local/PPU_SDK/targets/x86_64-linux/include/hgpti_runtime_cbid.h:244:    HGPTI_HGGC_RUNTIME_CBID_hggcMemcpy_ptds_v7000 = 215,
-(base) [root@localhost home]# nm -D /usr/local/PPU_SDK/targets/x86_64-linux/lib/libhggcrt.13.0.so | grep -iE 'add|launch|kernel|elementwise|binary'
-                 U dladdr@@GLIBC_2.2.5
-0000000000051610 T hggcGetKernel@@libhggcrt.so.13
-000000000003ac20 T hggcGetSymbolAddress@@libhggcrt.so.13
-0000000000044540 T hggcGraphAddChildGraphNode@@libhggcrt.so.13
-0000000000048d00 T hggcGraphAddDependencies@@libhggcrt.so.13
-0000000000044970 T hggcGraphAddEmptyNode@@libhggcrt.so.13
-0000000000044b90 T hggcGraphAddEventRecordNode@@libhggcrt.so.13
-00000000000451c0 T hggcGraphAddEventWaitNode@@libhggcrt.so.13
-00000000000457f0 T hggcGraphAddExternalSemaphoresSignalNode@@libhggcrt.so.13
-0000000000045e20 T hggcGraphAddExternalSemaphoresWaitNode@@libhggcrt.so.13
-0000000000043f10 T hggcGraphAddHostNode@@libhggcrt.so.13
-00000000000417d0 T hggcGraphAddKernelNode@@libhggcrt.so.13
-0000000000046450 T hggcGraphAddMemAllocNode@@libhggcrt.so.13
-0000000000042400 T hggcGraphAddMemcpyNode@@libhggcrt.so.13
-0000000000042b90 T hggcGraphAddMemcpyNode1D@@libhggcrt.so.13
-00000000000428e0 T hggcGraphAddMemcpyNodeFromSymbol@@libhggcrt.so.13
-0000000000042630 T hggcGraphAddMemcpyNodeToSymbol@@libhggcrt.so.13
-0000000000046880 T hggcGraphAddMemFreeNode@@libhggcrt.so.13
-00000000000438e0 T hggcGraphAddMemsetNode@@libhggcrt.so.13
-000000000004cee0 T hggcGraphAddNode@@libhggcrt.so.13
-0000000000049b60 T hggcGraphExecKernelNodeSetParams@@libhggcrt.so.13
-0000000000041e00 T hggcGraphKernelNodeCopyAttributes@@libhggcrt.so.13
-0000000000042000 T hggcGraphKernelNodeGetAttribute@@libhggcrt.so.13
-0000000000041a00 T hggcGraphKernelNodeGetParams@@libhggcrt.so.13
-0000000000042200 T hggcGraphKernelNodeSetAttribute@@libhggcrt.so.13
-0000000000041c00 T hggcGraphKernelNodeSetParams@@libhggcrt.so.13
-0000000000059730 T hggcGraphLaunch@@libhggcrt.so.13
-000000000004bca0 T hggcGraphLaunch_ptsz@@libhggcrt.so.13
-000000000004f340 T hggcKernelSetAttributeForDevice@@libhggcrt.so.13
-0000000000057ed0 T hggcLaunchCooperativeKernel@@libhggcrt.so.13
-00000000000316e0 T hggcLaunchCooperativeKernel_ptsz@@libhggcrt.so.13
-0000000000058160 T hggcLaunchHostFunc@@libhggcrt.so.13
-0000000000032590 T hggcLaunchHostFunc_ptsz@@libhggcrt.so.13
-0000000000058360 T hggcLaunchHostFunc_v2@@libhggcrt.so.13
-0000000000032790 T hggcLaunchHostFunc_v2_ptsz@@libhggcrt.so.13
-0000000000057a40 T hggcLaunchKernel@@libhggcrt.so.13
-0000000000057cd0 T hggcLaunchKernelExC@@libhggcrt.so.13
-00000000000314e0 T hggcLaunchKernelExC_ptsz@@libhggcrt.so.13
-0000000000031250 T hggcLaunchKernel_ptsz@@libhggcrt.so.13
-000000000004f140 T hggcLibraryEnumerateKernels@@libhggcrt.so.13
-000000000004e6e0 T hggcLibraryGetKernel@@libhggcrt.so.13
-000000000004ef40 T hggcLibraryGetKernelCount@@libhggcrt.so.13
-000000000004dfe0 T hggcLibraryLoadData@@libhggcrt.so.13
-0000000000064e00 T __hggcRegisterFatBinary@@libhggcrt.so.13
-0000000000064e70 T __hggcRegisterFatBinaryEnd@@libhggcrt.so.13
-0000000000057410 T hggcStreamAddCallback@@libhggcrt.so.13
-000000000002d9a0 T hggcStreamAddCallback_ptsz@@libhggcrt.so.13
-0000000000064e80 T __hggcUnregisterFatBinary@@libhggcrt.so.13
+这次 arm_info (1).txt 采集完整了：ARM 的 launch / graph / operator 都成功，且 checksum 与 PPU 一致；内存信息在 Docker 里没采到，按你说明用同一台服务器之前 arm_info.txt 的数据补：32 × 64GB DDR4-3200，总容量 2TB。
+
+官方 compare 结果：
+
+代码块
+
+
+CPU 总分：PPU 100.0  vs  ARM 38.1
+MT  总分：PPU 100.0  vs  ARM 19.8
+100 = 本轮对比里最快，不是绝对性能。
+
+一、总体分数
+场景	PPU	ARM	PPU/ARM 倍率
+CPU 总分	100.0	38.1	约 2.63×（单核综合）
+MT 总分（agent）	100.0	19.8	5.05×
+dataloader	100.0	51.0	1.96×
+preprocess	100.0	22.7	4.41×
+tokenize	100.0	47.6	2.10×
+h2d	100.0	75.5	1.32×
+d2h	100.0	59.3	1.69×
+launch	100.0	62.8	1.59×
+graph	100.0	54.8	1.82×
+operator	100.0	70.2	1.42×
+dispatch	100.0	75.4	1.33×
+这次和上一版最大的不同：ARM 的设备 Add 路径全部可用了，launch/graph/operator 不再是 skip；因此设备场景终于能真正对比。
+
+二、硬件信息
+项	PPU	ARM
+CPU	Hygon C86-4G (OPN:7490)	Kunpeng-920
+架构	x86_64	aarch64
+sockets	2	4
+cores/socket	64	48
+threads/core	2（SMT）	1
+逻辑 CPU	256	192
+NUMA	8	8
+L3	16MiB（lscpu 单实例）	192MiB（总量）
+内存总量	1507GiB	2014GiB*
+可用内存	1462GiB（约 97% free）	979GiB（约 49% free）
+DIMM	24 × 64GB	32 × 64GB*
+内存类型/速率	DDR5 5600 / 配置 4400 MT/s	DDR4 3200 / 配置 3200 MT/s*
+通道	每 socket 12 通道（P0/P1 A–L）	32 条；4 socket，约 8 通道/socket*
+OS / 内核	Alibaba Cloud Linux V3 / 5.10.134	openEuler 22.03 / 5.10.0
+glibc / gcc	2.32 / gcc 10.2.1	2.38 / gcc 11.4.0
+build.native	false	false
+设备	8 × PPU 147456MB，全部 idle，选中 0	8 × Ascend 65536MB；0–3、7 busy，选中 4
+* ARM 的 host_info.memory.dimms 在 Docker 里是 dmidecode not installed，所以 DIMM 容量/速率用同一台服务器之前 arm_info.txt 的数据补；CPU/NUMA/总内存来自本次报告。
+
+两边 --cpu 64 --n 8 都在同一 NUMA 节点内：
+
+PPU：node 4，64-79,192-207；
+ARM：node 2，48-71。
+所以 agent 不是跨 NUMA，也不是单核绑核问题。
+
+三、CPU 场景数据
+场景（倍率）	平台	points	rate_mbs	units/s	seconds	IPC	miss_rate	MHz	cpu_util
+dataloader（1.96×）	PPU	100.0	82,194.5	39,492.8 batches/s	0.1621	4.533	0.0000	3018.1	0.994
+ARM	51.0	41,957.5	20,159.7 batches/s	0.3175	2.485	0.0298	2602.0	0.998
+preprocess（4.41×）	PPU	100.0	2,070.7	493.7 samples/s	12.963	2.432	0.0000	3014.7	0.995
+ARM	22.7	469.8	112.0 samples/s	57.134	0.346	0.8837	2601.9	0.998
+tokenize（2.10×）	PPU	100.0	198.7	198,667,647 tokens/s	0.5278	3.742	0.0000	3016.3	0.994
+ARM	47.6	94.6	94,628,354 tokens/s	1.1081	1.761	0.0171	2602.4	0.998
+agent（5.05×）	PPU	100.0	31,727.8	945.6 tokens/s	433.184	2.978	0.0000	3014.3	7.958
+ARM	19.8	6,278.0	187.1 tokens/s	2189.233	0.605	0.0626	2603.6	7.987
+解读
+dataloader 1.96×、tokenize 2.10×：比较正常的 x86 vs Kunpeng 单核差距。
+preprocess 4.41×：ARM IPC 0.346，miss_rate 88.4%，这是最大异常；更像访存模式/编译向量化问题，不是单纯主频差。
+agent 5.05×：两边 cpu_util 7.96 / 7.99，8 线程都在跑；IPC 2.978 vs 0.605（约 4.9×），说明差距主要来自每周期有效工作和内存子系统，不是绑核。
+PPU 的 miss_rate=0：所有场景都是 0，连 preprocess/agent 也是 0；PPU 的 PMU 缓存 miss 事件很可能没映射上，不能据此说“PPU 没有 cache miss”。
+四、设备场景数据
+场景（倍率）	平台	points	rate_mbs	units/s	seconds	IPC	miss_rate	MHz	cpu_util	method	host_mem
+h2d（1.32×）	PPU	100.0	28,998.0	864.2 copies/s	0.9257	2.472	0.0000	3016.8	0.994	—	pinned
+ARM	75.5	21,895.7	652.5 copies/s	1.2260	0.643	0.0214	2625.0	0.504	—	pinned
+d2h（1.69×）	PPU	100.0	33,411.6	995.7 copies/s	0.8034	2.485	0.0000	3016.0	0.994	—	pinned
+ARM	59.3	19,828.4	590.9 copies/s	1.3538	0.627	0.0209	2619.6	0.469	—	pinned
+launch（1.59×）	PPU	100.0	3.866（名义）	322,191.4 launches/s	0.1589	0.890	0.0000	3017.9	0.994	add	—
+ARM	62.8	2.426（名义）	202,159.6 launches/s	0.2533	1.248	0.0045	2456.0	0.997	add	—
+graph（1.82×）	PPU	100.0	0.0	380,130.8 graph_ops/s	0.1347	0.841	0.0000	3017.7	0.994	add	—
+ARM	54.8	0.0	208,449.6 graph_ops/s	0.2456	0.729	0.0040	1885.8	0.998	add	—
+operator（1.42×）	PPU	100.0	19,680.0	293.3 ops/s	2.728	2.397	0.0000	3016.6	0.994	add	pinned
+ARM	70.2	13,821.2	206.0 ops/s	3.884	0.616	0.0204	2598.0	0.504	add	pinned
+dispatch（1.33×）	PPU	100.0	17.5（名义）	273,425.1 launches/s	0.1873	0.901	0.0000	3020.1	0.993	copy	—
+ARM	75.4	13.2（名义）	206,181.7 launches/s	0.2483	1.350	0.0034	2492.3	0.998	copy	—
+关键变化
+所有 device Add 场景这次都可比：
+
+launch：两边 method=add，checksum 20,825,200 一致；
+graph：两边 method=add，checksum 370,800 一致；
+operator：两边 method=add、host_mem=pinned，checksum 1,812,172,845,168 一致；
+h2d/d2h：两边 pinned，checksum 一致；
+dispatch：两边 method=copy，checksum 一致。
+所以这次 compare 的 points 是有效的，不再被 method/host_mem/checksum 门槛挡掉。
+
+PPU 的设备优势没有上一版那么大：
+
+场景	上一版旧 ARM 数据	本版 arm_info (1)
+launch	PPU 5.93×	1.59×
+graph	无 ARM 数据	1.82×
+operator	PPU 3.48×	1.42×
+dispatch	无 ARM 数据	1.33×
+上一版 ARM 的 launch/operator 是旧环境/旧数据，不能再用；本版 ARM 的 Add 路径是正常的。
+
+ARM 的 launch/graph MHz 偏低：
+
+launch 2456MHz，graph 1885.8MHz；
+其它场景约 2600MHz；
+这不一定是降频，也可能是 PMU 在等待/调度时采样到的频率；但如果成绩差，先查 governor/频率。
+五、这轮数据说明什么
+1. CPU 单核：PPU 约 2.6×，不是 5×
+dataloader 1.96×、preprocess 4.41×、tokenize 2.10×，几何平均约 2.63×，对应 cpu=38.1。
+
+2. agent 5.05× 是真实的，但不是绑核
+两边 cpu_util 7.958 / 7.987，8 线程都在跑；
+都在同一 NUMA 节点内；
+频率 3014 vs 2604MHz（1.16×），解释不了 5×；
+IPC 2.978 vs 0.605（4.9×） 才是主因，配合 ARM 6.26% 的 miss_rate。
+3. 理论内存带宽并不支持“ARM 天生只有 1/5”
+按 DMI 粗算：
+
+PPU：24 通道 × 4400 MT/s × 8B ≈ 845 GB/s
+ARM：32 通道 × 3200 MT/s × 8B ≈ 819 GB/s
+两者理论带宽接近，每个 NUMA 节点也接近（PPU 3 通道 ≈106GB/s，ARM 4 通道 ≈102GB/s）。所以 5× agent 不能简单归因于内存规格，更可能是：
+
+ARM 上 agent/preprocess 的实际内存访问效率、预取/缓存行为；
+gcc 11.4 对 ARM 的向量化/代码生成；
+实际可达带宽、内存延迟、后台负载（ARM 可用内存只有 49%，PPU 97%）。
+4. preprocess 是最值得先查的异常
+4.41× 慢；
+IPC 0.346；
+miss_rate 88.4%；
+相比之下 dataloader/tokenize 只有约 2×。
+这更像访存模式/编译向量化问题，而不是 CPU 型号本身。建议在 ARM 上：
+
+bash
+
+
+perf stat -e cycles,instructions,cache-misses,cache-references,LLC-load-misses,LLC-loads \
+  ./host-cpu-bench --scene preprocess ...
+
+perf record -g ./host-cpu-bench --scene preprocess ...
+确认是 L1/L2/L3 还是 TLB/预取问题。
+
+六、优势 / 劣势
+PPU（Hygon C86-4G + PPU）
+优势
+
+CPU 单核和多核都强：CPU 100 vs 38.1，MT 100 vs 19.8。
+h2d/d2h 快：1.32×/1.69×，两边 pinned，可比。
+launch/graph 快：1.59×/1.82×；graph 380k vs 208k graph_ops/s。
+operator 快：1.42×，且 checksum 一致。
+dispatch 略快：1.33×。
+硬件规格强：DDR5-4400、每 socket 12 通道、2×64C/128T、1.5TB 内存；单卡 144GB。
+不足
+
+graph 状态与最新测试冲突：这份文件 graph 成功，但你最新反馈是 hggcGraphInstantiateWithParams 失败；graph 数据只能代表那次成功运行。
+miss_rate=0 全场景不可信，不能用来分析 cache。
+内存容量和 L3 小于 ARM：1.5TB vs 2TB，L3 16MiB vs 192MiB。
+编译器更老：gcc 10.2.1 vs ARM gcc 11.4；虽然 native=false 相同，但编译器差异会影响 CPU 代码。
+只测一张卡，没有 PCIe/NUMA/功耗/时钟锁定信息。
+ARM（Kunpeng-920 + Ascend）
+优势
+
+内存容量大：2TB、32×64GB DDR4-3200。
+L3 总量大：192MiB；agent 权重 33.5MB 在单 socket 内可容纳。
+设备 Add 路径这次正常：launch/graph/operator 都成功，checksum 与 PPU 一致。
+设备差距不大：h2d 75.5、d2h 59.3、launch 62.8、graph 54.8、operator 70.2、dispatch 75.4。
+agent 8 线程确实在跑，扩展正常。
+不足
+
+CPU 单核弱：CPU 38.1；preprocess 只有 22.7。
+agent 只有 19.8：5.05× 慢；IPC 0.605，memory stall 明显。
+preprocess 异常：IPC 0.346、miss 88.4%，需要单独查。
+launch/graph MHz 偏低：2456/1886 vs 其它场景 2600，先查频率/governor。
+Docker 里内存信息缺失：DIMM 容量/速率是借用同一台服务器旧数据，报告本身没采到。
+可用内存只有 49%，NPU 0–3、7 有其它进程，整机不是完全干净。
+编译器 gcc 11.4 与 PPU gcc 10.2.1 不同，CPU 对比不是同编译器。
+共同不足
+只有一次 800 iters，没有 3–5 次中位数/方差。
+只测一张卡，没有 PCIe 拓扑、功耗、频率锁定。
+PPU 的 miss_rate=0 和 ARM 的 88% miss 都需要 perf stat 复核。
+PPU graph 的成功/失败状态不一致，不能把 graph 数字当当前能力。
+七、建议
+PPU graph 单独定位：用最新诊断跑 --scene graph，拿 rc + hggcGetErrorString；如果仍失败，不要用这份 graph 数据。
+ARM 重点查 preprocess/agent：
+perf stat/perf record 看 LLC、TLB、内存 stall；
+检查 gcc 11.4 是否对 NHWC→NCHW 做了向量化；
+对比同 NUMA 内的实际 STREAM 带宽。
+检查 ARM 频率：launch/graph 的 mhz 低于 2600，确认 governor、频率锁定、是否有其它进程。
+重复 3–5 次：tokenize 这轮 94.6，之前有 100.3/129.8，波动较大；用中位数。
+统一编译器：如果要做严格的 CPU 对比，尽量用同一 gcc 版本；至少把 build.cc 记录在报告里（现在已有）。
+Docker 内存信息：容器里加 dmidecode 或挂载 host 的 DMI 数据；否则 DIMM 信息只能借用 host 报告。
+总结： 这轮是可比性最好的一次。CPU 上 PPU 单核约 2.6×、agent 约 5.05×；设备上 PPU 只领先 1.3–1.8×，不是上一版的 3–6×。ARM 的真 Add 路径已经正常，checksum 全部一致；剩余最大问题是 ARM 的 preprocess/agent IPC 与 miss 异常，以及 PPU 最新 graph 状态不一致。
