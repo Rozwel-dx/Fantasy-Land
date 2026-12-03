@@ -1,15 +1,165 @@
-hgcc -O2 -arch=native add.cu -o add
+Success: 1x600.perlbench_s 1x602.gcc_s 1x605.mcf_s 1x620.omnetpp_s 1x623.xalancbmk_s 1x625.x264_s 1x631.deepsjeng_s 1x641.leela_s 1x648.exchange2_s 1x657.xz_s 1x998.specrand_is
+Benchmarks selected: 600.perlbench_s, 602.gcc_s, 605.mcf_s, 620.omnetpp_s, 623.xalancbmk_s, 625.x264_s, 631.deepsjeng_s, 641.leela_s, 648.exchange2_s, 657.xz_s, 998.specrand_is
+Compiling Binaries
+  Up to date 600.perlbench_s base mytest-m64
+  Up to date 602.gcc_s base mytest-m64
+  Up to date 605.mcf_s base mytest-m64
+  Up to date 620.omnetpp_s base mytest-m64
+  Up to date 623.xalancbmk_s base mytest-m64
+  Up to date 625.x264_s base mytest-m64
+  Up to date 631.deepsjeng_s base mytest-m64
+  Up to date 641.leela_s base mytest-m64
+  Up to date 648.exchange2_s base mytest-m64
+  Up to date 657.xz_s base mytest-m64
+  Up to date 998.specrand_is base mytest-m64
 
-(base) [root@localhost ppu_add]# ldd add
-        linux-vdso.so.1 (0x00007ffef5bf6000)
-        libhggc.so => /usr/local/PPU_SDK/lib/libhggc.so (0x00007f6145e00000)
-        libhggcrt.13.0.so => /usr/local/PPU_SDK/lib/libhggcrt.13.0.so (0x00007f614606c000)
-        librt.so.1 => /lib64/librt.so.1 (0x00007f6146058000)
-        libpthread.so.0 => /lib64/libpthread.so.0 (0x00007f6145ddf000)
-        libdl.so.2 => /lib64/libdl.so.2 (0x00007f6146051000)
-        libstdc++.so.6 => /lib64/libstdc++.so.6 (0x00007f6145bef000)
-        libm.so.6 => /lib64/libm.so.6 (0x00007f6145aa9000)
-        libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x00007f6145a8e000)
-        libc.so.6 => /lib64/libc.so.6 (0x00007f61458b2000)
-        libalippu.so => /usr/local/PPU_SDK/lib/libalippu.so (0x00007f6145600000)
-        /lib64/ld-linux-x86-64.so.2 (0x00007f6146132000)
+
+Setting Up Run Directories
+  Setting up 600.perlbench_s train base mytest-m64: run_base_train_mytest-m64.0001
+  Setting up 602.gcc_s train base mytest-m64: run_base_train_mytest-m64.0001
+  Setting up 605.mcf_s train base mytest-m64: run_base_train_mytest-m64.0001
+  Setting up 620.omnetpp_s train base mytest-m64: run_base_train_mytest-m64.0001
+  Setting up 623.xalancbmk_s train base mytest-m64: run_base_train_mytest-m64.0001
+  Setting up 625.x264_s train base mytest-m64: /home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/625.x264_s/run/run_base_train_mytest-m64.0001 -f inputgen.cmd -e inputgen.err -o inputgen.stdout
+run_base_train_mytest-m64.0001
+  Setting up 631.deepsjeng_s train base mytest-m64: run_base_train_mytest-m64.0001
+  Setting up 641.leela_s train base mytest-m64: run_base_train_mytest-m64.0001
+  Setting up 648.exchange2_s train base mytest-m64: run_base_train_mytest-m64.0001
+  Setting up 657.xz_s train base mytest-m64: run_base_train_mytest-m64.0001
+  Setting up 998.specrand_is train base mytest-m64: run_base_train_mytest-m64.0001
+Running Benchmarks
+  Running 600.perlbench_s train base mytest-m64 threads:4 [2026-12-03 01:11:59]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/600.perlbench_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/600.perlbench_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running 602.gcc_s train base mytest-m64 threads:4 [2026-12-03 01:12:14]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/602.gcc_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/602.gcc_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running 605.mcf_s train base mytest-m64 threads:4 [2026-12-03 01:12:47]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/605.mcf_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/605.mcf_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running 620.omnetpp_s train base mytest-m64 threads:4 [2026-12-03 01:13:34]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/620.omnetpp_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/620.omnetpp_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running 623.xalancbmk_s train base mytest-m64 threads:4 [2026-12-03 01:14:07]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/623.xalancbmk_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/623.xalancbmk_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running 625.x264_s train base mytest-m64 threads:4 [2026-12-03 01:14:35]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/625.x264_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/625.x264_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running 631.deepsjeng_s train base mytest-m64 threads:4 [2026-12-03 01:15:02]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/631.deepsjeng_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/631.deepsjeng_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running 641.leela_s train base mytest-m64 threads:4 [2026-12-03 01:16:02]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/641.leela_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/641.leela_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running 648.exchange2_s train base mytest-m64 threads:4 [2026-12-03 01:17:15]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running 657.xz_s train base mytest-m64 threads:4 [2026-12-03 01:17:40]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/657.xz_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/657.xz_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running 998.specrand_is train base mytest-m64 threads:4 [2026-12-03 01:18:01]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
+Success: 1x600.perlbench_s 1x602.gcc_s 1x605.mcf_s 1x620.omnetpp_s 1x623.xalancbmk_s 1x625.x264_s 1x631.deepsjeng_s 1x641.leela_s 1x648.exchange2_s 1x657.xz_s 1x998.specrand_is
+Benchmarks selected: 600.perlbench_s, 602.gcc_s, 605.mcf_s, 620.omnetpp_s, 623.xalancbmk_s, 625.x264_s, 631.deepsjeng_s, 641.leela_s, 648.exchange2_s, 657.xz_s, 998.specrand_is
+Compiling Binaries
+  Up to date 600.perlbench_s base mytest-m64
+  Up to date 602.gcc_s base mytest-m64
+  Up to date 605.mcf_s base mytest-m64
+  Up to date 620.omnetpp_s base mytest-m64
+  Up to date 623.xalancbmk_s base mytest-m64
+  Up to date 625.x264_s base mytest-m64
+  Up to date 631.deepsjeng_s base mytest-m64
+  Up to date 641.leela_s base mytest-m64
+  Up to date 648.exchange2_s base mytest-m64
+  Up to date 657.xz_s base mytest-m64
+  Up to date 998.specrand_is base mytest-m64
+
+
+Setting Up Run Directories
+  Setting up 600.perlbench_s refspeed (ref) base mytest-m64: run_base_refspeed_mytest-m64.0004
+  Setting up 602.gcc_s refspeed (ref) base mytest-m64: run_base_refspeed_mytest-m64.0004
+  Setting up 605.mcf_s refspeed (ref) base mytest-m64: run_base_refspeed_mytest-m64.0004
+  Setting up 620.omnetpp_s refspeed (ref) base mytest-m64: run_base_refspeed_mytest-m64.0004
+  Setting up 623.xalancbmk_s refspeed (ref) base mytest-m64: run_base_refspeed_mytest-m64.0004
+  Setting up 625.x264_s refspeed (ref) base mytest-m64: /home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/625.x264_s/run/run_base_refspeed_mytest-m64.0004 -f inputgen.cmd -e inputgen.err -o inputgen.stdout
+run_base_refspeed_mytest-m64.0004
+  Setting up 631.deepsjeng_s refspeed (ref) base mytest-m64: run_base_refspeed_mytest-m64.0004
+  Setting up 641.leela_s refspeed (ref) base mytest-m64: run_base_refspeed_mytest-m64.0004
+  Setting up 648.exchange2_s refspeed (ref) base mytest-m64: run_base_refspeed_mytest-m64.0004
+  Setting up 657.xz_s refspeed (ref) base mytest-m64: run_base_refspeed_mytest-m64.0004
+  Setting up 998.specrand_is refspeed (ref) base mytest-m64: run_base_refspeed_mytest-m64.0004
+Running Benchmarks
+  Running (#1) 600.perlbench_s refspeed (ref) base mytest-m64 threads:4 [2026-12-03 01:18:28]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/600.perlbench_s/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/600.perlbench_s/run/run_base_refspeed_mytest-m64.0004 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#1) 602.gcc_s refspeed (ref) base mytest-m64 threads:4 [2026-12-03 01:22:31]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/602.gcc_s/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/602.gcc_s/run/run_base_refspeed_mytest-m64.0004 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#1) 605.mcf_s refspeed (ref) base mytest-m64 threads:4 [2026-12-03 01:30:14]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/605.mcf_s/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/605.mcf_s/run/run_base_refspeed_mytest-m64.0004 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#1) 620.omnetpp_s refspeed (ref) base mytest-m64 threads:4 [2026-12-03 01:41:14]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/620.omnetpp_s/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/620.omnetpp_s/run/run_base_refspeed_mytest-m64.0004 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#1) 623.xalancbmk_s refspeed (ref) base mytest-m64 threads:4 [2026-12-03 01:45:30]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/623.xalancbmk_s/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/623.xalancbmk_s/run/run_base_refspeed_mytest-m64.0004 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#1) 625.x264_s refspeed (ref) base mytest-m64 threads:4 [2026-12-03 01:49:14]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/625.x264_s/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/625.x264_s/run/run_base_refspeed_mytest-m64.0004 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#1) 631.deepsjeng_s refspeed (ref) base mytest-m64 threads:4 [2026-12-03 01:54:16]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/631.deepsjeng_s/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/631.deepsjeng_s/run/run_base_refspeed_mytest-m64.0004 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#1) 641.leela_s refspeed (ref) base mytest-m64 threads:4 [2026-12-03 01:59:49]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/641.leela_s/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/641.leela_s/run/run_base_refspeed_mytest-m64.0004 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#1) 648.exchange2_s refspeed (ref) base mytest-m64 threads:4 [2026-12-03 02:07:11]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_refspeed_mytest-m64.0004 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#1) 657.xz_s refspeed (ref) base mytest-m64 threads:4 [2026-12-03 02:12:04]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/657.xz_s/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/657.xz_s/run/run_base_refspeed_mytest-m64.0004 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#1) 998.specrand_is refspeed (ref) base mytest-m64 threads:4 [2026-12-03 02:24:14]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_refspeed_mytest-m64.0004 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 600.perlbench_s refspeed (ref) base mytest-m64 threads:4 [2026-12-03 02:24:15]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/600.perlbench_s/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/600.perlbench_s/run/run_base_refspeed_mytest-m64.0004 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 602.gcc_s refspeed (ref) base mytest-m64 threads:4 [2026-12-03 02:28:20]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/602.gcc_s/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/602.gcc_s/run/run_base_refspeed_mytest-m64.0004 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 605.mcf_s refspeed (ref) base mytest-m64 threads:4 [2026-12-03 02:36:02]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/605.mcf_s/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/605.mcf_s/run/run_base_refspeed_mytest-m64.0004 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 620.omnetpp_s refspeed (ref) base mytest-m64 threads:4 [2026-12-03 02:47:02]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/620.omnetpp_s/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/620.omnetpp_s/run/run_base_refspeed_mytest-m64.0004 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 623.xalancbmk_s refspeed (ref) base mytest-m64 threads:4 [2026-12-03 02:51:10]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/623.xalancbmk_s/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/623.xalancbmk_s/run/run_base_refspeed_mytest-m64.0004 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 625.x264_s refspeed (ref) base mytest-m64 threads:4 [2026-12-03 02:54:54]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/625.x264_s/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/625.x264_s/run/run_base_refspeed_mytest-m64.0004 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 631.deepsjeng_s refspeed (ref) base mytest-m64 threads:4 [2026-12-03 02:59:56]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/631.deepsjeng_s/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/631.deepsjeng_s/run/run_base_refspeed_mytest-m64.0004 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#2) 641.leela_s refspeed (ref) base mytest-m64 threads:4 [2026-12-03 03:05:29]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/641.leela_s/run/run_base_refspeed_mytest-m64.0004 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+[speccpu] wrote w24-spec2.json
+result scene=speccpu kind=spec step=1 skipped=1 spec_score=None spec_metric=None seconds=0.000 runcpu_seconds=7200.015 size=train suite=intspeed reason=runcpu timed out after 7200s
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench#
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# ./run.sh report w24-spec
+w24-spec.json   w24-spec2.json
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# ./run.sh report w24-spec2.json
+报告  label=w24  host=ubuntu1  machine=x86_64
+  本命令只解读一份结果，不打相对分。多机对比请用: ./run.sh compare a.json b.json
+
+  idle_check  w24  cpu=all busy_pct=0.0 threshold=5.0
+  spec_check  w24  installed=True action=user-input root=/home/sq/cpu2017
+
+scene=speccpu kind=spec shape=1x0x0x0 iters=3
+  w24: skipped (runcpu timed out after 7200s)
+  点评: 该场景未跑：runcpu timed out after 7200s
+
