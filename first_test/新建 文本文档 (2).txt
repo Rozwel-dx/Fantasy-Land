@@ -1,32 +1,275 @@
-要接入真 Add kernel，我还需要三样东西，下面每样给了查询命令。
+一、公共测试框架
+所有 C 场景都由 run.sh 入口：
 
-一、kernel 加载/下发的函数签名（最关键）
-PPU（HGGC）
-grep -n -B2 -A15 -E 'hggcLaunchKernel|hggcLibraryLoadData|hggcLibraryLoadFromFile|hggcGetKernel|hggcLibraryGetKernel|hggcModuleLoadData|hggcFuncGetAttributes' \
-  /usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h \
-  /usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime.h \
-  /usr/local/PPU_SDK/targets/x86_64-linux/include/hggc.h 2>/dev/null
-XPU（昆仑芯）
-# 先找头文件
-find /usr/local/xpu-5.0.21.10 /usr/include -name '*.h' 2>/dev/null | xargs grep -l 'xpu_launch_async' 2>/dev/null
+bash
 
-# 看签名
-grep -n -B2 -A20 -E 'xpu_launch_async|xpu_launch_config|xpu_launch_argument_set' <上面找到的头文件>
-二、memcpy kind 枚举（确认 H2D/D2H/D2D 数值，我之前是猜的 1/2/3）
-grep -n -A12 -E 'hggcMemcpyKind|HggcMemcpyKind|HostToDevice|DeviceToHost|DeviceToDevice' \
-  /usr/local/PPU_SDK/targets/x86_64-linux/include/hggc_runtime_api.h 2>/dev/null
-三、完整符号列表（之前 head -60 截断了，要完整的，用来找 module/kernel 加载函数）
-# PPU：找 module/库加载 + kernel 相关
-nm -D /usr/local/PPU_SDK/targets/x86_64-linux/lib/libhggcrt.13.0.so | grep -iE 'Module|Library|Kernel|Launch|Func|Fatbin|rtc' | awk '{print $3}'
 
-# XPU：找 module/kernel 加载
-nm -D /usr/local/xpu-5.0.21.10/so/libxpurt.so | grep -iE 'launch|module|kernel|func|load' | awk '{print $3}'
-四、最关键的一个问题：kernel 能不能运行时 JIT 编译？
-这决定了实现方式：
+./run.sh run --scene all --backend auto --cpu 64 --iters 800 ...
+公共规则：
 
-如果能 JIT（PPU 有 libhgrtc.so，类似 CUDA 的 NVRTC）→ 我可以像 CUDA 内嵌 PTX 那样，把 c=a+b 的 kernel 源码内嵌进代码、运行时编译，不需要你提供任何二进制。
-如果只能预编译 → 需要你提供一段平台编译好的 Add kernel（PPU 的 fatbin / XPU 的 kernel 二进制）。
-查这个：SDK 里有没有「加载 kernel + launch」的示例代码（有示例就能照抄用法）：
+warmup 不计时：先跑 --warmup 轮，再进入计时。
+iters 是计时内循环轮数，不是“整套压测重复几遍”。
+计时边界是 main.c 对场景函数的整段调用，包含该场景内部的分配/初始化；所以 preprocess/agent 的 seconds 里也含少量 setup。
+CPU 绑定：run.sh 先绑 --cpu；main 再绑；agent 会扩到 cpu..cpu+n-1。
+设备场景先做 idle 检查：计算占用 <5%、无 compute 进程、显存占用 <10%，否则退出 4，不跑设备场景。
+结果写 JSON，再由 report / compare 解读。
+二、场景总表
+step	场景	kind	测什么	主要单位	用设备
+1	speccpu	spec	SPEC CPU 2017 真实 benchmark	spec_score	否
+2	dataloader	cpu	内存态 varint decode + pad/collate	batches/s	否
+3	h2d	copy	Host→Device 真实拷贝	copies/s、MB/s	是
+3	d2h	copy	Device→Host 真实拷贝	copies/s、MB/s	是
+4	preprocess	cpu	NHWC fp32 → NCHW fp16	samples/s、MB/s	否
+4	launch	launch	极小真 Add 的下发开销	launches/s、us/launch	是
+4	graph	launch	64 节点 Add 图的 replay	graph_ops/s、us/graph	是
+4	operator	operator	完整 Add：H2D A+B → Add → D2H	ops/s、MB/s	是
+4	dispatch	launch	64 次异步 D2D copy + 1 sync	launches/s、us/launch	是
+5	tokenize	cpu	稳态 BPE encode（单核）	tokens/s、MB/s	否
+5	agent	mt	多会话 serving 微观模型	tokens/s、MB/s	否
+可选	torch	torch/operator/copy	真实 PyTorch eager 开销	us/op、MB/s	可选
+--scene all 只跑 step 2–5 的 10 个 C 场景；speccpu 要单独 --scene speccpu，torch 要 ./run.sh torch。
 
-find /usr/local/PPU_SDK /usr/local/xpu-5.0.21.10 -name '*.cu' -o -name '*.cpp' -o -name '*.c' 2>/dev/null | xargs grep -l 'hggcLaunchKernel\|xpu_launch_async' 2>/dev/null | head
-优先级：如果能先给我 ① 的签名（尤其 hggcLaunchKernel 和 xpu_launch_async 的完整参数），我就能判断到底用 JIT 还是预编译路线，并给出精确的接入代码。签名最重要，先查这个。
+三、逐场景说明
+1. speccpu（step=1，kind=spec）
+测什么： 真实 SPEC CPU 2017，不是本仓库自己的 C 循环。
+
+流程：
+
+找到 SPEC 安装目录里的 shrc；
+从 Example-gcc-linux*.cfg 生成 host_cpu_bench.cfg，设置 reportable=1、ignore_errors=0、mean_anyway=0、-fcommon；
+source ./shrc && runcpu --action=run --tune=base --size=<size> --iterations=<iters> <suite>；
+只接受本次运行新生成/更新的 CPU2017.*.<suite>.<size>.txt，不会复用旧结果；
+解析 10 个 benchmark 的 ratio 和 SPEC 总分；
+test 只验证能编译/能跑，不给分；缺项、INVALID RUN、超时都不给分。
+可配：
+
+--spec-suite intspeed | fpspeed | intrate | fprate
+--spec-size test | train | ref
+--spec-iters：SPEC 需要 ≥3 次迭代
+--spec-copies：仅 rate 套件
+--spec-timeout / SPEC_TIMEOUT：整个 runcpu 的超时，不是单 benchmark
+它不进 CPU/MT 总分，单独按 suite/size 对比；compare 不会拿 intspeed 和 fpspeed 配在一起。
+
+2. dataloader（step=2，kind=cpu）
+测什么： 训练/推理 dataloader 的 Host 侧解码 + 组 batch，不测磁盘。
+
+具体：
+
+n = batch 大小；
+c = 数据池倍数，池子有 n*c 条 packed 记录；
+h*w = 每条记录最大 token 数；
+每条记录是「u32 ntok + varint token + u32 CRC」；
+每轮取 n 条，做 varint decode、CRC 校验、pad/collate 到 ids 和 mask。
+指标：
+
+units_done = n × iters，单位 batches；
+bytes_in = packed_bytes × iters（压缩后的字节）；
+rate_mbs、units_s、checksum。
+这是纯内存 CPU 场景，cpu_util 应接近 1。
+
+3. h2d / d2h（step=3，kind=copy）
+测什么： Host↔Device 的真实拷贝，不是 CPU memcpy 冒充。
+
+每轮：
+
+申请 pinned host 内存（申请不到退回 pageable，JSON 记 host_mem）；
+申请 device 内存；
+h2d 做 Host→Device 拷贝，d2h 做 Device→Host；
+每次拷贝后 device_sync()。
+工作量：
+
+每次 n*c*h*w 个 float，默认约 33.5MB；
+iters 次；
+bytes_in = 33.5MB × iters；
+单位 copies，checksum 取首字节。
+后端实现：
+
+CUDA：cudaMemcpy + pinned cudaMallocHost
+Ascend：aclrtMemcpy + aclrtMallocHost
+PPU：hggcMemcpy + hggcMallocHost
+host_mem 必须两边一致才能横比：pinned vs pageable 不是同一个量纲。
+
+4. preprocess（step=4，kind=cpu）
+测什么： 模型前置预处理，NHWC fp32 → NCHW fp16。
+
+具体：
+
+输入 n*c*h*w 个 float；
+输出同元素数 fp16；
+做 layout 转换 + dtype cast；
+默认输入约 33.5MB，输出约 16.8MB；
+units_done = n × iters，单位 samples；
+bytes_in 只计输入字节（输出不重复计）。
+这是纯 CPU、访存型场景；IPC 低、miss 高不一定异常，重点看 rate_mbs 和 seconds。
+
+5. launch（step=4，kind=launch）
+测什么： 极小真 Add 的每算子下发开销，不是算力。
+
+具体：
+
+每次 Add 只有 HOST_BENCH_LAUNCH_N = 8 个 float；
+每轮连续下发 64 次；
+每轮结束 sync 一次；
+units_done = iters × 64，单位 launches；
+每次 us = 1e6 / launches_s。
+必须是真 Add：
+
+CUDA：内嵌 PTX kernel，cuLaunchKernel
+Ascend：aclnnAddGetWorkspaceSize 在 prepare 缓存 executor，计时内只调 aclnnAdd
+PPU：HOST_CPU_BENCH_ADD_LIB provider 的 hggcLaunchKernel
+XPU：暂时停用
+method=add 才能和 method=add 比；显式 --allow-copy-fallback 会退化成 D2D copy，记 method=copy，compare 不会混分。
+
+6. graph（step=4，kind=launch）
+测什么： 图模式下发，不是每算子 eager 下发。
+
+具体：
+
+一张图里放 64 个真 Add 节点；
+capture/instantiate 在 prepare/warmup 做一次；
+计时内每轮只做 1 次 graph launch + 1 次 sync；
+units_done = iters × 64，单位 graph_ops；
+us/graph = seconds/iters；
+us/op = seconds×1e6/(iters×64)。
+实现：
+
+CUDA：cudaStreamBeginCapture → 64×cuLaunchKernel → cudaStreamEndCapture → cudaGraphInstantiateWithFlags → cudaGraphLaunch
+Ascend：aclmdlRICaptureBegin → 64×aclnnAdd → aclmdlRICaptureEnd → acmdlRIExecuteAsync
+PPU：hggcStreamBeginCapture → 64×provider Add → hggcStreamEndCapture → hggcGraphInstantiate(WithParams) → hggcGraphLaunch
+graph 只和另一份 graph 比，不能和 launch 的 per-op 数据混。
+
+7. operator（step=4，kind=operator）
+测什么： 一次完整算子往返，不是把 dataloader/h2d/launch 串起来。
+
+具体：
+
+两块输入 A、B 从 Host 拷到 Device；
+设备侧逐元素 Add；
+输出 C 从 Device 拷回 Host；
+每轮 sync。
+工作量：
+
+输入形状 n*c*h*w，每块默认约 33.5MB；
+units_done = iters，单位 ops；
+bytes_in = 2 × 输入字节 × iters；
+host_mem 记录 pinned/pageable；
+method=add 时中间是真 Add；method=copy 时是 D2D 拷贝冒充，不能混比。
+它测的是「Host + 设备往返」的整算子开销，不是 GEMM 算力。
+
+8. dispatch（step=4，kind=launch）
+测什么： 三个后端完全同一原语的下发地板。
+
+具体：
+
+每次异步 D2D 拷贝 HOST_BENCH_LAUNCH_N = 8 个 float；
+每轮连续 64 次；
+每轮最后 sync 一次；
+units_done = iters × 64，单位 launches；
+bytes_in = 2 × 8 × 4 × 64 × iters（两个数组）；
+method=copy。
+实现：
+
+CUDA：cudaMemcpyAsync
+Ascend：aclrtMemcpyAsync
+PPU：hggcMemcpyAsync
+它不测 Add，只回答“Host 每下发一次要多久”；因此可以跨后端直接比，但不要和 launch 的真 Add 混。
+
+9. tokenize（step=5，kind=cpu）
+测什么： 稳态 BPE encode，单核。
+
+具体：
+
+n 个文档/轮；
+每个文档 h*w 字节；
+对每个文档做 BPE encode，统计 token 数；
+units_done = 总 token 数，单位 tokens；
+bytes_in = n × h*w × iters；
+纯 CPU，无设备。
+它是 agent 的 encode 单核参照。
+
+10. agent（step=5，kind=mt）
+测什么： 多会话 serving / Agent 的 Host CPU 微观模型。
+
+每个 worker 线程 = 一个会话；每轮：
+
+BPE encode 自己的 prompt，h*w 字节，compute-bound；
+decode c 步，每步把共享只读权重整个流式读一遍，memory-bound；
+把这一步的 K/V 写进本会话自己的 kv，无锁。
+工作量：
+
+n = 线程数 = 会话数；
+c = 每轮 decode 步数；
+权重 = n*c*h*w 个 float，默认约 33.5MB，所有会话共享；
+units_done = n × iters × c，单位 tokens；
+bytes_in = n × iters × (weights_bytes×c + prompt_bytes)；
+cpu_util 正常 >1；多核分要求 cpu_util >= 1.0。
+绑核：
+
+run.sh --scene agent 绑 cpu..cpu+n-1；
+main 在计时前扩 mask；
+每个 worker 再 pthread_setaffinity_np 到 cpu+tid；
+失败会打印并 skip，不会静默挤在单核。
+11. torch（可选，不参与总分）
+测什么： 真实 PyTorch eager 的框架开销，补 C runtime 测不到的部分。
+
+产出：
+
+torch-cpu-op：CPU 小算子 eager，kind=torch；
+torch-dev-op：设备小算子 eager，kind=operator，method=add；
+torch-dev-h2d / torch-dev-d2h：设备张量拷贝，kind=copy，host_mem=pageable。
+注意：
+
+kind=torch 不进任何总分；
+torch-dev-* 场景名不同，不会和 C 的 operator/h2d/d2h 混；
+torch 拷贝源是 pageable，不能和 C 的 pinned 拷贝横比。
+四、分数和 compare 门槛
+CPU 总分
+kind=cpu 且 cpu_util >= 0.2 的场景：
+dataloader
+preprocess
+tokenize
+对这些场景的 points 做几何平均。
+多核总分
+kind=mt 且 cpu_util >= 1.0：
+agent
+单独几何平均，不和单核混。
+设备场景
+每个场景单独排名，不汇总成“设备总分”；
+空闲卡检查失败直接退出 4。
+compare 配对和门槛
+同一组才会配对：
+
+scene
+n / c / h / w
+iters
+SPEC 还加 suite / size
+以下不同会 points=null：
+
+method 不同（add vs copy）
+host_mem 不同（pinned vs pageable）
+build.native 不同
+checksum 不同
+graph 只和 graph 比；dispatch 只和 dispatch 比；launch/operator 只在 method 相同的机器之间比。
+
+五、几个容易误读的点
+rate_mbs 不是所有场景都是真实 DRAM 带宽。
+
+dataloader 是 packed bytes；
+dispatch 是两个数组的名义字节；
+launch 的 bytes_in 只是量纲参考；
+agent 是“发出的共享权重读字节”，L3 可能服务一部分。
+seconds 包含场景内部 setup。
+
+warmup 不计时，但 timed run 里 preprocess/agent 的分配/初始化仍在 seconds 内；
+agent 的权重填充、线程创建/join 都算。
+cpu_util 只是解释量。
+
+单核 <0.2 不算 CPU 分；
+agent >1 正常，但 <1.0 不进多核总分。
+设备场景不允许 CPU 冒充。
+
+没有空闲卡退出 4；
+没有真 Add 默认 skip，只有显式 --allow-copy-fallback 才用 copy。
+XPU 暂时停用，auto/gpu 不再探测 XPU。
+
+如果你要，我可以把这份说明整理成 README 里的“场景测试方法”章节，或者生成一张更适合汇报的一页表格。
