@@ -1,267 +1,105 @@
-(base) [root@localhost host_cpu_bench]# /home/s30027115/ppu_add/add
-PPU add: n=1048576 (4.00 MB per array)
-device count = 8
-device 0 = ZW-M890P, smem/block=262144
-verify: bad=0/1048576 max_abs_err=0 -> PASS
-sample: a[0]+b[0]=0.000 got 0.000 ; a[1048575]+b[1048575]=306.250 got 306.250
-(base) [root@localhost host_cpu_bench]# cat add.cu
-cat: add.cu: No such file or directory
-(base) [root@localhost host_cpu_bench]# cd /home/s30027115/ppu_add/
-(base) [root@localhost ppu_add]# ll
-total 464
--rwxr-xr-x 1 root root  40208 Dec  2 18:02 add
--rw-r--r-- 1 root root   2300 Dec  2 18:02 add.cu
--rwxr-xr-x 1 root root  39856 Dec  2 18:00 launch
--rw-r--r-- 1 root root   1497 Dec  2 18:00 launch.cu
--rwxr-xr-x 1 root root  89008 Dec  2 18:00 launch_def
--rwxr-xr-x 1 root root 137808 Dec  2 17:57 probe
--rw-r--r-- 1 root root    804 Dec  2 17:57 probe.cu
--rwxr-xr-x 1 root root 139272 Dec  2 18:30 rtc2
--rw-r--r-- 1 root root   3143 Dec  2 18:30 rtc2.cu
--rw-r--r-- 1 root root   2527 Dec  2 18:18 rtc_probe.cu
-(base) [root@localhost ppu_add]# cat add.cu
-// Simple PPU (HGGC) Add operator: c = a + b on device.
-#include <hggc_runtime.h>
-#include <cstdio>
-#include <cstdlib>
-#include <cmath>
+在 PPU 服务器上直接跑下面三组命令即可。不要只看名字，必须看完整函数签名——hggcHostAlloc 可能是 3 个参数（带 flags），而 benchmark 现在按 2 个参数绑的，签名不对会直接崩。
 
-__global__ void add_kernel(const float *a, const float *b, float *c, int n) {
-    int i = blockIdx.x * blockDim.x + threadIdx.x;
-    if (i < n) c[i] = a[i] + b[i];
-}
+1. PPU：头文件 + 导出符号
+bash
 
-#define CK(x) do { hggcError_t e = (x); if (e != hggcSuccess) { \
-    printf("FAIL %s -> %s\n", #x, hggcGetErrorString(e)); return 1; } } while (0)
+
+PPU=/usr/local/PPU_SDK/targets/x86_64-linux
+
+# 1) 头文件：名字 + 完整原型（关键）
+grep -nH -A15 -E 'hggcMallocHost|hggcHostAlloc|hggcHostMalloc|hggcFreeHost|hggcHostFree|hggcHostRegister|hggcHostUnregister' \
+  $PPU/include/hggc_runtime_api.h \
+  $PPU/include/hggc_runtime.h \
+  $PPU/include/hggc.h 2>/dev/null
+
+# 2) 动态库实际导出的符号（dlsym 能不能拿到）
+nm -D --defined-only $PPU/lib/libhggcrt.13.0.so \
+  | grep -iE 'MallocHost|HostAlloc|HostMalloc|FreeHost|HostFree|HostRegister|HostUnregister'
+
+# 3) 顺带确认 stream / async copy
+grep -nH -A8 -E 'hggcStreamCreate|hggcStreamSynchronize|hggcMemcpyAsync' \
+  $PPU/include/hggc_runtime_api.h 2>/dev/null
+nm -D --defined-only $PPU/lib/libhggcrt.13.0.so \
+  | grep -iE 'StreamCreate|StreamSynchronize|MemcpyAsync'
+
+# 4) 依赖（dlopen 失败时看这个）
+ldd $PPU/lib/libhggcrt.13.0.so
+如果第 1 条没输出，再全目录搜：
+
+bash
+
+
+grep -rn -A15 -E 'hggcMallocHost|hggcHostAlloc|hggcHostMalloc' $PPU/include 2>/dev/null
+2. XPU：头文件 + 导出符号
+bash
+
+
+XPU=/usr/local/xpu-5.0.21.10
+
+grep -rn -A12 -E 'xpu_host_alloc|xpu_malloc_host|xpu_host_free|xpu_free_host|xpu_memcpy_async|xpu_stream_create|xpu_wait' \
+  $XPU/include 2>/dev/null
+
+nm -D --defined-only $XPU/so/libxpurt.so \
+  | grep -iE 'host_alloc|malloc_host|host_free|free_host|memcpy|stream_create|wait'
+
+ldd $XPU/so/libxpurt.so
+3. 结果怎么判断
+头文件	nm 符号	结论
+有完整原型	有	可以绑定；按原型参数个数改代码
+有原型	无	可能是宏/inline，或符号在别的 .so；查 _ptsz 后缀、readelf --dyn-syms、全 lib 目录
+无	有	可以用 dlsym 试，但签名需要从别的头/文档确认
+无	无	该平台没有 pinned host；host_mem 只能 pageable，compare 会拒绝和 pinned 横比
+重点看这几种签名：
+
+c
+
+
+// 2 参数：和 CUDA cudaMallocHost 一样，benchmark 当前按这个绑
+hggcError_t hggcMallocHost(void **ptr, size_t size);
+
+// 3 参数：和 CUDA cudaHostAlloc 一样，多一个 flags
+hggcError_t hggcHostAlloc(void **ptr, size_t size, unsigned int flags);
+如果只找到 hggcHostAlloc(void **, size_t, unsigned int)，当前 device.c:1445 按 2 参数调用是错的，需要改成 3 参数并传 0（或优先用 hggcMallocHost）。把 grep 的完整原型贴回来，我直接改。
+
+4. 最可靠的确认：dlsym 探针
+nm 有符号不代表运行时能 dlopen 到（版本、依赖都可能出问题）。写个 10 行探针最稳：
+
+c
+
+
+// pinned_probe.c
+#define _GNU_SOURCE
+#include <dlfcn.h>
+#include <stdio.h>
 
 int main(int argc, char **argv) {
-    int n = argc > 1 ? atoi(argv[1]) : (1 << 20);
-    size_t bytes = (size_t)n * sizeof(float);
-    printf("PPU add: n=%d (%.2f MB per array)\n", n, bytes / 1048576.0);
-
-    int ndev = 0;
-    CK(hggcGetDeviceCount(&ndev));
-    printf("device count = %d\n", ndev);
-    CK(hggcSetDevice(0));
-    hggcDeviceProp prop;
-    if (hggcGetDeviceProperties(&prop, 0) == hggcSuccess)
-        printf("device 0 = %s, smem/block=%zu\n", prop.name, (size_t)prop.sharedMemPerBlock);
-
-    float *ha = (float *)malloc(bytes), *hb = (float *)malloc(bytes), *hc = (float *)malloc(bytes);
-    for (int i = 0; i < n; i++) { ha[i] = (float)(i % 1000) * 0.5f; hb[i] = (float)(i % 100) * 0.25f; }
-
-    float *da, *db, *dc;
-    CK(hggcMalloc((void **)&da, bytes));
-    CK(hggcMalloc((void **)&db, bytes));
-    CK(hggcMalloc((void **)&dc, bytes));
-    CK(hggcMemcpy(da, ha, bytes, hggcMemcpyHostToDevice));
-    CK(hggcMemcpy(db, hb, bytes, hggcMemcpyHostToDevice));
-    CK(hggcMemset(dc, 0, bytes));
-
-    int block = 256, grid = (n + block - 1) / block;
-    add_kernel<<<grid, block>>>(da, db, dc, n);
-    CK(hggcPeekAtLastError());
-    CK(hggcDeviceSynchronize());
-
-    CK(hggcMemcpy(hc, dc, bytes, hggcMemcpyDeviceToHost));
-
-    double maxerr = 0.0; long bad = 0;
-    for (int i = 0; i < n; i++) {
-        double expect = (double)ha[i] + (double)hb[i];
-        double d = fabs(expect - (double)hc[i]);
-        if (d > maxerr) maxerr = d;
-        if (d > 1e-3) bad++;
-    }
-    printf("verify: bad=%ld/%d max_abs_err=%.3g -> %s\n", bad, n, maxerr, bad == 0 ? "PASS" : "FAIL");
-    printf("sample: a[0]+b[0]=%.3f got %.3f ; a[%d]+b[%d]=%.3f got %.3f\n",
-           ha[0], hc[0], n - 1, n - 1, ha[n - 1] + hb[n - 1], hc[n - 1]);
-
-    hggcFree(da); hggcFree(db); hggcFree(dc);
-    free(ha); free(hb); free(hc);
-    return bad == 0 ? 0 : 2;
+    const char *lib = argc > 1 ? argv[1] : "libhggcrt.so.13";
+    void *h = dlopen(lib, RTLD_NOW | RTLD_LOCAL);
+    if (!h) { fprintf(stderr, "dlopen: %s\n", dlerror()); return 1; }
+    const char *names[] = {
+        "hggcMallocHost", "hggcHostAlloc", "hggcHostMalloc",
+        "hggcFreeHost", "hggcHostFree", "hggcHostRegister", "hggcHostUnregister",
+        "hggcMemcpyAsync", "hggcStreamCreate", "hggcStreamSynchronize",
+        NULL
+    };
+    for (int i = 0; names[i]; i++)
+        printf("%-24s %s\n", names[i], dlsym(h, names[i]) ? "yes" : "no");
+    dlclose(h);
+    return 0;
 }
-(base) [root@localhost ppu_add]# cat launch.cu
-#include <hggc_runtime.h>
-#include <cstdio>
-__global__ void k1(float *c) { c[0] = 42.0f; }
-__global__ void kadd(const float*a,const float*b,float*c,int n){int i=blockIdx.x*blockDim.x+threadIdx.x; if(i<n) c[i]=a[i]+b[i];}
-int main(){
-  hggcError_t e = hggcSetDevice(0); printf("set=%s\n", hggcGetErrorString(e));
-  float *d; e=hggcMalloc((void**)&d,1024); printf("malloc=%s\n",hggcGetErrorString(e));
-  e=hggcMemset(d,0,1024); printf("memset=%s\n",hggcGetErrorString(e));
-  k1<<<1,1>>>(d);
-  e=hggcGetLastError(); printf("launch k1 <<<1,1>>> = %s\n", hggcGetErrorString(e));
-  e=hggcDeviceSynchronize(); printf("sync=%s\n",hggcGetErrorString(e));
-  float h[4]={0}; e=hggcMemcpy(h,d,16,hggcMemcpyDeviceToHost); printf("d2h=%s h[0]=%f\n",hggcGetErrorString(e),h[0]);
-  // explicit runtime launch API
-  float hbuf[8]={1,2,3,4,5,6,7,8}, hbuf2[8]={10,20,30,40,50,60,70,80}, hout[8]={0};
-  float *da,*db,*dc;
-  hggcMalloc((void**)&da,32); hggcMalloc((void**)&db,32); hggcMalloc((void**)&dc,32);
-  hggcMemcpy(da,hbuf,32,hggcMemcpyHostToDevice); hggcMemcpy(db,hbuf2,32,hggcMemcpyHostToDevice);
-  int n=8; void* a2[]={ (void*)&da,(void*)&db,(void*)&dc,(void*)&n };
-  e=hggcLaunchKernel((void*)kadd, 1, 8, a2, 0, 0);
-  printf("hggcLaunchKernel = %s\n", hggcGetErrorString(e));
-  e=hggcDeviceSynchronize(); printf("sync2=%s\n",hggcGetErrorString(e));
-  e=hggcMemcpy(hout,dc,32,hggcMemcpyDeviceToHost);
-  printf("d2h2=%s out=%f %f %f %f\n",hggcGetErrorString(e),hout[0],hout[1],hout[2],hout[7]);
-  return 0;
-}
-(base) [root@localhost ppu_add]# cat probe.cu
-#include <hggc_runtime.h>
-#include <cstdio>
-static const char* S(hggcError_t e){ return hggcGetErrorString(e); }
-int main(){
-  hggcError_t e;
-  e=hggcSetDevice(0); printf("setDevice=%s\n",S(e));
-  hggcDeviceProp p; e=hggcGetDeviceProperties(&p,0); printf("props=%s name=%s\n",S(e),p.name);
-  printf("major.minor=%d.%d threadsPerBlock=%d\n", p.major,p.minor,p.maxThreadsPerBlock);
-  void*d=NULL; e=hggcMalloc(&d,4096); printf("malloc=%s ptr=%p\n",S(e),d);
-  float h[4]={1,2,3,4}; e=hggcMemcpy(d,h,16,hggcMemcpyHostToDevice); printf("memcpy=%s\n",S(e));
-  float back[4]={0}; e=hggcMemcpy(back,d,16,hggcMemcpyDeviceToHost); printf("memcpy back=%s val=%f\n",S(e),back[0]);
-  e=hggcDeviceSynchronize(); printf("sync=%s\n",S(e));
-  printf("lastError=%s\n", S(hggcGetLastError()));
-  hggcFree(d);
-  return 0;
-}
-(base) [root@localhost ppu_add]# cat rtc2.cu
-#include <hgrtc.h>
-#include <hggc.h>
-#include <cstdio>
-#include <cstring>
-#include <vector>
+bash
 
-static const char *SRC =
-"extern \"C\" __global__ void add_k(const float* a, const float* b, float* c, int n) {\n"
-"  int i = blockIdx.x*blockDim.x + threadIdx.x;\n"
-"  if (i < n) c[i] = a[i] + b[i];\n"
-"}\n";
 
-int main() {
-  int narch = 0, na = 0;
-  hgrtcGetNumSupportedArchs(&narch);
-  printf("rtc numArchs=%d\n", narch);
-  std::vector<int> archs(narch > 0 ? narch : 1);
-  if (hgrtcGetNumSupportedArchs(&na) == HGRTC_SUCCESS && na <= narch) {
-    hgrtcGetSupportedArchs(archs.data());
-    for (int i = 0; i < na; i++) printf("  arch[%d]=%d\n", i, archs[i]);
-  }
-  int maj = 0, min = 0; hgrtcVersion(&maj, &min);
-  printf("rtc version %d.%d\n", maj, min);
+gcc pinned_probe.c -ldl -o pinned_probe
+LD_LIBRARY_PATH=$PPU/lib ./pinned_probe libhggcrt.so.13
+XPU 把名字换成 xpu_host_alloc/xpu_malloc_host/xpu_memcpy_async/xpu_wait/...，库路径换成 $XPU/so/libxpurt.so 即可。
 
-  const char *cands[] = {"--gpu-architecture=ppu_15", "--gpu-architecture=ppu_10",
-                         "--gpu-architecture=compute_89", "--gpu-architecture=sm_89", nullptr};
-  std::vector<char> bin;
-  for (int ci = 0; cands[ci]; ci++) {
-    hgrtcProgram prog;
-    hgrtcResult r = hgrtcCreateProgram(&prog, SRC, "add.cu", 0, NULL, NULL);
-    if (r != HGRTC_SUCCESS) { printf("create=%d\n", (int)r); return 1; }
-    const char *opts[] = {cands[ci]};
-    r = hgrtcCompileProgram(prog, 1, opts);
-    size_t logsz = 0; hgrtcGetProgramLogSize(prog, &logsz);
-    if (logsz > 1) { std::vector<char> log(logsz); hgrtcGetProgramLog(prog, log.data()); printf("opt=%s compile=%d log=%s\n", cands[ci], (int)r, log.data()); }
-    else printf("opt=%s compile=%d\n", cands[ci], (int)r);
-    if (r == HGRTC_SUCCESS) {
-      size_t binsz = 0;
-      hgrtcGetHGBINSize(prog, &binsz);
-      bin.resize(binsz);
-      hgrtcResult rg = hgrtcGetHGBIN(prog, bin.data());
-      printf("hgbin=%zu get=%d\n", binsz, (int)rg);
-      hgrtcDestroyProgram(&prog);
-      if (bin.size()) break;
-    }
-    hgrtcDestroyProgram(&prog);
-  }
-  if (bin.empty()) { printf("no hgbin produced\n"); return 2; }
+5. 把这三段输出贴回来
+PPU 头文件原型（grep -A15 那段）
+PPU 的 nm 结果
+XPU 的 grep + nm 结果
+我根据结果判断：
 
-  HGdevice dev; HGcontext ctx; HGmodule mod; HGfunction fn;
-  printf("hgInit=%d\n", (int)hgInit(0));
-  printf("hgDeviceGet=%d\n", (int)hgDeviceGet(&dev, 0));
-  printf("primaryCtxRetain=%d\n", (int)hgDevicePrimaryCtxRetain(&ctx, dev));
-  printf("ctxSetCurrent=%d\n", (int)hgCtxSetCurrent(ctx));
-  HGresult e = hgModuleLoadData(&mod, bin.data());
-  printf("hgModuleLoadData=%d\n", (int)e);
-  if (e != HGGC_SUCCESS) return 3;
-  e = hgModuleGetFunction(&fn, mod, "add_k");
-  printf("hgModuleGetFunction=%d\n", (int)e);
-  if (e != HGGC_SUCCESS) return 4;
-
-  float h[8] = {1,2,3,4,5,6,7,8}, h2[8] = {10,20,30,40,50,60,70,80}, out[8] = {0};
-  HGdeviceptr da, db, dc;
-  size_t sz = 32;
-  printf("memalloc=%d %d %d\n", (int)hgMemAlloc(&da, sz), (int)hgMemAlloc(&db, sz), (int)hgMemAlloc(&dc, sz));
-  hgMemcpyHtoD(da, h, sz); hgMemcpyHtoD(db, h2, sz); hgMemsetD32_v2(dc, 0, 8);
-  int nn = 8; void *args[] = {&da, &db, &dc, &nn};
-  e = hgLaunchKernel(fn, 1,1,1, 8,1,1, 0, NULL, args, NULL);
-  printf("hgLaunchKernel=%d\n", (int)e);
-  printf("sync=%d\n", (int)hgCtxSynchronize());
-  printf("d2h=%d\n", (int)hgMemcpyDtoH(out, dc, sz));
-  printf("out=%f %f %f %f  expect 11 22 33 88\n", out[0], out[1], out[2], out[7]);
-  return 0;
-}
-(base) [root@localhost ppu_add]# cat rtc_probe.cu
-#include <hgrtc.h>
-#include <hggc.h>
-#include <cstdio>
-#include <vector>
-#include <string>
-
-static const char *SRC =
-"extern \"C\" __global__ void add_k(const float* a, const float* b, float* c, int n) {\n"
-"  int i = blockIdx.x*blockDim.x + threadIdx.x;\n"
-"  if (i < n) c[i] = a[i] + b[i];\n"
-"}\n";
-
-int main() {
-  int narch = 0;
-  hgrtcResult r = hgrtcGetNumSupportedArchs(&narch);
-  printf("rtc arch count=%d res=%d\n", narch, (int)r);
-  int archs[16]; int na = 16;
-  if (hgrtcGetSupportedArchs(archs, &na) == HGRTC_SUCCESS)
-    for (int i = 0; i < na && i < 16; i++) printf("  arch[%d]=%d\n", i, archs[i]);
-
-  hgrtcProgram prog;
-  r = hgrtcCreateProgram(&prog, SRC, "add.cu", 0, NULL, NULL);
-  printf("create=%d\n", (int)r);
-  if (r != HGRTC_SUCCESS) return 1;
-
-  const char *opts[] = {"--gpu-architecture=ppu_15", "-dopt=2"};
-  r = hgrtcCompileProgram(prog, 2, opts);
-  printf("compile=%d\n", (int)r);
-  size_t logsz = 0; hgrtcGetProgramLogSize(prog, &logsz);
-  if (logsz > 1) { std::vector<char> log(logsz); hgrtcGetProgramLog(prog, log.data()); printf("log: %s\n", log.data()); }
-  if (r != HGRTC_SUCCESS) return 2;
-
-  size_t binsz = 0;
-  r = hgrtcGetHGBINSize(prog, &binsz);
-  printf("hgbin size=%zu res=%d\n", binsz, (int)r);
-  std::vector<char> bin(binsz);
-  r = hgrtcGetHGBIN(prog, bin.data());
-  printf("get hgbin=%d\n", (int)r);
-  hgrtcDestroyProgram(&prog);
-
-  HGdevice dev; HGcontext ctx; HGmodule mod; HGfunction fn;
-  printf("hgInit=%d\n", (int)hgInit());
-  printf("hgDeviceGet=%d\n", (int)hgDeviceGet(&dev, 0));
-  HGresult e = hgCtxCreate(&ctx, 0, dev);
-  printf("hgCtxCreate=%d (%s)\n", (int)e, hgGetErrorName(e));
-  e = hgModuleLoadData(&mod, bin.data());
-  printf("hgModuleLoadData=%d (%s)\n", (int)e, hgGetErrorName(e));
-  if (e != HG_SUCCESS) return 3;
-  e = hgModuleGetFunction(&fn, mod, "add_k");
-  printf("hgModuleGetFunction=%d (%s)\n", (int)e, hgGetErrorName(e));
-
-  float h[8] = {1,2,3,4,5,6,7,8}, h2[8] = {10,20,30,40,50,60,70,80}, out[8] = {0};
-  HGdeviceptr da, db, dc;
-  size_t sz = 32;
-  hgMemAlloc(&da, sz); hgMemAlloc(&db, sz); hgMemAlloc(&dc, sz);
-  hgMemcpyHtoD(da, h, sz); hgMemcpyHtoD(db, h2, sz); hgMemsetD32(dc, 0, 8);
-  int nn = 8; void *args[] = {&da, &db, &dc, &nn};
-  e = hgLaunchKernel(fn, 1,1,1, 8,1,1, 0, NULL, args, NULL);
-  printf("hgLaunchKernel=%d (%s)\n", (int)e, hgGetErrorName(e));
-  e = hgCtxSynchronize();
-  printf("sync=%d (%s)\n", (int)e, hgGetErrorName(e));
-  hgMemcpyDtoH(out, dc, sz);
-  printf("out=%f %f %f %f\n", out[0], out[1], out[2], out[7]);
-  return 0;
-}
-(base) [root@localhost ppu_add]#
+有 2 参数 pinned API → 直接绑，PPU 的 h2d/operator 记 host_mem=pinned，可以和 XPU 横比；
+只有 3 参数 hggcHostAlloc → 我改成 3 参数传 0；
+都没有 → PPU 保持 pageable，compare 会明确标 host_mem=pageable，不会和 XPU 的 pinned 混分。
