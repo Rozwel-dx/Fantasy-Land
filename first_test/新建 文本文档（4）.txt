@@ -1,9 +1,209 @@
+可以，按下面跑就能得到一组同参数、同场景、可对比的 ARM 和 PPU 结果。
+
+核心原则：
+
+都用 all-v2，不要再用旧的 --scene all；
+--iters 20；
+CPU 范围各取 16 个逻辑核、同一个 NUMA：
+ARM：0-15
+PPU：64-79（NUMA4）
+设备都用 0 号逻辑卡：
+ARM：--device 0
+PPU：CUDA_VISIBLE_DEVICES=2 + --device 0，物理 PPU2 映射成逻辑 0
+两边都用最新代码 8e1cee1 之后。
+一、ARM / A5
+bash
+
+
+cd /home/h00842601/host_cpu_bench
+
+git pull --ff-only
+./run.sh deps
+
+# 确认 NPU 空闲
+npu-smi info
+
+./run.sh all-v2 \
+  --backend ascend \
+  --device 0 \
+  --cpu-range 0-15 \
+  --agent-range 0-15 \
+  --link-range 0-3 \
+  --iters 20 \
+  --outdir /home/h00842601/bench-arm-final \
+  2>&1 | tee /home/h00842601/bench-arm-final.log
+预期最后：
+
+代码块
+
+
+20 scene commands OK, 0 FAILED, 0 skipped runs
+二、PPU
+bash
+
+
+cd /home/s30027115/cpu-skill-main/host_cpu_bench
+
+git pull --ff-only
+./run.sh deps
+
+# 确认 PPU 空闲
+ppu-smi
+
+CUDA_VISIBLE_DEVICES=2 ./run.sh all-v2 \
+  --backend ppu \
+  --device 0 \
+  --cpu-range 64-79 \
+  --agent-range 64-79 \
+  --link-range 64-67 \
+  --iters 20 \
+  --outdir /home/s30027115/bench-ppu-final \
+  2>&1 | tee /home/s30027115/bench-ppu-final.log
+注意这里必须是：
+
+代码块
+
+
+CUDA_VISIBLE_DEVICES=2 + --device 0
+不要写成 CUDA_VISIBLE_DEVICES=2 + --device 2，否则 C 侧会 hggcSetDevice(2) failed。
+
+预期最后：
+
+代码块
+
+
+20 scene commands OK, 0 FAILED, 0 skipped runs
+三、跑完先做完整性检查
+两边都执行：
+
+bash
+
+
+python3 - <<'PY'
+import json, glob, os, sys
+base = sys.argv[1] if len(sys.argv) > 1 else "."
+for f in sorted(glob.glob(os.path.join(base, "*.json"))):
+    d = json.load(open(f))
+    runs = d.get("runs", [])
+    skipped = sum(1 for r in runs if r.get("skipped"))
+    print(os.path.basename(f), "runs=", len(runs), "skipped=", skipped)
+PY /home/h00842601/bench-arm-final
+PPU：
+
+bash
+
+
+python3 - <<'PY'
+import json, glob, os, sys
+base = sys.argv[1]
+for f in sorted(glob.glob(os.path.join(base, "*.json"))):
+    d = json.load(open(f))
+    runs = d.get("runs", [])
+    skipped = sum(1 for r in runs if r.get("skipped"))
+    print(os.path.basename(f), "runs=", len(runs), "skipped=", skipped)
+PY /home/s30027115/bench-ppu-final
+两边都应该是：
+
+代码块
+
+
+skipped=0
+再确认 graph 模式：
+
+ARM：
+
+bash
+
+
 python3 - <<'PY'
 import json, glob, os
-base = '/home/s30027115/bench-ppu-image3'
-for f in sorted(glob.glob(base + '/*.json')):
+for f in sorted(glob.glob("/home/h00842601/bench-arm-final/graph-*.json")):
     d = json.load(open(f))
-    runs = d.get('runs', [])
-    skipped = sum(1 for r in runs if r.get('skipped'))
-    print(os.path.basename(f), 'runs=', len(runs), 'skipped=', skipped)
+    for r in d["runs"]:
+        print(os.path.basename(f), r.get("graph_mode"))
 PY
+PPU：
+
+bash
+
+
+python3 - <<'PY'
+import json, glob, os
+for f in sorted(glob.glob("/home/s30027115/bench-ppu-final/graph-*.json")):
+    d = json.load(open(f))
+    for r in d["runs"]:
+        print(os.path.basename(f), r.get("graph_mode"))
+PY
+ARM 应该是 npu-graph，PPU 应该是 cuda-graph。
+
+四、把结果放到同一台机器对比
+在 ARM 机器上：
+
+bash
+
+
+mkdir -p /home/h00842601/bench-ppu-final
+
+scp -r root@<PPU_IP>:/home/s30027115/bench-ppu-final/*.json \
+  /home/h00842601/bench-ppu-final/
+然后：
+
+bash
+
+
+cd /home/h00842601/host_cpu_bench
+
+./run.sh compare \
+  /home/h00842601/bench-arm-final/*.json \
+  /home/h00842601/bench-ppu-final/*.json \
+  > /home/h00842601/compare-arm-ppu.txt
+如果输出太长：
+
+bash
+
+
+less /home/h00842601/compare-arm-ppu.txt
+或者只挑核心场景：
+
+bash
+
+
+./run.sh compare \
+  /home/h00842601/bench-arm-final/dataloader.json \
+  /home/h00842601/bench-arm-final/preprocess.json \
+  /home/h00842601/bench-arm-final/tokenize.json \
+  /home/h00842601/bench-arm-final/agent.json \
+  /home/h00842601/bench-arm-final/torch-ops.json \
+  /home/h00842601/bench-arm-final/graph-transformer.json \
+  /home/h00842601/bench-ppu-final/dataloader.json \
+  /home/h00842601/bench-ppu-final/preprocess.json \
+  /home/h00842601/bench-ppu-final/tokenize.json \
+  /home/h00842601/bench-ppu-final/agent.json \
+  /home/h00842601/bench-ppu-final/torch-ops.json \
+  /home/h00842601/bench-ppu-final/graph-transformer.json
+五、参数对齐说明
+两边现在都是：
+
+项	ARM	PPU
+CPU 范围	0-15（16 逻辑核，NUMA0）	64-79（16 逻辑核，NUMA4）
+agent	16 worker	16 worker
+link CPU	0-3	64-67
+C iters	20	20
+设备	NPU0	物理 PPU2 → 逻辑 0
+numpy	2048 / 16M，3 iter	同
+codec	128M	同
+torch-ops	top20，3 iter	同
+graph	4 block，3 iter	同
+pinned	5 size，20 iter	同
+pipeline	add，32M	同
+六、唯一要单独说明的
+PPU 的 h2d/d2h 512M 仍然会是：
+
+代码块
+
+
+32M  ≈ 20 GB/s
+512M ≈ 9 GB/s
+这个不是失败，是 PPU 大块拷贝特性；对比表里保留原值，不要强行改。
+
+跑完后把两边的 tail -1 和 compare-arm-ppu.txt 发我，我可以直接给你整理成最终对照表和结论。
