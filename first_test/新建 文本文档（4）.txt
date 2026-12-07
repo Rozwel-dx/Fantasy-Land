@@ -1,312 +1,91 @@
-(base) [root@localhost host_cpu_bench]# pip list | grep -i -E 'torch|ppu'
-torch                                    2.10.0     3
-torchaudio                               2.11.0
-torchvision                              0.25.0
-(base) [root@localhost host_cpu_bench]# find /usr/local/PPU_SDK -maxdepth 4 -iname '*torch*'
-(base) [root@localhost host_cpu_bench]# python3 -c "import torch; print(torch.__version__, torch.version.cuda, hasattr(torch,'ppu'))"
-2.10.0+cu128 12.8 False
-(base) [root@localhost host_cpu_bench]# ./run.sh run --scene h2d --backend ppu --device 0 \
->   --sizes 1K,32K --cpu-range 64-67 \
->   --out /tmp/ppu-h2d-aff.json
-cmd: python link_sizes.py --scene h2d --sizes 1K,32K --iters 0 --backend ppu --device 0 --cpu 0 --label  --out /tmp/ppu-h2d-aff.json --cpu-range 64-67
-link 1K: 1024 B, iters=2000
-Traceback (most recent call last):
-  File "/home/s30027115/cpu-skill-main/host_cpu_bench/link_sizes.py", line 132, in <module>
-    raise SystemExit(main())
-                     ~~~~^^
-  File "/home/s30027115/cpu-skill-main/host_cpu_bench/link_sizes.py", line 97, in main
-    proc = subprocess.run(cmd, cwd=str(HERE))
-  File "/root/miniconda3/lib/python3.14/subprocess.py", line 555, in run
-    with Popen(*popenargs, **kwargs) as process:
-         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/miniconda3/lib/python3.14/subprocess.py", line 1039, in __init__
-    self._execute_child(args, executable, preexec_fn, close_fds,
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                        pass_fds, cwd, env,
-                        ^^^^^^^^^^^^^^^^^^^
-    ...<5 lines>...
-                        gid, gids, uid, umask,
-                        ^^^^^^^^^^^^^^^^^^^^^^
-                        start_new_session, process_group)
-                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/miniconda3/lib/python3.14/subprocess.py", line 1990, in _execute_child
-    raise child_exception_type(errno_num, err_msg, err_filename)
-FileNotFoundError: [Errno 2] No such file or directory: '/home/s30027115/cpu-skill-main/host_cpu_bench/host-cpu-bench'
-(base) [root@localhost host_cpu_bench]# ./run.sh run --scene h2d --backend ppu --device 0   --sizes 1K,32K --cpu-range 64-67   --out /tmp/ppu-h2d-aff.json
-cmd: python link_sizes.py --scene h2d --sizes 1K,32K --iters 0 --backend ppu --device 0 --cpu 0 --label  --out /tmp/ppu-h2d-aff.json --cpu-range 64-67
-link 1K: 1024 B, iters=2000
-Traceback (most recent call last):
-  File "/home/s30027115/cpu-skill-main/host_cpu_bench/link_sizes.py", line 132, in <module>
-    raise SystemExit(main())
-                     ~~~~^^
-  File "/home/s30027115/cpu-skill-main/host_cpu_bench/link_sizes.py", line 97, in main
-    proc = subprocess.run(cmd, cwd=str(HERE))
-  File "/root/miniconda3/lib/python3.14/subprocess.py", line 555, in run
-    with Popen(*popenargs, **kwargs) as process:
-         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/miniconda3/lib/python3.14/subprocess.py", line 1039, in __init__
-    self._execute_child(args, executable, preexec_fn, close_fds,
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                        pass_fds, cwd, env,
-                        ^^^^^^^^^^^^^^^^^^^
-    ...<5 lines>...
-                        gid, gids, uid, umask,
-                        ^^^^^^^^^^^^^^^^^^^^^^
-                        start_new_session, process_group)
-                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/miniconda3/lib/python3.14/subprocess.py", line 1990, in _execute_child
-    raise child_exception_type(errno_num, err_msg, err_filename)
-FileNotFoundError: [Errno 2] No such file or directory: '/home/s30027115/cpu-skill-main/host_cpu_bench/host-cpu-bench'
-(base) [root@localhost host_cpu_bench]# pwd
-/home/s30027115/cpu-skill-main/host_cpu_bench
-(base) [root@localhost host_cpu_bench]# ll
-total 348
--rw-rw-r-- 1 root root 118632 Dec  7 19:07 CPU#U8d1f#U8f7d#U5206#U6790#U4e0e#U6027#U80fd#U5bf9#U6bd4.pptx
--rw-rw-r-- 1 root root    695 Dec  7 19:07 Makefile
--rw-rw-r-- 1 root root  41491 Dec  7 19:07 README.md
--rw-rw-r-- 1 root root  39190 Dec  7 19:07 compare.py
--rw-rw-r-- 1 root root  40790 Dec  7 19:07 compute_bench.py
--rw-rw-r-- 1 root root  10460 Dec  7 19:07 hostinfo.py
-drwxrwxr-x 2 root root   4096 Dec  7 19:07 include
--rw-rw-r-- 1 root root   4482 Dec  7 19:07 link_sizes.py
-drwxrwxr-x 2 root root   4096 Dec  7 19:07 providers
--rwxrwxrwx 1 root root  22643 Dec  7 19:07 run.sh
-drwxrwxr-x 2 root root   4096 Dec  7 19:07 scenes
--rw-rw-r-- 1 root root  34031 Dec  7 19:07 speccpu.py
-drwxrwxr-x 2 root root   4096 Dec  7 19:07 src
--rw-rw-r-- 1 root root   6939 Dec  7 19:07 torch_ops.py
-(base) [root@localhost host_cpu_bench]# python3 - <<'PY'
-> import json
-> d=json.load(open('/tmp/ppu-h2d-aff.json'))
-> print([(r.get('variant'), r.get('cpu'), r.get('cpu_range'), r.get('rate_mbs')) for r in d['runs']])
-> PY
-Traceback (most recent call last):
-  File "<stdin>", line 2, in <module>
-FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ppu-h2d-aff.json'
-(base) [root@localhost host_cpu_bench]# ./run.sh all-v2 --backend ppu --device 0 \
->   --cpu-range 64-95 --agent-range 64-79 \
->   --link-range 64-67 --iters 20 \
->   --outdir /home/s30027115/bench-ppu
-all-v2 backend=ppu C=ppu py=ppu out=/home/s30027115/bench-ppu
-cpu_range=64-95 agent_range=64-79 link_range=64-67 iters=20 quick=0
-=== [1] dataloader
-src/hostinfo.c: In function 'print_cpu_model':
-src/hostinfo.c:32:13: warning: 'strncpy' output may be truncated copying 511 bytes from a string of length 511 [-Wstringop-truncation]
-   32 |             strncpy(seen[nseen], line, sizeof(seen[0]) - 1);
-      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-cmd: taskset -c 64 ./host-cpu-bench --scene dataloader --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu/dataloader.json
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-bind_cpu=64 pid=2749943
-idle_check cpu=64 busy_pct=1.02 threshold=5.00
-scene=dataloader step=2 kind=cpu backend=cpu cpu=64 n=8 c=64 h=128 w=128 iters=20 warmup=1
-result scene=dataloader kind=cpu backend=cpu skipped=0 seconds=0.035851 rate_mbs=9288.494 batches_s=4462.927 ipc=2.420 miss_rate=0.0000 mhz=3048.3 cpu_util=0.983 pmu=ok cycles=107392419 instructions=259883716 misses=0 refs=0 bytes_in=333000980 units=160 checksum=344545810615
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /home/s30027115/bench-ppu/dataloader.json
-=== [1] dataloader OK
-=== [2] preprocess
-cmd: taskset -c 64 ./host-cpu-bench --scene preprocess --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu/preprocess.json
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-bind_cpu=64 pid=2749996
-idle_check cpu=64 busy_pct=1.98 threshold=5.00
-scene=preprocess step=4 kind=cpu backend=cpu cpu=64 n=8 c=64 h=128 w=128 iters=20 warmup=1
-result scene=preprocess kind=cpu backend=cpu skipped=0 seconds=0.340555 rate_mbs=1970.571 samples_s=469.821 ipc=2.391 miss_rate=0.0000 mhz=3019.3 cpu_util=0.993 pmu=ok cycles=1021478085 instructions=2442113526 misses=0 refs=0 bytes_in=671088640 units=160 checksum=471130
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /home/s30027115/bench-ppu/preprocess.json
-=== [2] preprocess OK
-=== [3] tokenize
-cmd: taskset -c 64 ./host-cpu-bench --scene tokenize --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu/tokenize.json
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-bind_cpu=64 pid=2750212
-idle_check cpu=64 busy_pct=2.00 threshold=5.00
-scene=tokenize step=5 kind=cpu backend=cpu cpu=64 n=8 c=64 h=128 w=128 iters=20 warmup=1
-result scene=tokenize kind=cpu backend=cpu skipped=0 seconds=0.013579 rate_mbs=193.050 tokens_s=193050039.509 ipc=3.706 miss_rate=0.0000 mhz=3009.9 cpu_util=0.995 pmu=ok cycles=40654791 instructions=150669491 misses=0 refs=0 bytes_in=2621440 units=2621440 checksum=2649820
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /home/s30027115/bench-ppu/tokenize.json
-=== [3] tokenize OK
-=== [4] agent
-cmd: taskset -c 64-79 ./host-cpu-bench --scene agent --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu/agent.json
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-bind_cpu=64 pid=2750272
-idle_check cpu=64 busy_pct=1.00 threshold=5.00
-bind_cpu=64-79 pid=2750272
-scene=agent step=5 kind=mt backend=cpu cpu=64 n=16 c=64 h=128 w=128 iters=20 warmup=1
-result scene=agent kind=mt backend=cpu skipped=0 seconds=21.809687 rate_mbs=63017.629 tokens_s=939.032 ipc=2.969 miss_rate=0.0000 mhz=3019.2 cpu_util=15.825 pmu=ok cycles=1042028100867 instructions=3094251482158 misses=0 refs=0 bytes_in=1374394777600 units=20480 checksum=7960800
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /home/s30027115/bench-ppu/agent.json
-=== [4] agent OK
-=== [5] h2d-sizes
-cmd: python link_sizes.py --scene h2d --sizes 1K,32K,512K,32M,512M --iters 0 --backend ppu --device 0 --cpu 0 --label  --out /home/s30027115/bench-ppu/h2d-sizes.json --cpu-range 64-67
-link 1K: 1024 B, iters=2000
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=6.07 threshold=5.00
-[warn] cpu -1 is already 6.07% busy (threshold 5.00%). Other tasks on this core can skew rate_mbs and IPC. Pick an idle core, or pass --busy-pct N / --fail-if-busy. Default is 5% because 1% often trips on ksoftirqd/timers.
-device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
-scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=256 iters=2000 warmup=1
-result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.022017 rate_mbs=93.019 copies_s=90839.128 ipc=1.774 miss_rate=0.0000 mhz=3014.9 cpu_util=0.991 pmu=ok cycles=65757434 instructions=116625763 misses=0 refs=0 bytes_in=2048000 units=2000 checksum=2249008
-scene_meta scene=h2d method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-u2i_rgkg/one.json
-link 32K: 32768 B, iters=2000
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=6.31 threshold=5.00
-[warn] cpu -1 is already 6.31% busy (threshold 5.00%). Other tasks on this core can skew rate_mbs and IPC. Pick an idle core, or pass --busy-pct N / --fail-if-busy. Default is 5% because 1% often trips on ksoftirqd/timers.
-device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
-scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8192 iters=2000 warmup=1
-result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.024105 rate_mbs=2718.770 copies_s=82970.266 ipc=1.857 miss_rate=0.0000 mhz=3039.2 cpu_util=0.985 pmu=ok cycles=72190652 instructions=134090106 misses=0 refs=0 bytes_in=65536000 units=2000 checksum=2249008
-scene_meta scene=h2d method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-ne8_3p_5/one.json
-link 512K: 524288 B, iters=500
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=1.80 threshold=5.00
-device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
-scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=131072 iters=500 warmup=1
-result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.015846 rate_mbs=16543.466 copies_s=31554.156 ipc=2.273 miss_rate=0.0000 mhz=3012.0 cpu_util=0.990 pmu=ok cycles=47258396 instructions=107438514 misses=0 refs=0 bytes_in=262144000 units=500 checksum=187036
-scene_meta scene=h2d method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-jvgyqi4a/one.json
-link 32M: 33554432 B, iters=50
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=4.89 threshold=5.00
-device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
-scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8388608 iters=50 warmup=1
-result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.084714 rate_mbs=19804.625 copies_s=590.224 ipc=2.371 miss_rate=0.0000 mhz=3017.1 cpu_util=0.992 pmu=ok cycles=253420809 instructions=600960256 misses=0 refs=0 bytes_in=1677721600 units=50 checksum=2450
-scene_meta scene=h2d method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-fxa23vfz/one.json
-link 512M: 536870912 B, iters=10
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=6.95 threshold=5.00
-[warn] cpu -1 is already 6.95% busy (threshold 5.00%). Other tasks on this core can skew rate_mbs and IPC. Pick an idle core, or pass --busy-pct N / --fail-if-busy. Default is 5% because 1% often trips on ksoftirqd/timers.
-device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
-scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=134217728 iters=10 warmup=1
-result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.602300 rate_mbs=8913.683 copies_s=16.603 ipc=2.386 miss_rate=0.0000 mhz=3019.0 cpu_util=0.990 pmu=ok cycles=1799604180 instructions=4294617137 misses=0 refs=0 bytes_in=5368709120 units=10 checksum=90
-scene_meta scene=h2d method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-wl6fg54d/one.json
-wrote /home/s30027115/bench-ppu/h2d-sizes.json (5 sizes)
-=== [5] h2d-sizes OK
-=== [6] d2h-sizes
-cmd: python link_sizes.py --scene d2h --sizes 1K,32K,512K,32M,512M --iters 0 --backend ppu --device 0 --cpu 0 --label  --out /home/s30027115/bench-ppu/d2h-sizes.json --cpu-range 64-67
-link 1K: 1024 B, iters=2000
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=6.24 threshold=5.00
-[warn] cpu -1 is already 6.24% busy (threshold 5.00%). Other tasks on this core can skew rate_mbs and IPC. Pick an idle core, or pass --busy-pct N / --fail-if-busy. Default is 5% because 1% often trips on ksoftirqd/timers.
-device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
-scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=256 iters=2000 warmup=1
-result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.021670 rate_mbs=94.507 copies_s=92291.653 ipc=1.762 miss_rate=0.0000 mhz=3014.1 cpu_util=0.991 pmu=ok cycles=64730728 instructions=114075271 misses=0 refs=0 bytes_in=2048000 units=2000 checksum=2477000
-scene_meta scene=d2h method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-2em61rp9/one.json
-link 32K: 32768 B, iters=2000
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=2.73 threshold=5.00
-device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
-scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8192 iters=2000 warmup=1
-result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.023700 rate_mbs=2765.288 copies_s=84389.898 ipc=1.743 miss_rate=0.0000 mhz=3012.7 cpu_util=0.992 pmu=ok cycles=70827054 instructions=123478548 misses=0 refs=0 bytes_in=65536000 units=2000 checksum=2477000
-scene_meta scene=d2h method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-vwnzvp2d/one.json
-link 512K: 524288 B, iters=500
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=6.29 threshold=5.00
-[warn] cpu -1 is already 6.29% busy (threshold 5.00%). Other tasks on this core can skew rate_mbs and IPC. Pick an idle core, or pass --busy-pct N / --fail-if-busy. Default is 5% because 1% often trips on ksoftirqd/timers.
-device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
-scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=131072 iters=500 warmup=1
-result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.013296 rate_mbs=19715.796 copies_s=37604.896 ipc=2.210 miss_rate=0.0000 mhz=3018.7 cpu_util=0.985 pmu=ok cycles=39538964 instructions=87364039 misses=0 refs=0 bytes_in=262144000 units=500 checksum=244250
-scene_meta scene=d2h method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-cezk_o2p/one.json
-link 32M: 33554432 B, iters=50
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=3.88 threshold=5.00
-device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
-scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8388608 iters=50 warmup=1
-result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.078324 rate_mbs=21420.196 copies_s=638.372 ipc=2.292 miss_rate=0.0000 mhz=3014.2 cpu_util=0.993 pmu=ok cycles=234321685 instructions=536997975 misses=0 refs=0 bytes_in=1677721600 units=50 checksum=13175
-scene_meta scene=d2h method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-07i4huhz/one.json
-link 512M: 536870912 B, iters=10
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=4.62 threshold=5.00
-device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
-scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=134217728 iters=10 warmup=1
-result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.608824 rate_mbs=8818.159 copies_s=16.425 ipc=2.240 miss_rate=0.0000 mhz=3025.0 cpu_util=0.988 pmu=ok cycles=1819075695 instructions=4075531094 misses=0 refs=0 bytes_in=5368709120 units=10 checksum=2435
-scene_meta scene=d2h method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-mk3fgeea/one.json
-wrote /home/s30027115/bench-ppu/d2h-sizes.json (5 sizes)
-=== [6] d2h-sizes OK
-=== [7] numpy
-cmd: python compute_bench.py --scene numpy-compute --iters 3 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu/numpy.json --codec base64 --size 64M --ops matmul,add,mul,exp,tanh,sum --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] numpy 2.5.5 ops=['matmul', 'add', 'mul', 'exp', 'tanh', 'sum'] iters=3 cpus=32
-[compute] wrote /home/s30027115/bench-ppu/numpy.json
-=== [7] numpy OK
-=== [8] codec-base64
-cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu/codec-base64.json --codec base64 --size 128M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu/codec-base64.json
-=== [8] codec-base64 OK
-=== [9] codec-gzip
-cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu/codec-gzip.json --codec gzip --size 128M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu/codec-gzip.json
-=== [9] codec-gzip OK
-=== [10] codec-zstd
-cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu/codec-zstd.json --codec zstd --size 128M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu/codec-zstd.json
-=== [10] codec-zstd OK
-=== [11] codec-targz
-cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu/codec-targz.json --codec tar.gz --size 128M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu/codec-targz.json
-=== [11] codec-targz OK
-=== [12] codec-video
-cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu/codec-video.json --codec video --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu/codec-video.json
-=== [12] codec-video OK
-=== [13] torch-ops
-cmd: python compute_bench.py --scene torch-ops --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu/torch-ops.json --codec base64 --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu/torch-ops.json
-=== [13] torch-ops OK
-=== [14] graph-transformer
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu/graph-transformer.json --codec base64 --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu/graph-transformer.json
-=== [14] graph-transformer OK
-=== [15] graph-cnn
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu/graph-cnn.json --codec base64 --size 64M --graph-block cnn --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu/graph-cnn.json
-=== [15] graph-cnn OK
-=== [16] graph-mlp
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu/graph-mlp.json --codec base64 --size 64M --graph-block mlp --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu/graph-mlp.json
-=== [16] graph-mlp OK
-=== [17] graph-attention
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu/graph-attention.json --codec base64 --size 64M --graph-block attention --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu/graph-attention.json
-=== [17] graph-attention OK
-=== [18] pinned
-cmd: python compute_bench.py --scene pinned --iters 20 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu/pinned.json --codec base64 --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu/pinned.json
-=== [18] pinned OK
-=== [19] pinned-pageable
-cmd: python compute_bench.py --scene pinned --iters 20 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu/pinned-pageable.json --codec base64 --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pageable --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu/pinned-pageable.json
-=== [19] pinned-pageable OK
-=== [20] pipeline
-cmd: python compute_bench.py --scene pipeline --iters 20 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu/pipeline-add.json --codec base64 --size 32M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu/pipeline-add.json
-=== [20] pipeline OK
-=== all-v2 done: 20 scene commands OK, 0 FAILED, 9 skipped runs; output=/home/s30027115/bench-ppu
-(base) [root@localhost host_cpu_bench]#
+pip list | grep -i -E 'ppu|torch'
+find /usr/local/PPU_SDK -maxdepth 5 -iname '*torch*' -o -iname '*python*' | head
+python3 -c "import sys; print(sys.executable, sys.version)"
+
+for r in 0-3 64-67 96-99 192-195; do
+  ./run.sh run --scene h2d --backend ppu --device 0 \
+    --sizes 32M,512M --cpu-range "$r" \
+    --out "/tmp/h2d-$r.json"
+done
+
+for d in 0 1 2 3; do
+  ./run.sh run --scene h2d --backend ppu --device "$d" \
+    --sizes 32M,512M --cpu-range 64-67 \
+    --out "/tmp/h2d-dev$d.json"
+done
+
+for d in /sys/bus/pci/devices/*; do
+  [ -e "$d/numa_node" ] && echo "$d $(cat $d/numa_node)"
+done | grep -i -E 'e7|e9|a7|a9|65|63|25|23'
+
+推荐地址
+代码块
+
+
+https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+文件约 42MB，包含静态的 ffmpeg、ffprobe、qt-faststart。
+
+备用地址（GitHub，如果上面慢/被墙）：
+
+代码块
+
+
+https://github.com/BtbN/FFmpeg-Builds/releases/latest/download/ffmpeg-master-latest-linux64-gpl.tar.xz
+在 PPU 机器上安装
+bash
+
+
+cd /home/s30027115
+
+curl -L --retry 5 --retry-delay 3 \
+  -o ffmpeg-static.tar.xz \
+  https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+
+tar -xf ffmpeg-static.tar.xz
+
+# 目录名类似 ffmpeg-7.x-amd64-static
+ls -d ffmpeg-*-amd64-static
+复制到自己的 bin：
+
+bash
+
+
+mkdir -p /home/s30027115/bin
+cp ffmpeg-*-amd64-static/ffmpeg \
+   ffmpeg-*-amd64-static/ffprobe \
+   /home/s30027115/bin/
+
+chmod +x /home/s30027115/bin/ffmpeg /home/s30027115/bin/ffprobe
+export PATH=/home/s30027115/bin:$PATH
+
+ffmpeg -version
+确认：
+
+bash
+
+
+cd /home/s30027115/cpu-skill-main/host_cpu_bench
+./run.sh deps
+应该看到：
+
+代码块
+
+
+OK      ffmpeg
+然后 all-v2 的 codec-video 就不会 skip 了。
+
+持久化 PATH
+bash
+
+
+echo 'export PATH=/home/s30027115/bin:$PATH' >> ~/.bashrc
+source ~/.bashrc
+如果 curl 下载慢，可以用 -C - 断点续传：
+
+bash
+
+
+curl -L -C - --retry 10 \
+  -o ffmpeg-static.tar.xz \
+  https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+这个包是 x86_64 静态构建，Alibaba Cloud Linux V3 可以直接跑，不需要 yum。
