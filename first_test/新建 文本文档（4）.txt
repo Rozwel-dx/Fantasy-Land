@@ -1,91 +1,235 @@
-pip list | grep -i -E 'ppu|torch'
-find /usr/local/PPU_SDK -maxdepth 5 -iname '*torch*' -o -iname '*python*' | head
-python3 -c "import sys; print(sys.executable, sys.version)"
-
-for r in 0-3 64-67 96-99 192-195; do
-  ./run.sh run --scene h2d --backend ppu --device 0 \
-    --sizes 32M,512M --cpu-range "$r" \
-    --out "/tmp/h2d-$r.json"
-done
-
-for d in 0 1 2 3; do
-  ./run.sh run --scene h2d --backend ppu --device "$d" \
-    --sizes 32M,512M --cpu-range 64-67 \
-    --out "/tmp/h2d-dev$d.json"
-done
-
-for d in /sys/bus/pci/devices/*; do
-  [ -e "$d/numa_node" ] && echo "$d $(cat $d/numa_node)"
-done | grep -i -E 'e7|e9|a7|a9|65|63|25|23'
-
-推荐地址
-代码块
-
-
-https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
-文件约 42MB，包含静态的 ffmpeg、ffprobe、qt-faststart。
-
-备用地址（GitHub，如果上面慢/被墙）：
-
-代码块
-
-
-https://github.com/BtbN/FFmpeg-Builds/releases/latest/download/ffmpeg-master-latest-linux64-gpl.tar.xz
-在 PPU 机器上安装
-bash
-
-
-cd /home/s30027115
-
-curl -L --retry 5 --retry-delay 3 \
-  -o ffmpeg-static.tar.xz \
-  https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
-
-tar -xf ffmpeg-static.tar.xz
-
-# 目录名类似 ffmpeg-7.x-amd64-static
-ls -d ffmpeg-*-amd64-static
-复制到自己的 bin：
-
-bash
-
-
-mkdir -p /home/s30027115/bin
-cp ffmpeg-*-amd64-static/ffmpeg \
-   ffmpeg-*-amd64-static/ffprobe \
-   /home/s30027115/bin/
-
-chmod +x /home/s30027115/bin/ffmpeg /home/s30027115/bin/ffprobe
-export PATH=/home/s30027115/bin:$PATH
-
-ffmpeg -version
-确认：
-
-bash
-
-
-cd /home/s30027115/cpu-skill-main/host_cpu_bench
-./run.sh deps
-应该看到：
-
-代码块
-
-
-OK      ffmpeg
-然后 all-v2 的 codec-video 就不会 skip 了。
-
-持久化 PATH
-bash
-
-
-echo 'export PATH=/home/s30027115/bin:$PATH' >> ~/.bashrc
-source ~/.bashrc
-如果 curl 下载慢，可以用 -C - 断点续传：
-
-bash
-
-
-curl -L -C - --retry 10 \
-  -o ffmpeg-static.tar.xz \
-  https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
-这个包是 x86_64 静态构建，Alibaba Cloud Linux V3 可以直接跑，不需要 yum。
+(base) [root@localhost host_cpu_bench]# pip list | grep -i -E 'ppu|torch'
+torch                                    2.10.0     3
+torchaudio                               2.11.0
+torchvision                              0.25.0
+(base) [root@localhost host_cpu_bench]# find /usr/local/PPU_SDK -maxdepth 5 -iname '*torch*' -o -iname '*python*' | head
+/usr/local/PPU_SDK/share/gdb/python
+/usr/local/PPU_SDK/asight/extras/python
+/usr/local/PPU_SDK/asight/bin/Python
+/usr/local/PPU_SDK/asight/bin/Python/bin/python
+/usr/local/PPU_SDK/asight/bin/Python/lib/python3.8
+/usr/local/PPU_SDK/asight/lib/libasight_python3.9.so
+/usr/local/PPU_SDK/asight/lib/libasight_python3.12.so
+/usr/local/PPU_SDK/asight/lib/libpython_detection.so
+/usr/local/PPU_SDK/asight/lib/libasight_python3.11.so
+/usr/local/PPU_SDK/asight/lib/libasight_python3.11.so.1.0
+(base) [root@localhost host_cpu_bench]# python3 -c "import sys; print(sys.executable, sys.version)"
+/root/miniconda3/bin/python3 3.14.10 | packaged by Anaconda, Inc. | (main, Oct 27 2026, 01:15:40) [GCC 14.3.0]
+(base) [root@localhost host_cpu_bench]# for r in 0-3 64-67 96-99 192-195; do
+>   ./run.sh run --scene h2d --backend ppu --device 0 \
+>     --sizes 32M,512M --cpu-range "$r" \
+>     --out "/tmp/h2d-$r.json"
+> done
+cmd: python link_sizes.py --scene h2d --sizes 32M,512M --iters 0 --backend ppu --device 0 --cpu 0 --label  --out /tmp/h2d-0-3.json --cpu-range 0-3
+link 32M: 33554432 B, iters=50
+host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
+model name      : Hygon C86-4G (OPN:7490)
+idle_check cpu=-1 busy_pct=0.57 threshold=5.00
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8388608 iters=50 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.095437 rate_mbs=17579.360 copies_s=523.906 ipc=2.308 miss_rate=0.0000 mhz=3014.2 cpu_util=0.993 pmu=ok cycles=285641435 instructions=659120853 misses=0 refs=0 bytes_in=1677721600 units=50 checksum=2450
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-34fbubyw/one.json
+link 512M: 536870912 B, iters=10
+host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
+model name      : Hygon C86-4G (OPN:7490)
+idle_check cpu=-1 busy_pct=2.22 threshold=5.00
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=134217728 iters=10 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.685818 rate_mbs=7828.180 copies_s=14.581 ipc=2.183 miss_rate=0.0000 mhz=3017.0 cpu_util=0.991 pmu=ok cycles=2050089191 instructions=4475080142 misses=0 refs=0 bytes_in=5368709120 units=10 checksum=90
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-9j0aguxj/one.json
+wrote /tmp/h2d-0-3.json (2 sizes)
+cmd: python link_sizes.py --scene h2d --sizes 32M,512M --iters 0 --backend ppu --device 0 --cpu 0 --label  --out /tmp/h2d-64-67.json --cpu-range 64-67
+link 32M: 33554432 B, iters=50
+host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
+model name      : Hygon C86-4G (OPN:7490)
+idle_check cpu=-1 busy_pct=5.11 threshold=5.00
+[warn] cpu -1 is already 5.11% busy (threshold 5.00%). Other tasks on this core can skew rate_mbs and IPC. Pick an idle core, or pass --busy-pct N / --fail-if-busy. Default is 5% because 1% often trips on ksoftirqd/timers.
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8388608 iters=50 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.086725 rate_mbs=19345.245 copies_s=576.533 ipc=2.289 miss_rate=0.0000 mhz=3017.7 cpu_util=0.992 pmu=ok cycles=259525388 instructions=594055113 misses=0 refs=0 bytes_in=1677721600 units=50 checksum=2450
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-p4dahdqx/one.json
+link 512M: 536870912 B, iters=10
+host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
+model name      : Hygon C86-4G (OPN:7490)
+idle_check cpu=-1 busy_pct=2.32 threshold=5.00
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=134217728 iters=10 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.666355 rate_mbs=8056.836 copies_s=15.007 ipc=2.163 miss_rate=0.0000 mhz=3020.1 cpu_util=0.990 pmu=ok cycles=1991622251 instructions=4306989143 misses=0 refs=0 bytes_in=5368709120 units=10 checksum=90
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-153axczq/one.json
+wrote /tmp/h2d-64-67.json (2 sizes)
+cmd: python link_sizes.py --scene h2d --sizes 32M,512M --iters 0 --backend ppu --device 0 --cpu 0 --label  --out /tmp/h2d-96-99.json --cpu-range 96-99
+link 32M: 33554432 B, iters=50
+host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
+model name      : Hygon C86-4G (OPN:7490)
+idle_check cpu=-1 busy_pct=7.00 threshold=5.00
+[warn] cpu -1 is already 7.00% busy (threshold 5.00%). Other tasks on this core can skew rate_mbs and IPC. Pick an idle core, or pass --busy-pct N / --fail-if-busy. Default is 5% because 1% often trips on ksoftirqd/timers.
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8388608 iters=50 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.080259 rate_mbs=20903.802 copies_s=622.982 ipc=2.463 miss_rate=0.0000 mhz=3013.9 cpu_util=0.992 pmu=ok cycles=240005313 instructions=591112749 misses=0 refs=0 bytes_in=1677721600 units=50 checksum=2450
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-09_849wq/one.json
+link 512M: 536870912 B, iters=10
+host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
+model name      : Hygon C86-4G (OPN:7490)
+idle_check cpu=-1 busy_pct=2.00 threshold=5.00
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=134217728 iters=10 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.582767 rate_mbs=9212.452 copies_s=17.160 ipc=2.462 miss_rate=0.0000 mhz=3020.9 cpu_util=0.989 pmu=ok cycles=1741008396 instructions=4285908224 misses=0 refs=0 bytes_in=5368709120 units=10 checksum=90
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-81m6cj0p/one.json
+wrote /tmp/h2d-96-99.json (2 sizes)
+cmd: python link_sizes.py --scene h2d --sizes 32M,512M --iters 0 --backend ppu --device 0 --cpu 0 --label  --out /tmp/h2d-192-195.json --cpu-range 192-195
+link 32M: 33554432 B, iters=50
+host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
+model name      : Hygon C86-4G (OPN:7490)
+idle_check cpu=-1 busy_pct=4.85 threshold=5.00
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8388608 iters=50 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.085536 rate_mbs=19614.154 copies_s=584.547 ipc=2.378 miss_rate=0.0000 mhz=3016.5 cpu_util=0.992 pmu=ok cycles=255872203 instructions=608447426 misses=0 refs=0 bytes_in=1677721600 units=50 checksum=2450
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-edx9jrnd/one.json
+link 512M: 536870912 B, iters=10
+host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
+model name      : Hygon C86-4G (OPN:7490)
+idle_check cpu=-1 busy_pct=3.93 threshold=5.00
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=134217728 iters=10 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.598309 rate_mbs=8973.145 copies_s=16.714 ipc=2.403 miss_rate=0.0000 mhz=3017.9 cpu_util=0.990 pmu=ok cycles=1787638579 instructions=4295476216 misses=0 refs=0 bytes_in=5368709120 units=10 checksum=90
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-xu0vaf4l/one.json
+wrote /tmp/h2d-192-195.json (2 sizes)
+(base) [root@localhost host_cpu_bench]# for d in 0 1 2 3; do
+>   ./run.sh run --scene h2d --backend ppu --device "$d" \
+>     --sizes 32M,512M --cpu-range 64-67 \
+>     --out "/tmp/h2d-dev$d.json"
+> done
+cmd: python link_sizes.py --scene h2d --sizes 32M,512M --iters 0 --backend ppu --device 0 --cpu 0 --label  --out /tmp/h2d-dev0.json --cpu-range 64-67
+link 32M: 33554432 B, iters=50
+host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
+model name      : Hygon C86-4G (OPN:7490)
+idle_check cpu=-1 busy_pct=1.73 threshold=5.00
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8388608 iters=50 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.085181 rate_mbs=19695.898 copies_s=586.983 ipc=2.368 miss_rate=0.0000 mhz=3011.7 cpu_util=0.993 pmu=ok cycles=254848233 instructions=603550405 misses=0 refs=0 bytes_in=1677721600 units=50 checksum=2450
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-0sm8qhyz/one.json
+link 512M: 536870912 B, iters=10
+host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
+model name      : Hygon C86-4G (OPN:7490)
+idle_check cpu=-1 busy_pct=1.56 threshold=5.00
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=134217728 iters=10 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.604768 rate_mbs=8877.304 copies_s=16.535 ipc=2.382 miss_rate=0.0000 mhz=3017.5 cpu_util=0.990 pmu=ok cycles=1806912981 instructions=4304390503 misses=0 refs=0 bytes_in=5368709120 units=10 checksum=90
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-7yxfinc2/one.json
+wrote /tmp/h2d-dev0.json (2 sizes)
+cmd: python link_sizes.py --scene h2d --sizes 32M,512M --iters 0 --backend ppu --device 1 --cpu 0 --label  --out /tmp/h2d-dev1.json --cpu-range 64-67
+link 32M: 33554432 B, iters=50
+host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
+model name      : Hygon C86-4G (OPN:7490)
+idle_check cpu=-1 busy_pct=5.51 threshold=5.00
+[warn] cpu -1 is already 5.51% busy (threshold 5.00%). Other tasks on this core can skew rate_mbs and IPC. Pick an idle core, or pass --busy-pct N / --fail-if-busy. Default is 5% because 1% often trips on ksoftirqd/timers.
+device_check backend=ppu id=1 ppu dev1 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8388608 iters=50 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.085089 rate_mbs=19717.349 copies_s=587.623 ipc=2.301 miss_rate=0.0000 mhz=3014.6 cpu_util=0.993 pmu=ok cycles=254729452 instructions=586187678 misses=0 refs=0 bytes_in=1677721600 units=50 checksum=2450
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-y7swqpaw/one.json
+link 512M: 536870912 B, iters=10
+host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
+model name      : Hygon C86-4G (OPN:7490)
+idle_check cpu=-1 busy_pct=2.43 threshold=5.00
+device_check backend=ppu id=1 ppu dev1 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=134217728 iters=10 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.613849 rate_mbs=8745.982 copies_s=16.291 ipc=2.329 miss_rate=0.0000 mhz=3021.7 cpu_util=0.990 pmu=ok cycles=1836382495 instructions=4276037976 misses=0 refs=0 bytes_in=5368709120 units=10 checksum=90
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-rct8hgnk/one.json
+wrote /tmp/h2d-dev1.json (2 sizes)
+cmd: python link_sizes.py --scene h2d --sizes 32M,512M --iters 0 --backend ppu --device 2 --cpu 0 --label  --out /tmp/h2d-dev2.json --cpu-range 64-67
+link 32M: 33554432 B, iters=50
+host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
+model name      : Hygon C86-4G (OPN:7490)
+idle_check cpu=-1 busy_pct=5.06 threshold=5.00
+[warn] cpu -1 is already 5.06% busy (threshold 5.00%). Other tasks on this core can skew rate_mbs and IPC. Pick an idle core, or pass --busy-pct N / --fail-if-busy. Default is 5% because 1% often trips on ksoftirqd/timers.
+device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8388608 iters=50 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.084508 rate_mbs=19852.746 copies_s=591.658 ipc=2.376 miss_rate=0.0000 mhz=3013.9 cpu_util=0.993 pmu=ok cycles=252967689 instructions=601077686 misses=0 refs=0 bytes_in=1677721600 units=50 checksum=2450
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-gt6aj7t5/one.json
+link 512M: 536870912 B, iters=10
+host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
+model name      : Hygon C86-4G (OPN:7490)
+idle_check cpu=-1 busy_pct=4.68 threshold=5.00
+device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=134217728 iters=10 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.600604 rate_mbs=8938.847 copies_s=16.650 ipc=2.392 miss_rate=0.0000 mhz=3019.7 cpu_util=0.991 pmu=ok cycles=1796619096 instructions=4297148441 misses=0 refs=0 bytes_in=5368709120 units=10 checksum=90
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-vgqrpexr/one.json
+wrote /tmp/h2d-dev2.json (2 sizes)
+cmd: python link_sizes.py --scene h2d --sizes 32M,512M --iters 0 --backend ppu --device 3 --cpu 0 --label  --out /tmp/h2d-dev3.json --cpu-range 64-67
+link 32M: 33554432 B, iters=50
+host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
+model name      : Hygon C86-4G (OPN:7490)
+idle_check cpu=-1 busy_pct=0.43 threshold=5.00
+device_check backend=ppu id=3 ppu dev3 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8388608 iters=50 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.084131 rate_mbs=19941.832 copies_s=594.313 ipc=2.386 miss_rate=0.0000 mhz=3017.8 cpu_util=0.993 pmu=ok cycles=252172086 instructions=601780271 misses=0 refs=0 bytes_in=1677721600 units=50 checksum=2450
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-30wjgbfi/one.json
+link 512M: 536870912 B, iters=10
+host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
+model name      : Hygon C86-4G (OPN:7490)
+idle_check cpu=-1 busy_pct=1.70 threshold=5.00
+device_check backend=ppu id=3 ppu dev3 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=134217728 iters=10 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.620103 rate_mbs=8657.767 copies_s=16.126 ipc=2.312 miss_rate=0.0000 mhz=3015.1 cpu_util=0.992 pmu=ok cycles=1855068524 instructions=4288769768 misses=0 refs=0 bytes_in=5368709120 units=10 checksum=90
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-pzij0inx/one.json
+wrote /tmp/h2d-dev3.json (2 sizes)
+(base) [root@localhost host_cpu_bench]# for d in /sys/bus/pci/devices/*; do
+>   [ -e "$d/numa_node" ] && echo "$d $(cat $d/numa_node)"
+> done | grep -i -E 'e7|e9|a7|a9|65|63|25|23'
+/sys/bus/pci/devices/0000:23:00.0 0
+/sys/bus/pci/devices/0000:25:00.0 0
+/sys/bus/pci/devices/0000:63:00.0 2
+/sys/bus/pci/devices/0000:65:00.0 2
+/sys/bus/pci/devices/0000:a7:00.0 4
+/sys/bus/pci/devices/0000:a9:00.0 4
+/sys/bus/pci/devices/0000:e7:00.0 6
+/sys/bus/pci/devices/0000:e9:00.0 6
+(base) [root@localhost host_cpu_bench]#
+(base) [root@localhost host_cpu_bench]#
+(base) [root@localhost host_cpu_bench]#
+(base) [root@localhost host_cpu_bench]# export PATH=/home/s30027115/bin:$PATH
+(base) [root@localhost host_cpu_bench]# ffmpeg -version
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+built with gcc 8 (Debian 8.3.0-6)
+configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libvmaf --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzvbi --enable-libzimg
+libavutil      59.  8.100 / 59.  8.100
+libavcodec     61.  3.100 / 61.  3.100
+libavformat    61.  1.100 / 61.  1.100
+libavdevice    61.  1.100 / 61.  1.100
+libavfilter    10.  1.100 / 10.  1.100
+libswscale      8.  1.100 /  8.  1.100
+libswresample   5.  1.100 /  5.  1.100
+libpostproc    58.  1.100 / 58.  1.100
+(base) [root@localhost host_cpu_bench]#
