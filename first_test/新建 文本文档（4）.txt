@@ -1,52 +1,14 @@
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# python3 - <<'PY'
-import json, glob, os
-for f in sorted(glob.glob('/home/s30027115/bench-ppu-image2/graph-*.json')):
-    d = json.load(open(f))
-    for r in d['runs']:
-        print(os.path.basename(f),
-              r.get('graph_block'),
-              'mode=', r.get('graph_mode'),
-              'seconds=', r.get('seconds'),
-              'skipped=', r.get('skipped'))
-PY
-graph-attention.json attention mode= cuda-graph seconds= 0.0007918057963252068 skipped= False
-graph-cnn.json cnn mode= cuda-graph seconds= 0.0007753246463835239 skipped= False
-graph-mlp.json mlp mode= cuda-graph seconds= 0.0007636039517819881 skipped= False
-graph-transformer.json transformer mode= cuda-graph seconds= 0.0014494871720671654 skipped= False
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# for blk in mlp transformer cnn attention; do
-  ./run.sh run --scene graph-layers --backend ppu --device 2 \
-    --graph-block "$blk" --iters 3 \
-    --out "/home/s30027115/graph2-$blk.json"
-done
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 0-0 --label  --backend ppu --dtype float32 --device 2 --out /home/s30027115/graph2-mlp.json --codec base64 --size 64M --graph-block mlp --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-[compute] wrote /home/s30027115/graph2-mlp.json
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 0-0 --label  --backend ppu --dtype float32 --device 2 --out /home/s30027115/graph2-transformer.json --codec base64 --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-[compute] wrote /home/s30027115/graph2-transformer.json
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 0-0 --label  --backend ppu --dtype float32 --device 2 --out /home/s30027115/graph2-cnn.json --codec base64 --size 64M --graph-block cnn --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-[compute] wrote /home/s30027115/graph2-cnn.json
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 0-0 --label  --backend ppu --dtype float32 --device 2 --out /home/s30027115/graph2-attention.json --codec base64 --size 64M --graph-block attention --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-[compute] wrote /home/s30027115/graph2-attention.json
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# CUDA_VISIBLE_DEVICES=2 ./run.sh all-v2 --backend ppu \
-  --device 2 --cpu-range 64-95 --agent-range 64-79 \
-  --link-range 64-67 --outdir /home/s30027115/bench-ppu-image3
+root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# CUDA_VISIBLE_DEVICES=2 ./run.sh all-v2 --backend ppu   --device 0 --cpu-range 64-95 --agent-range 64-79   --link-range 64-67 --outdir /home/s30027115/bench-ppu-image3
 all-v2 backend=ppu C=ppu py=ppu out=/home/s30027115/bench-ppu-image3
 cpu_range=64-95 agent_range=64-79 link_range=64-67 iters=20 quick=0
 === [1] dataloader
-src/hostinfo.c: In function ‘print_cpu_model’:
-src/hostinfo.c:32:13: warning: ‘__builtin___strncpy_chk’ output may be truncated copying 511 bytes from a string of length 511 [-Wstringop-truncation]
-   32 |             strncpy(seen[nseen], line, sizeof(seen[0]) - 1);
-      |             ^
 cmd: taskset -c 64 ./host-cpu-bench --scene dataloader --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu-image3/dataloader.json
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-bind_cpu=64 pid=2963130
+bind_cpu=64 pid=2991286
 idle_check cpu=64 busy_pct=0.00 threshold=5.00
 scene=dataloader step=2 kind=cpu backend=cpu cpu=64 n=8 c=64 h=128 w=128 iters=20 warmup=1
-result scene=dataloader kind=cpu backend=cpu skipped=0 seconds=0.024090 rate_mbs=13822.934 batches_s=6641.630 ipc=3.626 miss_rate=0.0000 mhz=3007.3 cpu_util=0.996 pmu=ok cycles=72151290 instructions=261586234 misses=0 refs=0 bytes_in=333000980 units=160 checksum=344545810615
+result scene=dataloader kind=cpu backend=cpu skipped=0 seconds=0.024010 rate_mbs=13869.535 batches_s=6664.021 ipc=3.638 miss_rate=0.0000 mhz=3009.2 cpu_util=0.995 pmu=ok cycles=71906450 instructions=261604242 misses=0 refs=0 bytes_in=333000980 units=160 checksum=344545810615
 score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
 wrote /home/s30027115/bench-ppu-image3/dataloader.json
 === [1] dataloader OK
@@ -54,10 +16,10 @@ wrote /home/s30027115/bench-ppu-image3/dataloader.json
 cmd: taskset -c 64 ./host-cpu-bench --scene preprocess --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu-image3/preprocess.json
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-bind_cpu=64 pid=2963160
-idle_check cpu=64 busy_pct=2.91 threshold=5.00
+bind_cpu=64 pid=2991323
+idle_check cpu=64 busy_pct=0.00 threshold=5.00
 scene=preprocess step=4 kind=cpu backend=cpu cpu=64 n=8 c=64 h=128 w=128 iters=20 warmup=1
-result scene=preprocess kind=cpu backend=cpu skipped=0 seconds=0.333937 rate_mbs=2009.626 samples_s=479.132 ipc=2.143 miss_rate=0.0000 mhz=3010.3 cpu_util=0.996 pmu=ok cycles=1001645711 instructions=2146846969 misses=0 refs=0 bytes_in=671088640 units=160 checksum=471130
+result scene=preprocess kind=cpu backend=cpu skipped=0 seconds=0.334727 rate_mbs=2004.881 samples_s=478.001 ipc=2.138 miss_rate=0.0000 mhz=3012.2 cpu_util=0.996 pmu=ok cycles=1004024679 instructions=2146916850 misses=0 refs=0 bytes_in=671088640 units=160 checksum=471130
 score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
 wrote /home/s30027115/bench-ppu-image3/preprocess.json
 === [2] preprocess OK
@@ -65,10 +27,10 @@ wrote /home/s30027115/bench-ppu-image3/preprocess.json
 cmd: taskset -c 64 ./host-cpu-bench --scene tokenize --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu-image3/tokenize.json
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-bind_cpu=64 pid=2963261
+bind_cpu=64 pid=2991375
 idle_check cpu=64 busy_pct=0.00 threshold=5.00
 scene=tokenize step=5 kind=cpu backend=cpu cpu=64 n=8 c=64 h=128 w=128 iters=20 warmup=1
-result scene=tokenize kind=cpu backend=cpu skipped=0 seconds=0.014112 rate_mbs=185.761 tokens_s=185761374.752 ipc=3.689 miss_rate=0.0000 mhz=3005.3 cpu_util=0.997 pmu=ok cycles=42266273 instructions=155930011 misses=0 refs=0 bytes_in=2621440 units=2621440 checksum=2649820
+result scene=tokenize kind=cpu backend=cpu skipped=0 seconds=0.014180 rate_mbs=184.875 tokens_s=184874957.068 ipc=3.671 miss_rate=0.0000 mhz=3006.8 cpu_util=0.996 pmu=ok cycles=42473003 instructions=155932422 misses=0 refs=0 bytes_in=2621440 units=2621440 checksum=2649820
 score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
 wrote /home/s30027115/bench-ppu-image3/tokenize.json
 === [3] tokenize OK
@@ -76,112 +38,122 @@ wrote /home/s30027115/bench-ppu-image3/tokenize.json
 cmd: taskset -c 64-79 ./host-cpu-bench --scene agent --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu-image3/agent.json
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-bind_cpu=64 pid=2963404
-idle_check cpu=64 busy_pct=1.98 threshold=5.00
-bind_cpu=64-79 pid=2963404
+bind_cpu=64 pid=2991552
+idle_check cpu=64 busy_pct=0.00 threshold=5.00
+bind_cpu=64-79 pid=2991552
 scene=agent step=5 kind=mt backend=cpu cpu=64 n=16 c=64 h=128 w=128 iters=20 warmup=1
-result scene=agent kind=mt backend=cpu skipped=0 seconds=21.718317 rate_mbs=63282.747 tokens_s=942.983 ipc=2.980 miss_rate=0.0000 mhz=3016.4 cpu_util=15.850 pmu=ok cycles=1038348061816 instructions=3094501015987 misses=0 refs=0 bytes_in=1374394777600 units=20480 checksum=7960800
+result scene=agent kind=mt backend=cpu skipped=0 seconds=21.751417 rate_mbs=63186.449 tokens_s=941.548 ipc=2.979 miss_rate=0.0000 mhz=3016.4 cpu_util=15.831 pmu=ok cycles=1038707218254 instructions=3094489323984 misses=0 refs=0 bytes_in=1374394777600 units=20480 checksum=7960800
 score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
 wrote /home/s30027115/bench-ppu-image3/agent.json
 === [4] agent OK
 === [5] h2d-sizes
-cmd: python link_sizes.py --scene h2d --sizes 1K,32K,512K,32M,512M --iters 0 --backend ppu --device 2 --cpu 0 --label  --out /home/s30027115/bench-ppu-image3/h2d-sizes.json --cpu-range 64-67
+cmd: python link_sizes.py --scene h2d --sizes 1K,32K,512K,32M,512M --iters 0 --backend ppu --device 0 --cpu 0 --label  --out /home/s30027115/bench-ppu-image3/h2d-sizes.json --cpu-range 64-67
 link 1K: 1024 B, iters=2000
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=0.41 threshold=5.00
-[error] hggcSetDevice(2) failed
-[error] h2d/d2h/launch/operator/dispatch not executed. Free a card (util<5%, no compute process, used mem<10% of capacity) or omit those scenes.
-result scene=h2d skipped=1 reason=no idle accelerator (NPU/GPU/PPU)
-wrote /tmp/hcb-link-l5midynf/one.json
-skip 1K: C scene failed rc=4
+idle_check cpu=-1 busy_pct=0.30 threshold=5.00
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=256 iters=2000 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.019581 rate_mbs=104.593 copies_s=102141.530 ipc=1.693 miss_rate=0.0000 mhz=3010.8 cpu_util=0.992 pmu=ok cycles=58500422 instructions=99014899 misses=0 refs=0 bytes_in=2048000 units=2000 checksum=2249008
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-t24lrmor/one.json
 link 32K: 32768 B, iters=2000
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=0.05 threshold=5.00
-[error] hggcSetDevice(2) failed
-[error] h2d/d2h/launch/operator/dispatch not executed. Free a card (util<5%, no compute process, used mem<10% of capacity) or omit those scenes.
-result scene=h2d skipped=1 reason=no idle accelerator (NPU/GPU/PPU)
-wrote /tmp/hcb-link-22sxh8h3/one.json
-skip 32K: C scene failed rc=4
+idle_check cpu=-1 busy_pct=1.37 threshold=5.00
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8192 iters=2000 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.021996 rate_mbs=2979.394 copies_s=90923.874 ipc=1.789 miss_rate=0.0000 mhz=3014.3 cpu_util=0.992 pmu=ok cycles=65739877 instructions=117641508 misses=0 refs=0 bytes_in=65536000 units=2000 checksum=2249008
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-o5dda0qh/one.json
 link 512K: 524288 B, iters=500
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=0.05 threshold=5.00
-[error] hggcSetDevice(2) failed
-[error] h2d/d2h/launch/operator/dispatch not executed. Free a card (util<5%, no compute process, used mem<10% of capacity) or omit those scenes.
-result scene=h2d skipped=1 reason=no idle accelerator (NPU/GPU/PPU)
-wrote /tmp/hcb-link-qsn7m3hc/one.json
-skip 512K: C scene failed rc=4
+idle_check cpu=-1 busy_pct=1.48 threshold=5.00
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=131072 iters=500 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.015092 rate_mbs=17370.251 copies_s=33131.125 ipc=2.070 miss_rate=0.0000 mhz=3011.8 cpu_util=0.991 pmu=ok cycles=45045217 instructions=93221967 misses=0 refs=0 bytes_in=262144000 units=500 checksum=187036
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-q7p7u9xl/one.json
 link 32M: 33554432 B, iters=50
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=0.40 threshold=5.00
-[error] hggcSetDevice(2) failed
-[error] h2d/d2h/launch/operator/dispatch not executed. Free a card (util<5%, no compute process, used mem<10% of capacity) or omit those scenes.
-result scene=h2d skipped=1 reason=no idle accelerator (NPU/GPU/PPU)
-wrote /tmp/hcb-link-d6bocuz_/one.json
-skip 32M: C scene failed rc=4
+idle_check cpu=-1 busy_pct=0.69 threshold=5.00
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8388608 iters=50 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.083707 rate_mbs=20042.856 copies_s=597.324 ipc=2.231 miss_rate=0.0000 mhz=3015.0 cpu_util=0.993 pmu=ok cycles=250602028 instructions=559165313 misses=0 refs=0 bytes_in=1677721600 units=50 checksum=2450
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-19lacroo/one.json
 link 512M: 536870912 B, iters=10
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=0.61 threshold=5.00
-[error] hggcSetDevice(2) failed
-[error] h2d/d2h/launch/operator/dispatch not executed. Free a card (util<5%, no compute process, used mem<10% of capacity) or omit those scenes.
-result scene=h2d skipped=1 reason=no idle accelerator (NPU/GPU/PPU)
-wrote /tmp/hcb-link-nc8v4kea/one.json
-skip 512M: C scene failed rc=4
-no link sizes completed
-=== [5] h2d-sizes FAILED
+idle_check cpu=-1 busy_pct=0.05 threshold=5.00
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=134217728 iters=10 warmup=1
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.589011 rate_mbs=9114.780 copies_s=16.978 ipc=2.355 miss_rate=0.0000 mhz=3017.4 cpu_util=0.991 pmu=ok cycles=1761809274 instructions=4149668472 misses=0 refs=0 bytes_in=5368709120 units=10 checksum=90
+scene_meta scene=h2d method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-s0x9gpze/one.json
+wrote /home/s30027115/bench-ppu-image3/h2d-sizes.json (5 sizes)
+=== [5] h2d-sizes OK
 === [6] d2h-sizes
-cmd: python link_sizes.py --scene d2h --sizes 1K,32K,512K,32M,512M --iters 0 --backend ppu --device 2 --cpu 0 --label  --out /home/s30027115/bench-ppu-image3/d2h-sizes.json --cpu-range 64-67
+cmd: python link_sizes.py --scene d2h --sizes 1K,32K,512K,32M,512M --iters 0 --backend ppu --device 0 --cpu 0 --label  --out /home/s30027115/bench-ppu-image3/d2h-sizes.json --cpu-range 64-67
 link 1K: 1024 B, iters=2000
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=1.14 threshold=5.00
-[error] hggcSetDevice(2) failed
-[error] h2d/d2h/launch/operator/dispatch not executed. Free a card (util<5%, no compute process, used mem<10% of capacity) or omit those scenes.
-result scene=d2h skipped=1 reason=no idle accelerator (NPU/GPU/PPU)
-wrote /tmp/hcb-link-kt9c_r22/one.json
-skip 1K: C scene failed rc=4
+idle_check cpu=-1 busy_pct=0.32 threshold=5.00
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=256 iters=2000 warmup=1
+result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.019474 rate_mbs=105.168 copies_s=102703.242 ipc=1.731 miss_rate=0.0000 mhz=3008.5 cpu_util=0.993 pmu=ok cycles=58172023 instructions=100673812 misses=0 refs=0 bytes_in=2048000 units=2000 checksum=2477000
+scene_meta scene=d2h method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-u02s2t8m/one.json
 link 32K: 32768 B, iters=2000
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=1.13 threshold=5.00
-[error] hggcSetDevice(2) failed
-[error] h2d/d2h/launch/operator/dispatch not executed. Free a card (util<5%, no compute process, used mem<10% of capacity) or omit those scenes.
-result scene=d2h skipped=1 reason=no idle accelerator (NPU/GPU/PPU)
-wrote /tmp/hcb-link-6i6i6tzr/one.json
-skip 32K: C scene failed rc=4
+idle_check cpu=-1 busy_pct=0.32 threshold=5.00
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8192 iters=2000 warmup=1
+result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.021268 rate_mbs=3081.494 copies_s=94039.720 ipc=1.765 miss_rate=0.0000 mhz=3011.4 cpu_util=0.992 pmu=ok cycles=63537067 instructions=112151512 misses=0 refs=0 bytes_in=65536000 units=2000 checksum=2477000
+scene_meta scene=d2h method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-rjeqotpu/one.json
 link 512K: 524288 B, iters=500
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=1.33 threshold=5.00
-[error] hggcSetDevice(2) failed
-[error] h2d/d2h/launch/operator/dispatch not executed. Free a card (util<5%, no compute process, used mem<10% of capacity) or omit those scenes.
-result scene=d2h skipped=1 reason=no idle accelerator (NPU/GPU/PPU)
-wrote /tmp/hcb-link-iswurh4i/one.json
-skip 512K: C scene failed rc=4
+idle_check cpu=-1 busy_pct=1.39 threshold=5.00
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=131072 iters=500 warmup=1
+result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.014041 rate_mbs=18670.486 copies_s=35611.125 ipc=2.015 miss_rate=0.0000 mhz=3012.5 cpu_util=0.990 pmu=ok cycles=41867984 instructions=84355616 misses=0 refs=0 bytes_in=262144000 units=500 checksum=244250
+scene_meta scene=d2h method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-1jsyhpdz/one.json
 link 32M: 33554432 B, iters=50
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=1.09 threshold=5.00
-[error] hggcSetDevice(2) failed
-[error] h2d/d2h/launch/operator/dispatch not executed. Free a card (util<5%, no compute process, used mem<10% of capacity) or omit those scenes.
-result scene=d2h skipped=1 reason=no idle accelerator (NPU/GPU/PPU)
-wrote /tmp/hcb-link-lh5z91gs/one.json
-skip 32M: C scene failed rc=4
+idle_check cpu=-1 busy_pct=1.58 threshold=5.00
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8388608 iters=50 warmup=1
+result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.086104 rate_mbs=19484.843 copies_s=580.694 ipc=2.171 miss_rate=0.0000 mhz=3012.1 cpu_util=0.994 pmu=ok cycles=257817928 instructions=559695172 misses=0 refs=0 bytes_in=1677721600 units=50 checksum=13175
+scene_meta scene=d2h method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-2p0mm3n0/one.json
 link 512M: 536870912 B, iters=10
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=0.16 threshold=5.00
-[error] hggcSetDevice(2) failed
-[error] h2d/d2h/launch/operator/dispatch not executed. Free a card (util<5%, no compute process, used mem<10% of capacity) or omit those scenes.
-result scene=d2h skipped=1 reason=no idle accelerator (NPU/GPU/PPU)
-wrote /tmp/hcb-link-z5kmcvpb/one.json
-skip 512M: C scene failed rc=4
-no link sizes completed
-=== [6] d2h-sizes FAILED
+idle_check cpu=-1 busy_pct=0.34 threshold=5.00
+device_check backend=ppu id=0 ppu dev0 util=0% mem=1/147456MB procs=0 idle
+scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=134217728 iters=10 warmup=1
+result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.599334 rate_mbs=8957.787 copies_s=16.685 ipc=2.336 miss_rate=0.0000 mhz=3016.3 cpu_util=0.992 pmu=ok cycles=1792886917 instructions=4187582420 misses=0 refs=0 bytes_in=5368709120 units=10 checksum=2435
+scene_meta scene=d2h method=- host_mem=pinned
+score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
+wrote /tmp/hcb-link-h3q94k4b/one.json
+wrote /home/s30027115/bench-ppu-image3/d2h-sizes.json (5 sizes)
+=== [6] d2h-sizes OK
 === [7] numpy
 cmd: python compute_bench.py --scene numpy-compute --iters 3 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu-image3/numpy.json --codec base64 --size 64M --ops matmul,add,mul,exp,tanh,sum --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
 [compute] numpy 2.3.5 ops=['matmul', 'add', 'mul', 'exp', 'tanh', 'sum'] iters=3 cpus=32
@@ -247,5 +219,4 @@ cmd: python compute_bench.py --scene pipeline --iters 20 --cpu-range 64-95 --lab
 [compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
 [compute] wrote /home/s30027115/bench-ppu-image3/pipeline-add.json
 === [20] pipeline OK
-=== all-v2 done: 18 scene commands OK, 2 FAILED, 0 skipped runs; output=/home/s30027115/bench-ppu-image3
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench#
+=== all-v2 done: 20 scene commands OK, 0 FAILED, 0 skipped runs; output=/home/s30027115/bench-ppu-image3
