@@ -1,12 +1,4 @@
-这次信息很关键：镜像里的 torch 2.13 是对的，但它的 PPU device 不叫 "ppu"，所以 torch.device("ppu") 才会报错。不是要换 torch，是 device 注册名的问题。
-
-一、先确认 device 名
-在镜像里跑：
-
-bash
-
-
-python3 - <<'PY'
+root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# python3 - <<'PY'
 import torch
 
 print("torch", torch.__version__)
@@ -34,301 +26,84 @@ try:
 except Exception as e:
     print("rename/ppu tensor ERR:", e)
 PY
-重点看：
-
-privateuse1 name 是什么；
-torch.device("privateuseone") 能不能建；
-torch.device("cuda") 能不能用；
-rename_privateuse1_backend("ppu") 后 torch.device("ppu") 能不能用。
-最可能的情况
-PPU 定制 torch 用的是 PyTorch 的 privateuse1 后端，默认名字是 privateuseone。
-如果是这样，有两种用法：
-
-方式 A：直接叫 privateuseone
-bash
-
-
-./run.sh run --scene torch-ops --backend privateuseone \
+torch 2.13.0
+cuda 13.0
+cuda available True
+privateuse1 name: privateuseone
+cpu -> cpu
+cuda -> cuda
+privateuseone -> privateuseone
+ppu ERR Expected one of cpu, cuda, ipu, xpu, mkldnn, opengl, opencl, ideep, hip, ve, fpga, maia, xla, lazy, vulkan, mps, meta, hpu, mtia, privateuseone device type at start of device string: ppu
+ppu symbols: []
+renamed -> ppu
+rename/ppu tensor ERR: No module named 'torch.ppu'
+root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# cd /home/s30027115/cpu-skill-main/host_cpu_bench
+root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# chmod 777 run.sh
+root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# ./run.sh run --scene torch-ops --backend privateuseone \
   --ops add,matmul --iters 1 \
   --out ppu-torch-smoke.json
-方式 B：重命名成 ppu
-python
+cmd: python compute_bench.py --scene torch-ops --iters 1 --cpu-range 0-0 --label  --backend privateuseone --dtype float32 --out ppu-torch-smoke.json --codec base64 --size 64M --ops add,matmul --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
+[compute] wrote ppu-torch-smoke.json
+root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# python
 
 
 import torch
 torch.utils.rename_privateuse1_backend("ppu")
 x = torch.randn(4, device="ppu")
-如果方式 B 成功，我就在 compute_bench.py 里加一行 fallback，让现有 --backend ppu 直接可用。
-
-二、这次 all-v2 的结果
-all-v2 现在：
-
-代码块
-
-
-19 scene commands OK, 1 FAILED, 8 skipped runs
-1 个 FAILED 是：
-
-代码块
-
-
-codec-zstd: FileNotFoundError: 'zstd'
-镜像里没有 zstd。这不是大问题，我已经改成“缺 zstd 时 skip”，不会再让 all-v2 失败：
-
-代码块
-
-
-dd6b726 Skip codec archive when compressor is missing
-拉一下代码后，codec-zstd 会变成 skipped，不再是 FAILED。
-
-8 个 skipped 还是 torch：
-
-torch-ops：1；
-graph ×4：4；
-pinned ×2：2；
-pipeline：1。
-codec-video 这次是 OK，因为镜像里有 ffmpeg。
-
-三、h2d 512M 还是 9GB/s
-这次在镜像里、device 2、CPU 64-67：
-
-代码块
-
-
-32M  → 20.05 GB/s
-512M → 9.10 GB/s
-和宿主机上完全一致 :
-
-换 CPU 范围：一样；
-换 PPU 卡：一样；
-换 NUMA：一样；
-换镜像：一样。
-所以可以确定是 PPU 大块 H2D 的稳定特性，不是环境/绑核问题。
-下一步只建议补 64M/128M/256M 找拐点，不用再换卡或 CPU。
-
-四、接下来怎么做
-1. 更新代码
-在镜像里：
-
-bash
-
-
-cd /home/s30027115/cpu-skill-main
-git pull --ff-only
-git log -1 --oneline   # dd6b726
-2. 跑上面的 torch device probe
-把输出发我，尤其是：
-
-代码块
-
-
-privateuse1 name:
-privateuseone ->
-rename ->
-ppu tensor:
-3. 如果 privateuseone 能建 tensor
-先直接试：
-
-bash
-
-
-cd host_cpu_bench
-./run.sh run --scene torch-ops --backend privateuseone \
-  --ops add,matmul --iters 1 \
-  --out /home/s30027115/ppu-torch-smoke.json
-如果成功，我再把 all-v2 的 Python backend 从 ppu 改成自动识别：
-
-代码块
-
-
-先试 ppu；失败就 privateuseone；再失败就 cuda
-4. 如果 rename 成 ppu 成功
-也把输出发我，我加：
-
-python
-
-
-try:
-    torch.utils.rename_privateuse1_backend("ppu")
-except Exception:
-    pass
-这样现有 --backend ppu 就能直接用，torch-ops / pinned / pipeline 都能跑。
-
-五、graph-layers 还差一步
-即使 torch device 修好，graph-layers 的 PPU 分支还没写。当前代码只支持：
-
-python
-
-
-torch.npu.NPUGraph
-torch.cuda.CUDAGraph
-需要你 probe 里顺便看一下：
-
-python
-
-
-print([x for x in dir(torch.ppu) if "graph" in x.lower()])
-或者如果是 privateuseone：
-
-python
-
-
-print([x for x in dir(torch) if "graph" in x.lower()])
-print([x for x in dir(torch.cuda) if "graph" in x.lower()])
-拿到 graph API 名称后我再补 PPU graph。
-
-六、结论
-镜像里的 torch 2.13 不用换；只是 device 名不是 "ppu"。
-先 probe privateuseone / rename。
-zstd 缺失已改成 skip，不会再 FAILED。
-512M 的 9GB/s 是 PPU 大块拷贝特性，和 CPU/卡/NUMA 无关。
-graph-layers PPU 还需要 graph API。
-把 probe 输出发我，我直接给 compute_bench.py 加 PPU/privateuseone 的兼容层。
-
-
-已编辑 compute_bench.py
-+14
--0
-
-
-
-
-
-用量 3.7M tok
-19:59
-apt install时可以指定使用华为源吗
-20:01
-
-已完成
-已完成，用时 16秒
-可以，apt 支持临时指定源，也支持写一个临时 source list。但先确认：你当前 PPU 宿主机是 Alibaba Cloud Linux V3，不是 Ubuntu/Debian，apt 根本没有；apt 只适用于镜像/容器里的 Ubuntu/Debian。
-
-先看：
-
-bash
-
-
-cat /etc/os-release
-command -v apt-get
-如果是 Alibaba Cloud Linux，apt install 这条命令本身不可用，只能用 dnf/yum 或静态包。
-
-如果是 Ubuntu/Debian 镜像
-方式一：临时 source list（不改系统源）
-先确认 codename：
-
-bash
-
-
-. /etc/os-release
-echo $ID $VERSION_CODENAME
-Ubuntu 22.04 是 jammy，24.04 是 noble，Debian 12 是 bookworm。
-
-写一个临时源：
-
-bash
-
-
-cat >/tmp/huawei.list <<'EOF'
-deb https://repo.huaweicloud.com/ubuntu/ jammy main restricted universe multiverse
-deb https://repo.huaweicloud.com/ubuntu/ jammy-updates main restricted universe multiverse
-deb https://repo.huaweicloud.com/ubuntu/ jammy-backports main restricted universe multiverse
-deb https://repo.huaweicloud.com/ubuntu/ jammy-security main restricted universe multiverse
-EOF
-更新：
-
-bash
-
-
-sudo apt-get \
-  -o Dir::Etc::sourcelist=/tmp/huawei.list \
-  -o Dir::Etc::sourceparts=- \
-  -o APT::Get::List-Cleanup=0 \
-  update
-安装：
-
-bash
-
-
-sudo apt-get \
-  -o Dir::Etc::sourcelist=/tmp/huawei.list \
-  -o Dir::Etc::sourceparts=- \
-  -o APT::Get::List-Cleanup=0 \
-  install -y numactl
-把 jammy 换成你的 codename。
-Dir::Etc::sourceparts=- 的作用是只使用这一个源，不读 /etc/apt/sources.list.d/ 里的其它源。
-
-方式二：永久换源（会改系统配置）
-先备份：
-
-bash
-
-
-sudo cp /etc/apt/sources.list /etc/apt/sources.list.bak
-Ubuntu 22.04：
-
-bash
-
-
-sudo tee /etc/apt/sources.list >/dev/null <<'EOF'
-deb https://repo.huaweicloud.com/ubuntu/ jammy main restricted universe multiverse
-deb https://repo.huaweicloud.com/ubuntu/ jammy-updates main restricted universe multiverse
-deb https://repo.huaweicloud.com/ubuntu/ jammy-backports main restricted universe multiverse
-deb https://repo.huaweicloud.com/ubuntu/ jammy-security main restricted universe multiverse
-EOF
-Ubuntu 24.04 注意：默认用 /etc/apt/sources.list.d/ubuntu.sources，不是 sources.list。先看：
-
-bash
-
-
-ls /etc/apt/sources.list.d/
-如果存在 ubuntu.sources，改这个文件，或者临时用方式一。
-
-然后：
-
-bash
-
-
-sudo apt update
-sudo apt install -y numactl
-Debian 12 用：
-
-代码块
-
-
-deb https://repo.huaweicloud.com/debian/ bookworm main contrib non-free
-deb https://repo.huaweicloud.com/debian-security/ bookworm-security main contrib non-free
-如果安装时提示 NO_PUBKEY
-华为云是官方镜像，通常和 Ubuntu 官方 key 一致。如果镜像里没有 keyring：
-
-bash
-
-
-sudo apt-get install -y ubuntu-keyring
-临时测试也可以加 [trusted=yes]，但不建议长期用：
-
-代码块
-
-
-deb [trusted=yes] https://repo.huaweicloud.com/ubuntu/ jammy main universe
-如果当前是 Alibaba Cloud Linux
-不要用 apt。先看：
-
-bash
-
-
-cat /etc/os-release
-command -v dnf yum apt-get
-如果是 yum/dnf，可以试：
-
-bash
-
-
-sudo dnf install -y numactl zstd
-但你的 alinux3-module 源之前 403，可能需要换源或直接用静态包。
-
-numactl 不是我们 benchmark 的硬依赖，lscpu -e 已经够用；zstd 缺失现在也会被代码 skip，不会让 all-v2 失败。
-
-结论
-Ubuntu/Debian 镜像：可以，用上面的 -o Dir::Etc::sourcelist=... 临时指定华为源，或改 sources.list。
-Alibaba Cloud Linux V3 宿主机：apt 不可用，应该用 dnf/yum 或静态包。
-你现在 PPU 宿主机是 Alibaba Cloud Linux，不要在宿主机上执行 apt install；如果是在 Ubuntu 容器里，才用 apt 那套。
+Python 3.12.3 (main, Oct 17 2026, 18:05:32) [GCC 13.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import torch
+
+>>> torch.utils.rename_privateuse1_backend("ppu")
+>>> x = torch.randn(4, device="ppu")
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'torch.ppu'
+>>>
+bash: import: command not found
+bash: syntax error near unexpected token `"ppu"'
+bash: syntax error near unexpected token `('
+root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# python
+Python 3.12.3 (main, Oct 17 2026, 18:05:32) [GCC 13.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> torch.npu.NPUGraph
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'torch' is not defined
+>>> torch.cuda.CUDAGraph
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'torch' is not defined
+>>> print([x for x in dir(torch.ppu) if "graph" in x.lower()])
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'torch' is not defined
+>>> print([x for x in dir(torch) if "graph" in x.lower()])
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'torch' is not defined
+>>> print([x for x in dir(torch.cuda) if "graph" in x.lower()])
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'torch' is not defined
+>>> import torch
+>>> torch.npu.NPUGraph
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/usr/local/lib/python3.12/site-packages/torch/__init__.py", line 2963, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute 'npu'
+>>> torch.cuda.CUDAGraph
+<class 'torch.cuda.graphs.CUDAGraph'>
+>>> print([x for x in dir(torch.ppu) if "graph" in x.lower()])
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/usr/local/lib/python3.12/site-packages/torch/__init__.py", line 2963, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute 'ppu'
+>>> print([x for x in dir(torch) if "graph" in x.lower()])
+['Graph', 'GraphExecutorState', 'profiler_allow_cudagraph_cupti_lazy_reinit_cuda12']
+>>> print([x for x in dir(torch.cuda) if "graph" in x.lower()])
+['CUDAGraph', 'graph', 'graph_pool_handle', 'graphs', 'make_graphed_callables']
+>>>
+root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench#
