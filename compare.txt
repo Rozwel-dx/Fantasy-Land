@@ -1,0 +1,198 @@
+这次 ARM 换成了 Kunpeng 950，不是之前的 Kunpeng 920，所以结论变化很大：ARM 已经不再是“CPU 只有 PPU 1/5”，很多场景已经接近甚至反超。
+
+官方 compare 结果：
+
+代码块
+
+
+CPU 总分：PPU 96.0  vs  ARM 80.8
+MT  总分：PPU 100.0 vs  ARM 95.9
+100 = 本轮对比里最快，不是绝对性能。
+
+一、总体分数
+场景	PPU	ARM	谁更快	倍率
+CPU 总分	96.0	80.8	PPU 略高	1.19×
+MT 总分（agent）	100.0	95.9	PPU 略高	1.04×
+dataloader	99.8	100.0	ARM	1.00×
+preprocess	100.0	52.8	PPU	1.90×
+tokenize	88.7	100.0	ARM	1.13×
+h2d	99.9	100.0	基本持平	1.00×
+d2h	100.0	92.2	PPU	1.08×
+launch	100.0	59.3	PPU	1.69×
+graph	28.0	100.0	ARM	3.57×
+operator	93.4	100.0	ARM	1.07×
+dispatch	97.8	100.0	ARM	1.02×
+这次所有场景的 method、host_mem、build.native、checksum 都对齐了，points 是有效的，不再被门槛挡掉。
+
+二、硬件信息
+项	ARM（arm-all-hc.json）	PPU
+CPU	Kunpeng 950 7592C @ 2.3GHz	Hygon C86-4G (OPN:7490)
+架构	aarch64	x86_64
+sockets	2	2
+cores/socket	96	64
+threads/core	2（SMT）	2（SMT）
+逻辑 CPU	384	256
+NUMA	4	8
+L3	约 546MiB（559104KB）	16MiB
+内存总量	约 2261GiB	1507GiB
+可用内存	约 2228GiB（98% free）	1462GiB（97% free）
+DIMM	24 × 96GB	24 × 64GB
+内存类型/配置速率	DDR5-5600 / 5600 MT/s	DDR5-5600 / 4400 MT/s
+通道	24 条，2 socket，约 12 通道/socket	24 条，2 socket，12 通道/socket
+频率	max 2300 / min 1200MHz，governor=performance	max 未暴露；实测约 3015MHz
+OS / 内核	openEuler 24.03 LTS-SP3 / 6.6.0	Alibaba Cloud Linux V3 / 5.10.134
+glibc / gcc	2.38 / gcc 12.3.1	2.32 / gcc 10.2.1
+build.native	false	false
+设备	8 × Ascend 65536MB，全部 idle，选中 0；NPU 显存探测为 -1/-1	8 × PPU 147456MB，全部 idle，选中 0
+两边 --cpu 64 --n 8 都落在同一 NUMA 节点内：
+
+ARM：4 NUMA，每节点 0-95 这类 96 个逻辑核；CPU 64–71 在 node 0；
+PPU：8 NUMA，node 4 为 64-79,192-207；CPU 64–71 在 node 4。
+所以 agent 不是跨 NUMA，也不是单核绑核问题。
+
+三、CPU 场景数据
+场景（倍率）	平台	points	rate_mbs	units/s	seconds	IPC	miss_rate	MHz	cpu_util
+dataloader（约 1.00×）	PPU	99.8	82,194.5	39,492.8 batches/s	0.1621	4.533	0.0000	3018.1	0.994
+ARM	100.0	82,346.3	39,565.7 batches/s	0.1618	5.130	0.0226	2299.6	0.998
+preprocess（PPU 1.90×）	PPU	100.0	2,070.7	493.7 samples/s	12.963	2.432	0.0000	3014.7	0.995
+ARM	52.8	1,092.6	260.5 samples/s	24.568	0.762	0.6203	2299.7	0.998
+tokenize（ARM 1.13×）	PPU	88.7	198.7	198,667,647 tokens/s	0.5278	3.742	0.0000	3016.3	0.994
+ARM	100.0	224.1	224,082,297 tokens/s	0.4679	4.889	0.0197	2299.8	0.998
+agent（PPU 1.04×）	PPU	100.0	31,727.8	945.6 tokens/s	433.184	2.978	0.0000	3014.3	7.958
+ARM	95.9	30,438.8	907.1 tokens/s	451.528	3.316	0.0589	2302.6	7.977
+解读
+dataloader 基本打平：ARM 82.35GB/s vs PPU 82.19GB/s，ARM 甚至高 0.2%。
+tokenize ARM 反超 1.13×：ARM IPC 4.889 vs PPU 3.742，虽然频率只有 2.3GHz，但 IPC 更高。
+agent 基本打平：PPU 31.73GB/s vs ARM 30.44GB/s，只差 4.2%；两边 cpu_util 7.96 / 7.98，8 线程都在跑。
+preprocess 是 ARM 唯一明显短板：PPU 快 1.90×，ARM IPC 0.762，miss_rate 62.0%；这是 CPU 总分被拉到 80.8 的主要原因。
+PPU 的 miss_rate=0 仍是全场景 0，不可信；ARM 的 miss 数据至少非零。
+四、设备场景数据
+场景（倍率）	平台	points	rate_mbs	units/s	seconds	IPC	miss_rate	MHz	cpu_util	method	host_mem
+h2d（约 1.00×）	PPU	99.9	28,998.0	864.2 copies/s	0.9257	2.472	0.0000	3016.8	0.994	—	pinned
+ARM	100.0	29,029.4	865.1 copies/s	0.9247	0.899	0.0381	2173.4	0.04	—	pinned
+d2h（PPU 1.08×）	PPU	100.0	33,411.6	995.7 copies/s	0.8034	2.485	0.0000	3016.0	0.994	—	pinned
+ARM	92.2	30,807.7	918.1 copies/s	0.8713	0.914	0.0390	2150.3	0.04	—	pinned
+launch（PPU 1.69×）	PPU	100.0	3.866（名义）	322,191.4 launches/s	0.1589	0.890	0.0000	3017.9	0.994	add	—
+ARM	59.3	2.294（名义）	191,174.4 launches/s	0.2678	1.931	0.0085	2130.9	0.779	add	—
+graph（ARM 3.57×）	PPU	28.0	0.0	380,130.8 graph_ops/s	0.1347	0.841	0.0000	3017.7	0.994	add	—
+ARM	100.0	0.0	1,356,261.9 graph_ops/s	0.03775	1.329	0.0007	2283.4	0.997	add	—
+operator（ARM 1.07×）	PPU	93.4	19,680.0	293.3 ops/s	2.728	2.397	0.0000	3016.6	0.994	add	pinned
+ARM	100.0	21,070.8	314.0 ops/s	2.548	1.026	0.0264	2050.8	0.04	add	pinned
+dispatch（ARM 1.02×）	PPU	97.8	17.5（名义）	273,425.1 launches/s	0.1873	0.901	0.0000	3020.1	0.993	copy	—
+ARM	100.0	17.9（名义）	279,615.8 launches/s	0.1831	2.057	0.0024	2209.3	0.998	copy	—
+关键变化
+graph：ARM 3.57× 反超 PPU
+
+ARM：1,356,262 graph_ops/s，单张图 47.2us，单算子 0.74us；
+PPU：380,131 graph_ops/s，单张图 168.4us，单算子 2.63us。
+这是本轮最大的单项反转；PPU 的 graph launch/instantiate 开销明显更高。
+operator：ARM 反超 7%
+
+ARM 21.07GB/s vs PPU 19.68GB/s；
+两边 method=add、host_mem=pinned，checksum 1,812,172,845,168 完全一致；
+说明这次是同一口径的完整 Add 对比，ARM 略快。
+launch：PPU 仍领先 1.69×
+
+PPU 322k/s（3.10us/launch） vs ARM 191k/s（5.23us/launch）；
+每算子 eager 下发仍是 PPU 强，但差距已从旧的 5.9× 降到 1.69×。
+dispatch：几乎打平
+
+ARM 279.6k/s vs PPU 273.4k/s，ARM 快 2.3%；
+两边 method=copy，这是统一原语的下发地板。
+h2d 打平，d2h PPU 快 8%
+
+两边都 pinned，checksum 一致；
+ARM 的 cpu_util=0.04 说明拷贝期间 CPU 在等 DMA，不要把它当 CPU 算力。
+五、这轮数据说明什么
+1. Kunpeng 950 和之前的 Kunpeng 920 完全不是一个量级
+之前 920 的 agent 是 PPU 的 5× 慢；这次 950：
+
+agent 只慢 4.2%；
+dataloader 打平；
+tokenize 反超 13%；
+CPU 总分 80.8 vs 96，差距主要来自 preprocess。
+所以之前“ARM CPU 只有 x86 1/5”的结论不能套到 950 上。
+
+2. CPU 总分差距主要就是 preprocess
+dataloader：ARM 100 vs PPU 99.8，基本平；
+tokenize：ARM 100 vs PPU 88.7，ARM 胜；
+agent：PPU 100 vs ARM 95.9，PPU 小胜；
+preprocess：PPU 100 vs ARM 52.8，PPU 快 1.9×。
+如果 ARM 的 preprocess 能提升到接近 dataloader/tokenize 的水平，CPU 总分很可能反超 PPU。
+
+3. preprocess 的 miss_rate 62% 仍是 ARM 的最大异常
+ARM IPC 0.762 vs PPU 2.432；
+ARM miss_rate 0.6203；
+这更像 NHWC→NCHW 的访存模式/编译向量化问题，不是主频问题（2.3GHz vs 3.0GHz 只能解释约 1.3×）。
+4. agent 已经接近，不是绑核问题
+cpu_util 7.958 vs 7.977；
+同一 NUMA；
+IPC ARM 3.316 vs PPU 2.978，ARM 每周期反而更高；频率 2.3 vs 3.0，所以最终只差 4%。
+5. graph 的反转值得单独查
+ARM graph 1.36M graph_ops/s，PPU 380k；PPU 的 graph replay 明显偏慢。可能原因：
+
+PPU hggcGraphInstantiateWithParams / graph launch 路径开销；
+PPU graph 的 host 侧提交/同步实现；
+ARM aclmdlRIExecuteAsync 的整图 replay 更轻。
+另外，你最新反馈 PPU graph 失败，而这份 ppu_info.txt 里 graph 是成功的；如果当前 PPU graph 仍失败，这个 28 分不能作为当前能力。
+
+六、优势 / 劣势
+PPU（Hygon C86-4G + PPU）
+优势
+
+CPU 总分仍最高：96.0 vs 80.8；preprocess 快 1.9×。
+launch 快 1.69×：322k vs 191k launches/s。
+d2h 快 8%。
+agent 小胜 4%，MT 100 vs 95.9。
+设备单卡 144GB，8 张全部 idle；8 NUMA。
+不足
+
+graph 只有 ARM 的 28%：380k vs 1.36M graph_ops/s，整图 replay 明显慢。
+operator 慢 7%、dispatch 慢 2%、h2d 打平，设备优势不再全面。
+dataloader/tokenize 输给 ARM。
+L3 只有 16MiB，远小于 ARM 的 546MiB；内存 1.5TB，小于 ARM 的 2.3TB。
+DDR5 配置 4400，低于 ARM 的 5600。
+PPU graph 最新状态与文件成功不一致；如果当前仍失败，graph 能力要打问号。
+miss_rate=0 全场景不可信。
+编译器 gcc 10.2.1，比 ARM 的 gcc 12.3.1 老；CPU 对比不是同编译器。
+ARM（Kunpeng 950 + Ascend）
+优势
+
+CPU 总分 80.8，已经接近 PPU 的 96；dataloader 打平、tokenize 反超、agent 只差 4%。
+graph 3.57× 反超：1.36M vs 380k graph_ops/s。
+operator 快 7%，checksum 与 PPU 完全一致。
+dispatch 快 2%，h2d 打平。
+硬件规格强：2×96C/2T、384 线程、2.3TB DDR5-5600、L3 546MiB、4 NUMA、performance governor。
+所有设备 Add 场景这次都成功，method/host_mem/checksum 全部对齐。
+不足
+
+preprocess 慢 1.9×：IPC 0.762、miss 62%，是 CPU 总分最大拖累。
+launch 慢 1.69×：191k vs 322k launches/s。
+d2h 慢 8%。
+CPU 总分仍低于 PPU：80.8 vs 96，主要因为 preprocess。
+频率只有 2.3GHz，低于 PPU 的约 3.0GHz。
+NPU 显存探测为 -1/-1，无法确认 64GB 使用情况；单卡 64GB，小于 PPU 的 144GB。
+编译器 gcc 12.3.1 与 PPU 10.2.1 不同。
+共同不足
+只有一次 800 iters，没有 3–5 次中位数/方差。
+只测一张卡，没有 PCIe 拓扑、功耗、频率锁定信息。
+PPU 的 miss_rate=0 不可信，ARM 的 62% miss 也需要 perf stat 复核。
+PPU graph 的成功/失败状态不一致。
+七、结论和建议
+结论：
+
+CPU：PPU 96.0 vs ARM 80.8，PPU 仍略强，但只强 19% 的分数；ARM 在 dataloader/tokenize 已经赢，agent 只差 4%，唯一大短板是 preprocess。
+设备：不再是 PPU 全面领先。
+PPU 赢：launch 1.69×、d2h 1.08×；
+ARM 赢：graph 3.57×、operator 1.07×、dispatch 1.02×；
+h2d 打平。
+agent 5× 的旧结论不适用于 Kunpeng 950；950 已经基本追平 x86。
+建议：
+
+ARM 优先查 preprocess：62% miss、IPC 0.762；用 perf stat/record 看 L1/L2/L3、TLB、预取，检查 NHWC→NCHW 的向量化。
+PPU 单独查 graph：为什么 380k vs 1.36M；同时确认最新 hggcGraphInstantiateWithParams 失败是否已修复。
+重复 3–5 次：尤其 agent 只差 4%，一次跑分不足以定胜负。
+统一编译器：gcc 12.3.1 vs 10.2.1 会影响 CPU 结果；至少固定版本或记录清楚。
+修复 NPU 显存探测 -1/-1，确认 64GB 卡的实际状态。
+PPU 的 PMU miss=0 需要修；否则无法判断 cache 行为。
+一句话：Kunpeng 950 已经把 ARM 从“CPU 明显落后”拉到“接近甚至部分反超”；PPU 仍在 CPU 总分、launch、d2h 上领先，但 graph 被 ARM 大幅反超，设备侧不再是单边优势。
