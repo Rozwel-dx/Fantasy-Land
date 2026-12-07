@@ -1,301 +1,143 @@
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# python3 - <<'PY'
-import torch
-print(torch.__version__)
-print(torch.cuda.is_available())
-print(torch.cuda.device_count())
-print(torch.cuda.get_device_name(0))
-x = torch.randn(4, device="cuda")
-print(x.device, x)
+这次是真正的进展：PPU 的 torch 已经通了。
+
+关键确认：
+
+代码块
+
+
+torch 2.13.0
+torch.cuda.is_available() = True
+torch.cuda.device_count() = 8
+torch.cuda.get_device_name(0) = ZW-M890P
+x = torch.randn(4, device="cuda") → cuda:0
+所以 PPU 的 torch 是通过 CUDA 兼容层暴露的，不是 ppu，也不是 privateuseone。代码里的自动映射已经生效：
+
+代码块
+
+
+[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
+all-v2 最后：
+
+代码块
+
+
+20 scene commands OK, 0 FAILED, 0 skipped runs
+torch-ops、pinned、pipeline 都开始有数据了。
+
+一、但 graph-layers 不是真的图
+日志里：
+
+代码块
+
+
+mlp: CUDA Graph is empty.
+transformer: hggcErrorStreamCaptureInvalidated
+cnn: hggcErrorStreamCaptureInvalidated
+attention: hggcErrorStreamCaptureInvalidated
+这说明：
+
+mlp 的 graph capture 虽然没抛异常，但抓到了一个空图；
+transformer/cnn/attention 直接 capture 失败，代码走了 eager fallback；
+all-v2 显示 0 skipped，是因为 fallback 被记成了正常 run，不是真的 graph 成功。
+先确认 JSON 里的实际状态：
+
+bash
+
+
+python3 - <<'PY'
+import json, glob, os
+for f in sorted(glob.glob('/home/s30027115/bench-ppu-image2/graph-*.json')):
+    d = json.load(open(f))
+    for r in d['runs']:
+        print(os.path.basename(f),
+              r.get('graph_block'),
+              'mode=', r.get('graph_mode'),
+              'seconds=', r.get('seconds'),
+              'skipped=', r.get('skipped'))
 PY
-2.13.0
-True
-8
-ZW-M890P
-cuda:0 tensor([ 0.4368,  0.0389, -1.6866,  1.3326], device='cuda:0')
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# ./run.sh run --scene torch-ops --backend ppu --device 2 \
-  --ops add,matmul --iters 1 \
-  --out /home/s30027115/ppu-torch-smoke.json
-cmd: python compute_bench.py --scene torch-ops --iters 1 --cpu-range 0-0 --label  --backend ppu --dtype float32 --device 2 --out /home/s30027115/ppu-torch-smoke.json --codec base64 --size 64M --ops add,matmul --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-[compute] wrote /home/s30027115/ppu-torch-smoke.json
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# ./run.sh run --scene pinned --backend ppu --device 2 \
-  --sizes 1K,1M --mode copy \
-  --out /home/s30027115/ppu-pinned-smoke.json
-cmd: python compute_bench.py --scene pinned --iters 20 --cpu-range 0-0 --label  --backend ppu --dtype float32 --device 2 --out /home/s30027115/ppu-pinned-smoke.json --codec base64 --size 64M --graph-block transformer --sizes 1K,1M --mode copy --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-[compute] wrote /home/s30027115/ppu-pinned-smoke.json
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# ./run.sh run --scene pipeline --backend ppu --device 2 \
-  --op add --size 32M \
-  --out /home/s30027115/ppu-pipeline-smoke.json
-cmd: python compute_bench.py --scene pipeline --iters 20 --cpu-range 0-0 --label  --backend ppu --dtype float32 --device 2 --out /home/s30027115/ppu-pipeline-smoke.json --codec base64 --size 32M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-[compute] wrote /home/s30027115/ppu-pipeline-smoke.json
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# ./run.sh run --scene graph-layers --backend ppu --device 2 \
-  --graph-block mlp --iters 3 \
-  --out /home/s30027115/ppu-graph-mlp.json
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 0-0 --label  --backend ppu --dtype float32 --device 2 --out /home/s30027115/ppu-graph-mlp.json --codec base64 --size 64M --graph-block mlp --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-/usr/local/lib/python3.12/site-packages/torch/cuda/graphs.py:169: UserWarning: The CUDA Graph is empty. This usually means that the graph was attempted to be captured on wrong device or stream. (Triggered internally at /job_5976867/source/pytorch/aten/src/ATen/cuda/CUDAGraph.cpp:210.)
-  super().capture_end()
-[compute] wrote /home/s30027115/ppu-graph-mlp.json
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# for blk in transformer cnn mlp attention; do
+预期会看到：
+
+mlp：cuda-graph，但时间异常小/空图；
+transformer/cnn/attention：eager-fallback。
+我已经加了一个修复
+CUDA graph capture 在 PPU 上可能需要非默认 capture stream，我改成：
+
+python
+
+
+cap_stream = torch.cuda.Stream(device=device)
+with torch.cuda.stream(cap_stream):
+    ...
+with torch.cuda.graph(g, stream=cap_stream):
+    ...
+提交：
+
+代码块
+
+
+8e1cee1 Use side stream for PPU CUDA graph capture
+更新后重新测：
+
+bash
+
+
+cd /home/s30027115/cpu-skill-main
+git pull --ff-only
+
+cd host_cpu_bench
+for blk in mlp transformer cnn attention; do
   ./run.sh run --scene graph-layers --backend ppu --device 2 \
     --graph-block "$blk" --iters 3 \
-    --out "/home/s30027115/ppu-graph-$blk.json"
+    --out "/home/s30027115/graph2-$blk.json"
 done
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 0-0 --label  --backend ppu --dtype float32 --device 2 --out /home/s30027115/ppu-graph-transformer.json --codec base64 --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-[compute] graph capture failed (CUDA error: operation failed due to a previous error during capture
-Search for `hggcErrorStreamCaptureInvalidated' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
-For more detailed error information, run with CUDA_LOG_FILE=stderr
-); falling back to eager block
-[compute] wrote /home/s30027115/ppu-graph-transformer.json
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 0-0 --label  --backend ppu --dtype float32 --device 2 --out /home/s30027115/ppu-graph-cnn.json --codec base64 --size 64M --graph-block cnn --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-[compute] graph capture failed (CUDA error: operation failed due to a previous error during capture
-Search for `hggcErrorStreamCaptureInvalidated' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
-For more detailed error information, run with CUDA_LOG_FILE=stderr
-); falling back to eager block
-[compute] wrote /home/s30027115/ppu-graph-cnn.json
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 0-0 --label  --backend ppu --dtype float32 --device 2 --out /home/s30027115/ppu-graph-mlp.json --codec base64 --size 64M --graph-block mlp --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-/usr/local/lib/python3.12/site-packages/torch/cuda/graphs.py:169: UserWarning: The CUDA Graph is empty. This usually means that the graph was attempted to be captured on wrong device or stream. (Triggered internally at /job_5976867/source/pytorch/aten/src/ATen/cuda/CUDAGraph.cpp:210.)
-  super().capture_end()
-[compute] wrote /home/s30027115/ppu-graph-mlp.json
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 0-0 --label  --backend ppu --dtype float32 --device 2 --out /home/s30027115/ppu-graph-attention.json --codec base64 --size 64M --graph-block attention --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-[compute] graph capture failed (CUDA error: operation failed due to a previous error during capture
-Search for `hggcErrorStreamCaptureInvalidated' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
-For more detailed error information, run with CUDA_LOG_FILE=stderr
-); falling back to eager block
-[compute] wrote /home/s30027115/ppu-graph-attention.json
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# ./run.sh all-v2 --backend ppu --device 2 \
-  --cpu-range 64-95 --agent-range 64-79 \
-  --link-range 64-67 --iters 20 \
-  --outdir /home/s30027115/bench-ppu-image2
-all-v2 backend=ppu C=ppu py=ppu out=/home/s30027115/bench-ppu-image2
-cpu_range=64-95 agent_range=64-79 link_range=64-67 iters=20 quick=0
-=== [1] dataloader
-src/hostinfo.c: In function ‘print_cpu_model’:
-src/hostinfo.c:32:13: warning: ‘__builtin___strncpy_chk’ output may be truncated copying 511 bytes from a string of length 511 [-Wstringop-truncation]
-   32 |             strncpy(seen[nseen], line, sizeof(seen[0]) - 1);
-      |             ^
-cmd: taskset -c 64 ./host-cpu-bench --scene dataloader --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu-image2/dataloader.json
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-bind_cpu=64 pid=2923766
-idle_check cpu=64 busy_pct=0.00 threshold=5.00
-scene=dataloader step=2 kind=cpu backend=cpu cpu=64 n=8 c=64 h=128 w=128 iters=20 warmup=1
-result scene=dataloader kind=cpu backend=cpu skipped=0 seconds=0.024043 rate_mbs=13850.433 batches_s=6654.843 ipc=3.634 miss_rate=0.0000 mhz=3005.1 cpu_util=0.997 pmu=ok cycles=72008353 instructions=261693073 misses=0 refs=0 bytes_in=333000980 units=160 checksum=344545810615
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /home/s30027115/bench-ppu-image2/dataloader.json
-=== [1] dataloader OK
-=== [2] preprocess
-cmd: taskset -c 64 ./host-cpu-bench --scene preprocess --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu-image2/preprocess.json
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-bind_cpu=64 pid=2923944
-idle_check cpu=64 busy_pct=0.00 threshold=5.00
-scene=preprocess step=4 kind=cpu backend=cpu cpu=64 n=8 c=64 h=128 w=128 iters=20 warmup=1
-result scene=preprocess kind=cpu backend=cpu skipped=0 seconds=0.334106 rate_mbs=2008.612 samples_s=478.891 ipc=2.142 miss_rate=0.0000 mhz=3013.1 cpu_util=0.995 pmu=ok cycles=1002062496 instructions=2146884214 misses=0 refs=0 bytes_in=671088640 units=160 checksum=471130
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /home/s30027115/bench-ppu-image2/preprocess.json
-=== [2] preprocess OK
-=== [3] tokenize
-cmd: taskset -c 64 ./host-cpu-bench --scene tokenize --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu-image2/tokenize.json
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-bind_cpu=64 pid=2923981
-idle_check cpu=64 busy_pct=0.00 threshold=5.00
-scene=tokenize step=5 kind=cpu backend=cpu cpu=64 n=8 c=64 h=128 w=128 iters=20 warmup=1
-result scene=tokenize kind=cpu backend=cpu skipped=0 seconds=0.014119 rate_mbs=185.672 tokens_s=185672037.668 ipc=3.688 miss_rate=0.0000 mhz=3009.3 cpu_util=0.995 pmu=ok cycles=42282452 instructions=155931095 misses=0 refs=0 bytes_in=2621440 units=2621440 checksum=2649820
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /home/s30027115/bench-ppu-image2/tokenize.json
-=== [3] tokenize OK
-=== [4] agent
-cmd: taskset -c 64-79 ./host-cpu-bench --scene agent --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu-image2/agent.json
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-bind_cpu=64 pid=2924003
-idle_check cpu=64 busy_pct=1.98 threshold=5.00
-bind_cpu=64-79 pid=2924003
-scene=agent step=5 kind=mt backend=cpu cpu=64 n=16 c=64 h=128 w=128 iters=20 warmup=1
-result scene=agent kind=mt backend=cpu skipped=0 seconds=21.710043 rate_mbs=63306.867 tokens_s=943.342 ipc=2.981 miss_rate=0.0000 mhz=3016.6 cpu_util=15.852 pmu=ok cycles=1038153529836 instructions=3094509131405 misses=0 refs=0 bytes_in=1374394777600 units=20480 checksum=7960800
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /home/s30027115/bench-ppu-image2/agent.json
-=== [4] agent OK
-=== [5] h2d-sizes
-cmd: python link_sizes.py --scene h2d --sizes 1K,32K,512K,32M,512M --iters 0 --backend ppu --device 2 --cpu 0 --label  --out /home/s30027115/bench-ppu-image2/h2d-sizes.json --cpu-range 64-67
-link 1K: 1024 B, iters=2000
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=0.03 threshold=5.00
-device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
-scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=256 iters=2000 warmup=1
-result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.019804 rate_mbs=103.411 copies_s=100987.241 ipc=1.688 miss_rate=0.0000 mhz=3010.6 cpu_util=0.992 pmu=ok cycles=59162674 instructions=99853477 misses=0 refs=0 bytes_in=2048000 units=2000 checksum=2249008
-scene_meta scene=h2d method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-kxpwjto1/one.json
-link 32K: 32768 B, iters=2000
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=0.17 threshold=5.00
-device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
-scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8192 iters=2000 warmup=1
-result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.021539 rate_mbs=3042.717 copies_s=92856.339 ipc=1.764 miss_rate=0.0000 mhz=3008.8 cpu_util=0.993 pmu=ok cycles=64367298 instructions=113518074 misses=0 refs=0 bytes_in=65536000 units=2000 checksum=2249008
-scene_meta scene=h2d method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-ti1vjpq_/one.json
-link 512K: 524288 B, iters=500
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=0.11 threshold=5.00
-device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
-scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=131072 iters=500 warmup=1
-result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.015042 rate_mbs=17427.600 copies_s=33240.508 ipc=2.100 miss_rate=0.0000 mhz=3009.6 cpu_util=0.992 pmu=ok cycles=44890200 instructions=94271923 misses=0 refs=0 bytes_in=262144000 units=500 checksum=187036
-scene_meta scene=h2d method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-bm8c1vv9/one.json
-link 32M: 33554432 B, iters=50
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=1.39 threshold=5.00
-device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
-scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8388608 iters=50 warmup=1
-result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.083306 rate_mbs=20139.301 copies_s=600.198 ipc=2.239 miss_rate=0.0000 mhz=3015.0 cpu_util=0.993 pmu=ok cycles=249417004 instructions=558456996 misses=0 refs=0 bytes_in=1677721600 units=50 checksum=2450
-scene_meta scene=h2d method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-doaymqlw/one.json
-link 512M: 536870912 B, iters=10
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=1.18 threshold=5.00
-device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
-scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=134217728 iters=10 warmup=1
-result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.587434 rate_mbs=9139.262 copies_s=17.023 ipc=2.367 miss_rate=0.0000 mhz=3016.8 cpu_util=0.991 pmu=ok cycles=1757096996 instructions=4159188701 misses=0 refs=0 bytes_in=5368709120 units=10 checksum=90
-scene_meta scene=h2d method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-awc7erk7/one.json
-wrote /home/s30027115/bench-ppu-image2/h2d-sizes.json (5 sizes)
-=== [5] h2d-sizes OK
-=== [6] d2h-sizes
-cmd: python link_sizes.py --scene d2h --sizes 1K,32K,512K,32M,512M --iters 0 --backend ppu --device 2 --cpu 0 --label  --out /home/s30027115/bench-ppu-image2/d2h-sizes.json --cpu-range 64-67
-link 1K: 1024 B, iters=2000
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=0.45 threshold=5.00
-device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
-scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=256 iters=2000 warmup=1
-result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.019344 rate_mbs=105.872 copies_s=103390.981 ipc=1.735 miss_rate=0.0000 mhz=3008.1 cpu_util=0.993 pmu=ok cycles=57803222 instructions=100290656 misses=0 refs=0 bytes_in=2048000 units=2000 checksum=2477000
-scene_meta scene=d2h method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-9i30exn1/one.json
-link 32K: 32768 B, iters=2000
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=0.29 threshold=5.00
-device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
-scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8192 iters=2000 warmup=1
-result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.021227 rate_mbs=3087.386 copies_s=94219.546 ipc=1.755 miss_rate=0.0000 mhz=3014.1 cpu_util=0.991 pmu=ok cycles=63431244 instructions=111321844 misses=0 refs=0 bytes_in=65536000 units=2000 checksum=2477000
-scene_meta scene=d2h method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-_838txb2/one.json
-link 512K: 524288 B, iters=500
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=1.26 threshold=5.00
-device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
-scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=131072 iters=500 warmup=1
-result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.014043 rate_mbs=18667.881 copies_s=35606.157 ipc=2.043 miss_rate=0.0000 mhz=3014.7 cpu_util=0.989 pmu=ok cycles=41883604 instructions=85548210 misses=0 refs=0 bytes_in=262144000 units=500 checksum=244250
-scene_meta scene=d2h method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-0qfymloe/one.json
-link 32M: 33554432 B, iters=50
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=1.13 threshold=5.00
-device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
-scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8388608 iters=50 warmup=1
-result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.085801 rate_mbs=19553.618 copies_s=582.743 ipc=2.203 miss_rate=0.0000 mhz=3013.0 cpu_util=0.994 pmu=ok cycles=256870163 instructions=565909950 misses=0 refs=0 bytes_in=1677721600 units=50 checksum=13175
-scene_meta scene=d2h method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-fllrah26/one.json
-link 512M: 536870912 B, iters=10
-host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
-model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=0.03 threshold=5.00
-device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
-scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=134217728 iters=10 warmup=1
-result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.598571 rate_mbs=8969.215 copies_s=16.706 ipc=2.338 miss_rate=0.0000 mhz=3019.4 cpu_util=0.991 pmu=ok cycles=1790454745 instructions=4185864062 misses=0 refs=0 bytes_in=5368709120 units=10 checksum=2435
-scene_meta scene=d2h method=- host_mem=pinned
-score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-f4bq77kd/one.json
-wrote /home/s30027115/bench-ppu-image2/d2h-sizes.json (5 sizes)
-=== [6] d2h-sizes OK
-=== [7] numpy
-cmd: python compute_bench.py --scene numpy-compute --iters 3 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu-image2/numpy.json --codec base64 --size 64M --ops matmul,add,mul,exp,tanh,sum --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] numpy 2.3.5 ops=['matmul', 'add', 'mul', 'exp', 'tanh', 'sum'] iters=3 cpus=32
-[compute] wrote /home/s30027115/bench-ppu-image2/numpy.json
-=== [7] numpy OK
-=== [8] codec-base64
-cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu-image2/codec-base64.json --codec base64 --size 128M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu-image2/codec-base64.json
-=== [8] codec-base64 OK
-=== [9] codec-gzip
-cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu-image2/codec-gzip.json --codec gzip --size 128M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu-image2/codec-gzip.json
-=== [9] codec-gzip OK
-=== [10] codec-zstd
-cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu-image2/codec-zstd.json --codec zstd --size 128M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu-image2/codec-zstd.json
-=== [10] codec-zstd OK
-=== [11] codec-targz
-cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu-image2/codec-targz.json --codec tar.gz --size 128M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu-image2/codec-targz.json
-=== [11] codec-targz OK
-=== [12] codec-video
-cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu-image2/codec-video.json --codec video --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu-image2/codec-video.json
-=== [12] codec-video OK
-=== [13] torch-ops
-cmd: python compute_bench.py --scene torch-ops --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu-image2/torch-ops.json --codec base64 --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-[compute] wrote /home/s30027115/bench-ppu-image2/torch-ops.json
-=== [13] torch-ops OK
-=== [14] graph-transformer
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu-image2/graph-transformer.json --codec base64 --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-[compute] wrote /home/s30027115/bench-ppu-image2/graph-transformer.json
-=== [14] graph-transformer OK
-=== [15] graph-cnn
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu-image2/graph-cnn.json --codec base64 --size 64M --graph-block cnn --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-[compute] wrote /home/s30027115/bench-ppu-image2/graph-cnn.json
-=== [15] graph-cnn OK
-=== [16] graph-mlp
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu-image2/graph-mlp.json --codec base64 --size 64M --graph-block mlp --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-[compute] wrote /home/s30027115/bench-ppu-image2/graph-mlp.json
-=== [16] graph-mlp OK
-=== [17] graph-attention
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu-image2/graph-attention.json --codec base64 --size 64M --graph-block attention --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-[compute] wrote /home/s30027115/bench-ppu-image2/graph-attention.json
-=== [17] graph-attention OK
-=== [18] pinned
-cmd: python compute_bench.py --scene pinned --iters 20 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu-image2/pinned.json --codec base64 --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-[compute] wrote /home/s30027115/bench-ppu-image2/pinned.json
-=== [18] pinned OK
-=== [19] pinned-pageable
-cmd: python compute_bench.py --scene pinned --iters 20 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu-image2/pinned-pageable.json --codec base64 --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pageable --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-[compute] wrote /home/s30027115/bench-ppu-image2/pinned-pageable.json
-=== [19] pinned-pageable OK
-=== [20] pipeline
-cmd: python compute_bench.py --scene pipeline --iters 20 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu-image2/pipeline-add.json --codec base64 --size 32M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] torch backend ppu -> cuda (PPU CUDA-compatible build)
-[compute] wrote /home/s30027115/bench-ppu-image2/pipeline-add.json
-=== [20] pipeline OK
-=== all-v2 done: 20 scene commands OK, 0 FAILED, 0 skipped runs; output=/home/s30027115/bench-ppu-image2
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench#
+如果还是失败，说明 PPU 的 CUDA graph 兼容层不支持这些层/算子，那就只能：
+
+标记 graph_mode=eager-fallback；
+不把 PPU 的 graph 数据当图模式结果；
+或者用 PPU 自己的 hggcGraph* API 重新实现，而不是走 torch.cuda.CUDAGraph。
+二、--device 2 没有传给 torch
+all-v2 日志里 torch 命令是：
+
+代码块
+
+
+python compute_bench.py --scene torch-ops ... --backend ppu ...
+没有 --device 2。
+所以 C 的 h2d/d2h 用了 PPU2，但 torch 场景默认用了 cuda:0。
+
+单独跑是带 --device 2 的：
+
+bash
+
+
+./run.sh run --scene torch-ops --backend ppu --device 2 ...
+所以之前 smoke 是 PPU2，all-v2 的 torch 部分是 PPU0。
+要严格用 PPU2，可以：
+
+bash
+
+
+CUDA_VISIBLE_DEVICES=2 ./run.sh all-v2 --backend ppu ...
+或者等我把 --device 补到 all-v2 的 Python 命令里。
+
+三、现在的实际状态
+场景	PPU
+CPU / dataloader / preprocess / tokenize / agent	✅
+h2d/d2h 多 size	✅
+numpy / codec（含 video）	✅
+torch-ops	✅ 已跑
+pinned / pinned-pageable	✅ 已跑
+pipeline	✅ 已跑
+graph-layers	⚠️ mlp 空图，其余 eager fallback
+四、下一步
+拉 8e1cee1，重跑四个 graph block。
+把四个 graph2-*.json 的 graph_mode / seconds 发我。
+如果还是 eager-fallback，我们就把 PPU graph 标成“不支持/降级”，不再假装成功。
+同时建议跑一次：
+bash
+
+
+CUDA_VISIBLE_DEVICES=2 ./run.sh all-v2 --backend ppu \
+  --device 2 --cpu-range 64-95 --agent-range 64-79 \
+  --link-range 64-67 --outdir /home/s30027115/bench-ppu-image3
+这样 torch 和 C 都在 PPU2 上。
