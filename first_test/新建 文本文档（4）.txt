@@ -1,612 +1,578 @@
-root@localhost:/home/w30027501# pip list
-Package                                  Version
----------------------------------------- ----------------------------------
-absl-py                                  2.1.0
-accelerate                               1.15.0
-acext                                    1.0.0+torch2130.cu130.kunlunv8
-addict                                   2.4.0
-aenum                                    3.1.17
-agent-detector                           2.0.0
-aiohappyeyeballs                         2.7.1
-aiohttp                                  3.14.3
-aiohttp-retry                            2.9.1
-aiosignal                                1.4.0
-aliyun-python-sdk-core                   2.16.1
-aliyun-python-sdk-kms                    2.16.5
-annotated-doc                            0.0.5
-annotated-types                          0.6.0
-anthropic                                1.11.0
-anyio                                    4.15.1
-apache-tvm-ffi                           0.1.10
-appdirs                                  1.4.4
-as-regress                               0.1.0+20261030090039.gdf6330bb6ede
-as-reheal                                1.0.0
-as-router                                0.3.2
-asllm                                    2.2.0+ppu
-asllm_decrypt                            0.3.0+torch2130.ppu220.91e0f8e
-asllm_encrypt                            0.3.3+torch2130cu130
-asllm-flashload                          0.1.0
-asllm-hotstart-agent                     1.0.0
-astor                                    0.8.1
-asttokens                                3.0.2
-astunparse                               1.6.3
-async-timeout                            4.0.2
-attrs                                    23.1.0
-audioread                                3.0.1
-autocache                                0.4.0+20261028
-av                                       16.1.0
-bitsandbytes                             0.48.1+v0.1.0.ppu2.2.0
-blake3                                   1.0.10
-cache_dit                                1.3.0
-cachetools                               5.3.3
-cbor2                                    6.1.5
-certifi                                  2026.7.22
-cffi                                     2.1.1
-chardet                                  6.0.0.post1
-charset-normalizer                       2.0.12
-click                                    8.5.0
-cloud-tpu-client                         0.10
-cloudpickle                              3.1.2
-colorama                                 0.4.6
-coloredlogs                              15.0.1
-compressed-tensors                       0.17.1
-cpm_kernels                              1.0.11+v0.1.0.ppu2.2.0
-crcmod                                   1.7
-cryptography                             47.0.0
-csf_ape_toolkit                          0.4.0
-cuda-bindings                            13.4.3
-cuda-core                                1.2.1
-cuda-pathfinder                          1.8.3
-cuda-python                              13.0.0+v0.1.0.ppu2.2.0
-cuda-tile                                1.6.0
-cupy                                     13.6.0+v0.1.0.ppu2.2.0
-dataclasses                              0.6
-DataProperty                             1.1.1
-datasets                                 3.5.0
-dateparser                               1.1.7
-decorator                                5.1.1
-decord                                   0.6.0
-deep_ep                                  2.2.0+061aa21
-deep_gemm                                1.1.0+v0.1.0.ppu2.2.0.ae08481
-deepspeed                                0.14.4
-defusedxml                               0.7.1
-depyf                                    0.20.0
-detect-installer                         0.2.1
-diffusers                                0.41.0
-dill                                     0.3.6
-diskcache                                5.6.3
-distro                                   1.9.0
-dm-tree                                  0.1.9
-dnspython                                2.8.0
-docstring_parser                         0.18.0
-durationpy                               0.11
-einops                                   0.8.1
-einx                                     0.4.3
-elastic-transport                        8.4.0
-elasticsearch                            8.5.3
-email-validator                          2.3.0
-evaluate                                 0.4.0
-exceptiongroup                           1.1.3
-execnet                                  2.1.2
-executing                                2.3.0
-expecttest                               0.2.1
-fastapi                                  0.136.3
-fastapi-cli                              0.0.32
-fastapi-cloud-cli                        0.26.0
-fastar                                   0.12.0
-fastrlock                                0.8.3
-fastsafetensors                          0.4.0
-filelock                                 4.0.9
-flash-attn                               2.7.4.post1+v0.2.0.ppu2.2.0
-flash-attn-3                             2.8.2+v0.2.0.ppu2.2.0
-flash_mla                                2.0.0+v0.2.0.ppu2.2.0
-flash_mla_kunlun                         2.4+torch2130.cu130
-flashinfer-python                        0.6.17+v0.1.0.ppu2.2.0
-flatbuffers                              23.1.4
-frozendict                               2.4.7
-frozenlist                               1.4.1
-fsspec                                   2023.6.0
-future                                   0.18.2
-gast                                     0.6.0
-gguf                                     0.19.0
-google-api-core                          1.34.1
-google-api-python-client                 1.8.0
-google-auth                              2.29.0
-google-auth-httplib2                     0.2.0
-googleapis-common-protos                 1.75.5
-grpcio                                   1.84.0
-h11                                      0.16.0
-hf-xet                                   1.6.0
-hjson                                    3.1.0
-httpcore                                 1.0.9
-httpcore2                                2.13.1
-httplib2                                 0.22.0
-httptools                                0.8.0
-httpx                                    0.28.1
-httpx2                                   2.13.1
-huggingface_hub                          1.33.0
-humanfriendly                            10.0
-humanize                                 4.16.0
-hypothesis                               6.103.4
-idna                                     3.20
-ijson                                    3.5.1
-imageio                                  2.36.0
-imageio-ffmpeg                           0.5.1
-importlib-metadata                       4.11.3
-importlib_resources                      6.4.0
-iniconfig                                2.0.0
-intel-openmp                             2021.1.1
-interegular                              0.3.3
-iopath                                   0.1.10
-ipython                                  9.17.1
-ipython_pygments_lexers                  1.1.1
-janus                                    2.0.0
-jedi                                     0.20.1
-Jinja2                                   3.1.6
-jiter                                    0.17.0
-jmespath                                 1.1.0
-joblib                                   1.1.1
-jsonlines                                4.0.0
-jsonschema                               4.26.0
-jsonschema-specifications                2023.12.1
-kaldi-native-fbank                       1.22.3
-kubernetes                               37.0.1
-kunlun_topk                              2.2.0+torch2130.cu130
-langdetect                               1.0.9
-lark                                     1.2.2
-lazy-loader                              0.6
-librosa                                  0.11.0
-llguidance                               1.7.6
-llvmlite                                 0.48.0
-lm_eval                                  0.4.0
-lm-format-enforcer                       0.11.3
-loguru                                   0.7.3
-lxml                                     6.1.3
-makefun                                  1.16.0
-Markdown                                 3.11
-markdown-it-py                           4.2.0
-MarkupSafe                               2.1.3
-matplotlib-inline                        0.2.2
-mbstrdecoder                             1.1.5
-mcp                                      2.3.0
-mcp-types                                2.3.0
-mdurl                                    0.1.2
-megatron_core                            0.1.0
-minimax-m3-sparse-attention-backend      0.4.5
-mistral_common                           1.11.6
-mkl                                      2021.1.1
-mkl-include                              2021.1.1
-ml_dtypes                                0.5.4
-model-hosting-container-standards        0.1.16
-modelscope                               1.40.2
-modelscope-hub                           0.6.1
-mooncake-transfer-engine                 0.3.9+v0.1.0.ppu2.2.0
-more-itertools                           11.1.0
-moviepy                                  2.0.0
-mpmath                                   1.2.1
-msgpack                                  1.0.8
-msgspec                                  0.22.0
-multidict                                6.0.4
-multiprocess                             0.70.14
-mypy-extensions                          1.0.0
-nccl4py                                  0.6.0
-nest-asyncio                             1.6.0
-networkx                                 3.0
-ninja                                    1.10.0
-nltk                                     3.10.3
-numba                                    0.66.0+v0.1.0.ppu2.2.0
-numexpr                                  2.14.2
-numpy                                    1.26.4
-nvidia-cudnn-frontend                    1.30.0
-nvidia-cutlass-dsl                       4.8.0
-nvidia-cutlass-dsl-libs-base             4.8.0
-nvidia-cutlass-dsl-libs-core             4.8.0
-nvidia-cutlass-dsl-libs-cu12             4.8.0
-nvidia-cutlass-dsl-libs-cu13             4.8.0
-nvidia-dali-cuda130                      1.53.0+v0.1.0.ppu2.2.0
-nvidia-ml-py                             12.560.30
-nvidia-modelopt                          0.47.0
-nvtx                                     0.2.11
-oauth2client                             4.1.3
-oauthlib                                 4.0.1
-omegaconf                                2.4.0
-onnx                                     1.23.1
-onnx-ir                                  1.0.0
-onnxruntime                              1.27.0
-onnxscript                               0.5.7
-openai                                   2.46.0
-openai-harmony                           0.0.8
-opencv-python-headless                   4.10.0.84
-opentelemetry-api                        1.45.0
-opentelemetry-exporter-http-transport    0.66b0
-opentelemetry-exporter-otlp              1.45.0
-opentelemetry-exporter-otlp-common       0.66b0
-opentelemetry-exporter-otlp-proto-common 1.45.0
-opentelemetry-exporter-otlp-proto-grpc   1.45.0
-opentelemetry-exporter-otlp-proto-http   1.45.0
-opentelemetry-proto                      1.45.0
-opentelemetry-sdk                        1.45.0
-opentelemetry-semantic-conventions       0.66b0
-opentelemetry-semantic-conventions-ai    0.5.1
-optimum                                  1.8.8
-orjson                                   3.10.15
-oss2                                     2.14.0
-outlines                                 0.0.37
-outlines_core                            0.2.14
-packaging                                24.2
-pandas                                   2.2.3
-parso                                    0.8.7
-partial-json-parser                      0.2.1.1.post7
-pathvalidate                             3.3.1
-peft                                     0.18.0
-pexpect                                  4.9.0
-pillow                                   10.4.0
-pip                                      24.0
-pkgutil_resolve_name                     1.3.10
-pla                                      1.0.0+v0.1.0.ppu2.2.0
-pluggy                                   1.3.0
-pooch                                    1.6.0
-portalocker                              2.6.0
-prettytable                              3.11.0
-proglog                                  0.1.12
-prometheus_client                        0.20.0
-prometheus-fastapi-instrumentator        8.1.0
-prompt_toolkit                           3.0.53
-propcache                                0.5.4
-protobuf                                 3.20.3
-psutil                                   7.2.2
-ptyprocess                               0.7.0
-PuLP                                     3.3.2
-pure_eval                                0.2.4
-py-cpuinfo                               9.0.0
-pyarrow                                  25.0.1
-pyasn1                                   0.6.4
-pyasn1_modules                           0.4.0
-pybase64                                 1.5.0
-pybind11                                 3.1.0
-pycountry                                26.2.16
-pycparser                                2.21
-pycryptodome                             3.23.0
-pydantic                                 2.14.2
-pydantic_core                            2.50.2
-pydantic-extra-types                     2.11.2
-pydantic-settings                        2.15.0
-Pygments                                 2.21.0
-PyJWT                                    2.15.1
-pyparsing                                3.0.8
-pyre-extensions                          0.0.30
-pyspy                                    0.1.1
-pytablewriter                            1.2.1
-pytest                                   7.2.0
-pytest-progress                          1.2.3
-pytest-xdist                             3.6.1
-python-dateutil                          2.8.2
-python-dotenv                            1.0.1
-python-json-logger                       4.2.0
-python-multipart                         0.0.20
-pytz                                     2024.1
-pytz-deprecation-shim                    0.1.0.post0
-PyYAML                                   6.0.3
-pyzmq                                    27.2.0
-quant_runtime                            0.10.0.dev3
-ray                                      2.31.0
-referencing                              0.34.0
-regex                                    2026.9.29
-remote-pdb                               2.1.0
-requests                                 2.34.2
-requests-oauthlib                        2.0.0
-responses                                0.18.0
-rich                                     15.0.0
-rich-toolkit                             0.20.5
-rignore                                  0.8.1
-rouge_score                              0.1.2
-rpds-py                                  2026.6.3
-rsa                                      4.9
-runai-model-streamer                     0.15.7
-sacrebleu                                2.6.0
-safetensors                              0.8.0
-scikit-image                             0.25.2
-scikit-learn                             1.3.2
-scipy                                    1.17.1
-sentencepiece                            0.1.99
-sentry-sdk                               2.71.0
-setproctitle                             1.3.8
-setuptools                               84.2.0
-sglang                                   0.5.18+asllm2.2.0.13
-sglang-kernel                            0.4.6.post1+v0.1.0.ppu2.2.0
-sglang-router                            0.3.2+v0.1.0.ppu2.2.0
-shellingham                              1.5.4
-six                                      1.16.0
-sniffio                                  1.3.1
-sortedcontainers                         2.4.0
-soundfile                                0.13.1
-soxr                                     1.0.0
-spdk                                     26.9
-sqlitedict                               2.1.0
-sse-starlette                            3.5.0
-stack-data                               0.6.3
-starlette                                1.7.0
-supervisor                               4.3.0
-sympy                                    1.14.0
-tabledata                                1.3.5
-tabulate                                 0.9.0
-tbb                                      2021.1.1
-tcolorpy                                 0.1.7
-tensorboard                              2.19.0
-tensorboard-data-server                  0.7.2
-tensorboardX                             2.6
-threadpoolctl                            3.1.0
-tifffile                                 2022.10.10
-tiktoken                                 0.14.0
-tilelang                                 0.1.11+v0.1.0.ppu2.2.0
-tlparse                                  0.3.20
-tokenizers                               0.23.1
-tokenspeed-mla                           0.1.2
-tokenspeed-triton                        3.8.10.post20260920
-tomli                                    2.0.1
-torch                                    2.13.0+v0.1.0.ppu2.2.0
-torch_c_dlpack_ext                       0.1.5
-torch-einops-utils                       0.1.7
-torch_memory_saver                       0.0.9+v0.1.0.ppu2.2.0
-torchao                                  0.17.0+v0.1.0.ppu2.2.0
-torchaudio                               2.11.0+v0.1.0.ppu2.2.0
-torchcodec                               0.15.0+v0.1.0.ppu2.2.0
-torchvision                              0.28.0+v0.1.0.ppu2.2.0
-tqdm                                     4.70.1
-tqdm-multiprocess                        0.0.11
-traitlets                                5.16.1
-transformer_engine                       2.8+v0.2.0.ppu2.2.0
-transformers                             5.16.1
-trimesh                                  4.0.0
-triton                                   3.7.0+v0.1.0.ppu2.2.0
-truststore                               0.10.4
-typepy                                   1.3.5
-typer                                    0.27.2
-typing_extensions                        4.16.0
-typing-inspect                           0.9.0
-typing-inspection                        0.4.4
-tzdata                                   2022.7
-tzlocal                                  4.2
-uritemplate                              3.0.1
-urllib3                                  2.8.0
-uvicorn                                  0.54.0
-uvloop                                   0.19.0
-vcnsmooncake                             0.3.9+g079d3841
-vllm                                     0.27.0+v0.1.0.ppu2.2.0.funasr3
-vllm-omni                                0.27.0rc2.dev2+g0feb3b054
-vllm-router                              0.1.15
-watchfiles                               0.21.0
-wcwidth                                  0.9.1
-websocket-client                         1.9.2
-websockets                               17.1
-Werkzeug                                 3.1.9
-wheel                                    0.45.1
-word2number                              1.1
-wrapt                                    2.5.0
-x-transformers                           2.23.3
-xatlas                                   0.0.11
-xformers                                 0.0.30+v0.2.0.ppu2.2.0
-xgrammar                                 0.2.1
-xxhash                                   3.2.0
-yarl                                     1.25.1
-yunchang                                 0.6.3.post1
-z3-solver                                4.15.0.0
-zipp                                     3.8.0
-zmq                                      0.0.0
-zstandard                                0.25.0
-root@localhost:/home/w30027501#
-(base) [root@localhost host_cpu_bench]# ./run.sh all-v2 --backend ppu --device 2 --cpu-range 64-95 --agent-range 64-79 --link-range 64-67 --iters 20 --outdir /home/s30027115/bench-ppu2
-all-v2 backend=ppu C=ppu py=ppu out=/home/s30027115/bench-ppu2
+root@localhost:/home/s30027115# ppu-smi
+Mon Dec  7 19:51:23 2026
++---------------------------------------------------------------------------------+
+| PPU-SMI 1.31          Driver Version: 2.2.1-rc0f8b  HGGC Version: 13.3          |
++---------------------------------+------------------------+----------------------+
+| PPU  Name        Persistence M. | Bus-Id                 | Volatile Uncorr. ECC |
+| Fan  Temp  Perf   Pwr:Usage/Cap | Memory-Usage           | PPU-Util  Compute M. |
+|                                 |                        |               MIG M. |
++=================================+========================+======================+
+| 0  ZW-M890P          N/A        | 00000000:E7:00.0       |                    0 |
+| N/A  34C   N/A      154W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+|                                 |                        |             Disabled |
++---------------------------------+------------------------+----------------------+
+| 1  ZW-M890P          N/A        | 00000000:E9:00.0       |                    0 |
+| N/A  40C   N/A      216W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+|                                 |                        |             Disabled |
++---------------------------------+------------------------+----------------------+
+| 2  ZW-M890P          N/A        | 00000000:A7:00.0       |                    0 |
+| N/A  47C   N/A      221W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+|                                 |                        |             Disabled |
++---------------------------------+------------------------+----------------------+
+| 3  ZW-M890P          N/A        | 00000000:A9:00.0       |                    0 |
+| N/A  36C   N/A      216W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+|                                 |                        |             Disabled |
++---------------------------------+------------------------+----------------------+
+| 4  ZW-M890P          N/A        | 00000000:65:00.0       |                    0 |
+| N/A  33C   N/A      155W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+|                                 |                        |             Disabled |
++---------------------------------+------------------------+----------------------+
+| 5  ZW-M890P          N/A        | 00000000:63:00.0       |                    0 |
+| N/A  36C   N/A      155W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+|                                 |                        |             Disabled |
++---------------------------------+------------------------+----------------------+
+| 6  ZW-M890P          N/A        | 00000000:25:00.0       |                    0 |
+| N/A  36C   N/A      153W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+|                                 |                        |             Disabled |
++---------------------------------+------------------------+----------------------+
+| 7  ZW-M890P          N/A        | 00000000:23:00.0       |                    0 |
+| N/A  33C   N/A      148W / 850W | 1MiB / 147456MiB       |   0%        Default  |
+|                                 |                        |             Disabled |
++---------------------------------+------------------------+----------------------+
+
++---------------------------------------------------------------------------------+
+| Processes:                                                                      |
+| PPU    GI   CI   PID      Type  Process name                         PPU Memory |
+|        ID   ID                                                       Usage      |
++=================================================================================+
+| No running processes found                                                      |
++---------------------------------------------------------------------------------+
+root@localhost:/home/s30027115# nproc
+256
+root@localhost:/home/s30027115# taskset -pc $$
+pid 2815379's current affinity list: 0-255
+root@localhost:/home/s30027115# python3 -V
+Python 3.12.3
+root@localhost:/home/s30027115# python3 -c "import torch; print(torch.__version__); print(torch.device('ppu'))"
+2.13.0
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+RuntimeError: Expected one of cpu, cuda, ipu, xpu, mkldnn, opengl, opencl, ideep, hip, ve, fpga, maia, xla, lazy, vulkan, mps, meta, hpu, mtia, privateuseone device type at start of device string: ppu
+root@localhost:/home/s30027115# echo $PPU_SDK
+/usr/local/PPU_SDK
+root@localhost:/home/s30027115# echo $LD_LIBRARY_PATH
+/usr/local/pccl/nccl_wrapper/lib:/usr/local/pccl/lib:/usr/local/PPU_SDK/ppu-smi/lib:/usr/local/PPU_SDK/CUDA_SDK/lib64:/usr/local/PPU_SDK/lib:/usr/local/lib/python3.12/site-packages/torch/lib:/usr/local/pccl/nccl_wrapper/lib:/usr/local/pccl/lib:/usr/local/PPU_SDK/CUDA_SDK/lib64:/usr/local/PPU_SDK/lib:
+root@localhost:/home/s30027115# ./run.sh deps
+bash: ./run.sh: No such file or directory
+root@localhost:/home/s30027115# cd cpu-skill-main/host_cpu_bench/
+root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# ./run.sh deps
+dependency status:
+  OK      python3
+  OK      numpy
+  OK      torch
+  OK      ffmpeg
+  MISSING zstd  -> install zstd
+  OK      gzip
+  OK      tar
+root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# ./run.sh all-v2 --backend ppu --device 2 --cpu-range 64-95 --agent-range 64-79 --link-range 64-67 --iters 20 --outdir /home/s30027115/bench-ppu-image
+all-v2 backend=ppu C=ppu py=ppu out=/home/s30027115/bench-ppu-image
 cpu_range=64-95 agent_range=64-79 link_range=64-67 iters=20 quick=0
 === [1] dataloader
-cmd: taskset -c 64 ./host-cpu-bench --scene dataloader --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu2/dataloader.json
+build env changed; clean rebuild
+src/hostinfo.c: In function ‘print_cpu_model’:
+src/hostinfo.c:32:13: warning: ‘__builtin___strncpy_chk’ output may be truncated copying 511 bytes from a string of length 511 [-Wstringop-truncation]
+   32 |             strncpy(seen[nseen], line, sizeof(seen[0]) - 1);
+      |             ^
+cmd: taskset -c 64 ./host-cpu-bench --scene dataloader --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu-image/dataloader.json
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-bind_cpu=64 pid=2795962
-idle_check cpu=64 busy_pct=1.00 threshold=5.00
+bind_cpu=64 pid=2830918
+idle_check cpu=64 busy_pct=0.00 threshold=5.00
 scene=dataloader step=2 kind=cpu backend=cpu cpu=64 n=8 c=64 h=128 w=128 iters=20 warmup=1
-result scene=dataloader kind=cpu backend=cpu skipped=0 seconds=0.023866 rate_mbs=13952.989 batches_s=6704.119 ipc=3.633 miss_rate=0.0000 mhz=3011.8 cpu_util=0.994 pmu=ok cycles=71466470 instructions=259650119 misses=0 refs=0 bytes_in=333000980 units=160 checksum=344545810615
+result scene=dataloader kind=cpu backend=cpu skipped=0 seconds=0.024066 rate_mbs=13837.156 batches_s=6648.464 ipc=3.629 miss_rate=0.0000 mhz=3012.5 cpu_util=0.994 pmu=ok cycles=72076578 instructions=261594087 misses=0 refs=0 bytes_in=333000980 units=160 checksum=344545810615
 score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /home/s30027115/bench-ppu2/dataloader.json
+wrote /home/s30027115/bench-ppu-image/dataloader.json
 === [1] dataloader OK
 === [2] preprocess
-cmd: taskset -c 64 ./host-cpu-bench --scene preprocess --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu2/preprocess.json
+cmd: taskset -c 64 ./host-cpu-bench --scene preprocess --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu-image/preprocess.json
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-bind_cpu=64 pid=2796157
+bind_cpu=64 pid=2830947
 idle_check cpu=64 busy_pct=0.00 threshold=5.00
 scene=preprocess step=4 kind=cpu backend=cpu cpu=64 n=8 c=64 h=128 w=128 iters=20 warmup=1
-result scene=preprocess kind=cpu backend=cpu skipped=0 seconds=0.340665 rate_mbs=1969.936 samples_s=469.669 ipc=2.390 miss_rate=0.0000 mhz=3015.1 cpu_util=0.995 pmu=ok cycles=1021825444 instructions=2442185153 misses=0 refs=0 bytes_in=671088640 units=160 checksum=471130
+result scene=preprocess kind=cpu backend=cpu skipped=0 seconds=0.338762 rate_mbs=1981.000 samples_s=472.307 ipc=2.114 miss_rate=0.0000 mhz=3019.6 cpu_util=0.993 pmu=ok cycles=1015523833 instructions=2146960923 misses=0 refs=0 bytes_in=671088640 units=160 checksum=471130
 score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /home/s30027115/bench-ppu2/preprocess.json
+wrote /home/s30027115/bench-ppu-image/preprocess.json
 === [2] preprocess OK
 === [3] tokenize
-cmd: taskset -c 64 ./host-cpu-bench --scene tokenize --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu2/tokenize.json
+cmd: taskset -c 64 ./host-cpu-bench --scene tokenize --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu-image/tokenize.json
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-bind_cpu=64 pid=2796218
-idle_check cpu=64 busy_pct=0.00 threshold=5.00
+bind_cpu=64 pid=2831028
+idle_check cpu=64 busy_pct=0.99 threshold=5.00
 scene=tokenize step=5 kind=cpu backend=cpu cpu=64 n=8 c=64 h=128 w=128 iters=20 warmup=1
-result scene=tokenize kind=cpu backend=cpu skipped=0 seconds=0.016760 rate_mbs=156.414 tokens_s=156414486.216 ipc=3.002 miss_rate=0.0000 mhz=3013.8 cpu_util=0.994 pmu=ok cycles=50193266 instructions=150681930 misses=0 refs=0 bytes_in=2621440 units=2621440 checksum=2649820
+result scene=tokenize kind=cpu backend=cpu skipped=0 seconds=0.014149 rate_mbs=185.272 tokens_s=185271540.156 ipc=3.681 miss_rate=0.0000 mhz=3008.6 cpu_util=0.995 pmu=ok cycles=42355059 instructions=155923836 misses=0 refs=0 bytes_in=2621440 units=2621440 checksum=2649820
 score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /home/s30027115/bench-ppu2/tokenize.json
+wrote /home/s30027115/bench-ppu-image/tokenize.json
 === [3] tokenize OK
 === [4] agent
-cmd: taskset -c 64-79 ./host-cpu-bench --scene agent --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu2/agent.json
+cmd: taskset -c 64-79 ./host-cpu-bench --scene agent --backend cpu --cpu 64 --iters 20 --out /home/s30027115/bench-ppu-image/agent.json
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-bind_cpu=64 pid=2796254
+bind_cpu=64 pid=2831223
 idle_check cpu=64 busy_pct=0.00 threshold=5.00
-bind_cpu=64-79 pid=2796254
+bind_cpu=64-79 pid=2831223
 scene=agent step=5 kind=mt backend=cpu cpu=64 n=16 c=64 h=128 w=128 iters=20 warmup=1
-result scene=agent kind=mt backend=cpu skipped=0 seconds=21.745190 rate_mbs=63204.541 tokens_s=941.817 ipc=2.979 miss_rate=0.0000 mhz=3016.4 cpu_util=15.837 pmu=ok cycles=1038772079752 instructions=3094244801723 misses=0 refs=0 bytes_in=1374394777600 units=20480 checksum=7960800
+result scene=agent kind=mt backend=cpu skipped=0 seconds=21.774009 rate_mbs=63120.889 tokens_s=940.571 ipc=2.977 miss_rate=0.0000 mhz=3017.5 cpu_util=15.819 pmu=ok cycles=1039396408384 instructions=3094466341149 misses=0 refs=0 bytes_in=1374394777600 units=20480 checksum=7960800
 score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /home/s30027115/bench-ppu2/agent.json
+wrote /home/s30027115/bench-ppu-image/agent.json
 === [4] agent OK
 === [5] h2d-sizes
-cmd: python link_sizes.py --scene h2d --sizes 1K,32K,512K,32M,512M --iters 0 --backend ppu --device 2 --cpu 0 --label  --out /home/s30027115/bench-ppu2/h2d-sizes.json --cpu-range 64-67
+cmd: python link_sizes.py --scene h2d --sizes 1K,32K,512K,32M,512M --iters 0 --backend ppu --device 2 --cpu 0 --label  --out /home/s30027115/bench-ppu-image/h2d-sizes.json --cpu-range 64-67
 link 1K: 1024 B, iters=2000
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=0.07 threshold=5.00
+idle_check cpu=-1 busy_pct=0.74 threshold=5.00
 device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
 scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=256 iters=2000 warmup=1
-result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.020373 rate_mbs=100.527 copies_s=98170.591 ipc=1.745 miss_rate=0.0000 mhz=3010.6 cpu_util=0.993 pmu=ok cycles=60876169 instructions=106200111 misses=0 refs=0 bytes_in=2048000 units=2000 checksum=2249008
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.019143 rate_mbs=106.982 copies_s=104474.535 ipc=1.705 miss_rate=0.0000 mhz=3013.9 cpu_util=0.991 pmu=ok cycles=57175117 instructions=97493247 misses=0 refs=0 bytes_in=2048000 units=2000 checksum=2249008
 scene_meta scene=h2d method=- host_mem=pinned
 score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-id9kflud/one.json
+wrote /tmp/hcb-link-cwrg19ei/one.json
 link 32K: 32768 B, iters=2000
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=1.48 threshold=5.00
+idle_check cpu=-1 busy_pct=1.42 threshold=5.00
 device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
 scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8192 iters=2000 warmup=1
-result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.022882 rate_mbs=2864.070 copies_s=87404.481 ipc=1.798 miss_rate=0.0000 mhz=3011.2 cpu_util=0.992 pmu=ok cycles=68377486 instructions=122918086 misses=0 refs=0 bytes_in=65536000 units=2000 checksum=2249008
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.021572 rate_mbs=3038.008 copies_s=92712.651 ipc=1.778 miss_rate=0.0000 mhz=3013.9 cpu_util=0.992 pmu=ok cycles=64468152 instructions=114599137 misses=0 refs=0 bytes_in=65536000 units=2000 checksum=2249008
 scene_meta scene=h2d method=- host_mem=pinned
 score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-oxby079k/one.json
+wrote /tmp/hcb-link-mcfb9kgs/one.json
 link 512K: 524288 B, iters=500
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=1.15 threshold=5.00
+idle_check cpu=-1 busy_pct=1.83 threshold=5.00
 device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
 scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=131072 iters=500 warmup=1
-result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.015386 rate_mbs=17037.783 copies_s=32496.993 ipc=2.258 miss_rate=0.0000 mhz=3010.4 cpu_util=0.991 pmu=ok cycles=45898868 instructions=103660988 misses=0 refs=0 bytes_in=262144000 units=500 checksum=187036
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.015027 rate_mbs=17444.405 copies_s=33272.562 ipc=2.025 miss_rate=0.0000 mhz=3009.8 cpu_util=0.991 pmu=ok cycles=44831903 instructions=90800164 misses=0 refs=0 bytes_in=262144000 units=500 checksum=187036
 scene_meta scene=h2d method=- host_mem=pinned
 score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-ovanmnzx/one.json
+wrote /tmp/hcb-link-05meys_f/one.json
 link 32M: 33554432 B, iters=50
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=0.28 threshold=5.00
+idle_check cpu=-1 busy_pct=0.51 threshold=5.00
 device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
 scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8388608 iters=50 warmup=1
-result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.083346 rate_mbs=20129.556 copies_s=599.908 ipc=2.367 miss_rate=0.0000 mhz=3014.6 cpu_util=0.993 pmu=ok cycles=249516148 instructions=590628462 misses=0 refs=0 bytes_in=1677721600 units=50 checksum=2450
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.083654 rate_mbs=20055.528 copies_s=597.701 ipc=2.211 miss_rate=0.0000 mhz=3011.6 cpu_util=0.994 pmu=ok cycles=250446265 instructions=553625613 misses=0 refs=0 bytes_in=1677721600 units=50 checksum=2450
 scene_meta scene=h2d method=- host_mem=pinned
 score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-zhqm8l93/one.json
+wrote /tmp/hcb-link-6o7k6iug/one.json
 link 512M: 536870912 B, iters=10
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=0.28 threshold=5.00
+idle_check cpu=-1 busy_pct=0.76 threshold=5.00
 device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
 scene=h2d step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=134217728 iters=10 warmup=1
-result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.587808 rate_mbs=9133.437 copies_s=17.012 ipc=2.443 miss_rate=0.0000 mhz=3017.5 cpu_util=0.991 pmu=ok cycles=1758182622 instructions=4295360182 misses=0 refs=0 bytes_in=5368709120 units=10 checksum=90
+result scene=h2d kind=copy backend=ppu skipped=0 seconds=0.589880 rate_mbs=9101.360 copies_s=16.953 ipc=2.358 miss_rate=0.0000 mhz=3014.8 cpu_util=0.992 pmu=ok cycles=1764501064 instructions=4160628985 misses=0 refs=0 bytes_in=5368709120 units=10 checksum=90
 scene_meta scene=h2d method=- host_mem=pinned
 score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-npjnq3o6/one.json
-wrote /home/s30027115/bench-ppu2/h2d-sizes.json (5 sizes)
+wrote /tmp/hcb-link-b_imfyft/one.json
+wrote /home/s30027115/bench-ppu-image/h2d-sizes.json (5 sizes)
 === [5] h2d-sizes OK
 === [6] d2h-sizes
-cmd: python link_sizes.py --scene d2h --sizes 1K,32K,512K,32M,512M --iters 0 --backend ppu --device 2 --cpu 0 --label  --out /home/s30027115/bench-ppu2/d2h-sizes.json --cpu-range 64-67
+cmd: python link_sizes.py --scene d2h --sizes 1K,32K,512K,32M,512M --iters 0 --backend ppu --device 2 --cpu 0 --label  --out /home/s30027115/bench-ppu-image/d2h-sizes.json --cpu-range 64-67
 link 1K: 1024 B, iters=2000
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=0.05 threshold=5.00
+idle_check cpu=-1 busy_pct=0.98 threshold=5.00
 device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
 scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=256 iters=2000 warmup=1
-result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.020514 rate_mbs=99.833 copies_s=97493.277 ipc=1.693 miss_rate=0.0000 mhz=3012.2 cpu_util=0.992 pmu=ok cycles=61276902 instructions=103726527 misses=0 refs=0 bytes_in=2048000 units=2000 checksum=2477000
+result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.019452 rate_mbs=105.285 copies_s=102817.244 ipc=1.727 miss_rate=0.0000 mhz=3010.9 cpu_util=0.992 pmu=ok cycles=58103342 instructions=100337857 misses=0 refs=0 bytes_in=2048000 units=2000 checksum=2477000
 scene_meta scene=d2h method=- host_mem=pinned
 score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-57a96m5m/one.json
+wrote /tmp/hcb-link-4ro10oqr/one.json
 link 32K: 32768 B, iters=2000
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=1.26 threshold=5.00
+idle_check cpu=-1 busy_pct=1.58 threshold=5.00
 device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
 scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8192 iters=2000 warmup=1
-result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.022250 rate_mbs=2945.385 copies_s=89886.020 ipc=1.764 miss_rate=0.0000 mhz=3013.6 cpu_util=0.992 pmu=ok cycles=66488928 instructions=117287849 misses=0 refs=0 bytes_in=65536000 units=2000 checksum=2477000
+result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.021143 rate_mbs=3099.627 copies_s=94593.123 ipc=1.758 miss_rate=0.0000 mhz=3013.1 cpu_util=0.992 pmu=ok cycles=63185093 instructions=111089032 misses=0 refs=0 bytes_in=65536000 units=2000 checksum=2477000
 scene_meta scene=d2h method=- host_mem=pinned
 score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-vaag_ayt/one.json
+wrote /tmp/hcb-link-khpiqxrc/one.json
 link 512K: 524288 B, iters=500
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=1.25 threshold=5.00
+idle_check cpu=-1 busy_pct=0.50 threshold=5.00
 device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
 scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=131072 iters=500 warmup=1
-result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.014213 rate_mbs=18443.375 copies_s=35177.945 ipc=2.150 miss_rate=0.0000 mhz=3006.7 cpu_util=0.992 pmu=ok cycles=42391529 instructions=91120655 misses=0 refs=0 bytes_in=262144000 units=500 checksum=244250
+result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.013989 rate_mbs=18739.706 copies_s=35743.153 ipc=2.013 miss_rate=0.0000 mhz=3009.2 cpu_util=0.991 pmu=ok cycles=41716210 instructions=83967011 misses=0 refs=0 bytes_in=262144000 units=500 checksum=244250
 scene_meta scene=d2h method=- host_mem=pinned
 score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-dir_cmjm/one.json
+wrote /tmp/hcb-link-8zb9btjk/one.json
 link 32M: 33554432 B, iters=50
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=0.28 threshold=5.00
+idle_check cpu=-1 busy_pct=0.48 threshold=5.00
 device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
 scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=8388608 iters=50 warmup=1
-result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.085807 rate_mbs=19552.167 copies_s=582.700 ipc=2.377 miss_rate=0.0000 mhz=3013.2 cpu_util=0.994 pmu=ok cycles=256892178 instructions=610674911 misses=0 refs=0 bytes_in=1677721600 units=50 checksum=13175
+result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.086071 rate_mbs=19492.373 copies_s=580.918 ipc=2.195 miss_rate=0.0000 mhz=3013.0 cpu_util=0.994 pmu=ok cycles=257678094 instructions=565574758 misses=0 refs=0 bytes_in=1677721600 units=50 checksum=13175
 scene_meta scene=d2h method=- host_mem=pinned
 score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-gudzbwd9/one.json
+wrote /tmp/hcb-link-q1_bd869/one.json
 link 512M: 536870912 B, iters=10
 host=localhost.localdomain sysname=Linux machine=x86_64 release=5.10.134-010.ali5000.al8.x86_64
 model name      : Hygon C86-4G (OPN:7490)
-idle_check cpu=-1 busy_pct=0.09 threshold=5.00
+idle_check cpu=-1 busy_pct=0.58 threshold=5.00
 device_check backend=ppu id=2 ppu dev2 util=0% mem=1/147456MB procs=0 idle
 scene=d2h step=3 kind=copy backend=ppu cpu=-1 n=1 c=1 h=1 w=134217728 iters=10 warmup=1
-result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.600290 rate_mbs=8943.525 copies_s=16.659 ipc=2.395 miss_rate=0.0000 mhz=3016.2 cpu_util=0.992 pmu=ok cycles=1795655924 instructions=4301351320 misses=0 refs=0 bytes_in=5368709120 units=10 checksum=2435
+result scene=d2h kind=copy backend=ppu skipped=0 seconds=0.602375 rate_mbs=8912.569 copies_s=16.601 ipc=2.321 miss_rate=0.0000 mhz=3014.9 cpu_util=0.992 pmu=ok cycles=1801910412 instructions=4182904994 misses=0 refs=0 bytes_in=5368709120 units=10 checksum=2435
 scene_meta scene=d2h method=- host_mem=pinned
 score: compare rate_mbs (and seconds) across machines; ipc/miss_rate/mhz/cpu_util are explain-only
-wrote /tmp/hcb-link-16_udkf6/one.json
-wrote /home/s30027115/bench-ppu2/d2h-sizes.json (5 sizes)
+wrote /tmp/hcb-link-ubef4akd/one.json
+wrote /home/s30027115/bench-ppu-image/d2h-sizes.json (5 sizes)
 === [6] d2h-sizes OK
 === [7] numpy
-cmd: python compute_bench.py --scene numpy-compute --iters 3 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu2/numpy.json --codec base64 --size 64M --ops matmul,add,mul,exp,tanh,sum --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] numpy 2.5.5 ops=['matmul', 'add', 'mul', 'exp', 'tanh', 'sum'] iters=3 cpus=32
-[compute] wrote /home/s30027115/bench-ppu2/numpy.json
+cmd: python compute_bench.py --scene numpy-compute --iters 3 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu-image/numpy.json --codec base64 --size 64M --ops matmul,add,mul,exp,tanh,sum --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
+[compute] numpy 2.3.5 ops=['matmul', 'add', 'mul', 'exp', 'tanh', 'sum'] iters=3 cpus=32
+[compute] wrote /home/s30027115/bench-ppu-image/numpy.json
 === [7] numpy OK
 === [8] codec-base64
-cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu2/codec-base64.json --codec base64 --size 128M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu2/codec-base64.json
+cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu-image/codec-base64.json --codec base64 --size 128M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
+[compute] wrote /home/s30027115/bench-ppu-image/codec-base64.json
 === [8] codec-base64 OK
 === [9] codec-gzip
-cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu2/codec-gzip.json --codec gzip --size 128M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu2/codec-gzip.json
+cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu-image/codec-gzip.json --codec gzip --size 128M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
+[compute] wrote /home/s30027115/bench-ppu-image/codec-gzip.json
 === [9] codec-gzip OK
 === [10] codec-zstd
-cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu2/codec-zstd.json --codec zstd --size 128M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu2/codec-zstd.json
-=== [10] codec-zstd OK
+cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu-image/codec-zstd.json --codec zstd --size 128M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
+Traceback (most recent call last):
+  File "/home/s30027115/cpu-skill-main/host_cpu_bench/compute_bench.py", line 1032, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/s30027115/cpu-skill-main/host_cpu_bench/compute_bench.py", line 1015, in main
+    data = codec_scene(args, cpus)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/s30027115/cpu-skill-main/host_cpu_bench/compute_bench.py", line 492, in codec_scene
+    codec_archive(args, cpus, data)
+  File "/home/s30027115/cpu-skill-main/host_cpu_bench/compute_bench.py", line 402, in codec_archive
+    subprocess.run(["zstd", "-q", f"-T{threads}", "-o", str(arc), str(src)], check=True)
+  File "/usr/local/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/local/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'zstd'
+=== [10] codec-zstd FAILED
 === [11] codec-targz
-cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu2/codec-targz.json --codec tar.gz --size 128M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu2/codec-targz.json
+cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu-image/codec-targz.json --codec tar.gz --size 128M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
+[compute] wrote /home/s30027115/bench-ppu-image/codec-targz.json
 === [11] codec-targz OK
 === [12] codec-video
-cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu2/codec-video.json --codec video --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu2/codec-video.json
+cmd: python compute_bench.py --scene codec --iters 1 --cpu-range 64-95 --label  --backend cpu --dtype float32 --out /home/s30027115/bench-ppu-image/codec-video.json --codec video --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
+[compute] wrote /home/s30027115/bench-ppu-image/codec-video.json
 === [12] codec-video OK
 === [13] torch-ops
-cmd: python compute_bench.py --scene torch-ops --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu2/torch-ops.json --codec base64 --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu2/torch-ops.json
+cmd: python compute_bench.py --scene torch-ops --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu-image/torch-ops.json --codec base64 --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
+[compute] wrote /home/s30027115/bench-ppu-image/torch-ops.json
 === [13] torch-ops OK
 === [14] graph-transformer
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu2/graph-transformer.json --codec base64 --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu2/graph-transformer.json
+cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu-image/graph-transformer.json --codec base64 --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
+[compute] wrote /home/s30027115/bench-ppu-image/graph-transformer.json
 === [14] graph-transformer OK
 === [15] graph-cnn
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu2/graph-cnn.json --codec base64 --size 64M --graph-block cnn --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu2/graph-cnn.json
+cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu-image/graph-cnn.json --codec base64 --size 64M --graph-block cnn --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
+[compute] wrote /home/s30027115/bench-ppu-image/graph-cnn.json
 === [15] graph-cnn OK
 === [16] graph-mlp
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu2/graph-mlp.json --codec base64 --size 64M --graph-block mlp --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu2/graph-mlp.json
+cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu-image/graph-mlp.json --codec base64 --size 64M --graph-block mlp --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
+[compute] wrote /home/s30027115/bench-ppu-image/graph-mlp.json
 === [16] graph-mlp OK
 === [17] graph-attention
-cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu2/graph-attention.json --codec base64 --size 64M --graph-block attention --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu2/graph-attention.json
+cmd: python compute_bench.py --scene graph-layers --iters 3 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu-image/graph-attention.json --codec base64 --size 64M --graph-block attention --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
+[compute] wrote /home/s30027115/bench-ppu-image/graph-attention.json
 === [17] graph-attention OK
 === [18] pinned
-cmd: python compute_bench.py --scene pinned --iters 20 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu2/pinned.json --codec base64 --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu2/pinned.json
+cmd: python compute_bench.py --scene pinned --iters 20 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu-image/pinned.json --codec base64 --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
+[compute] wrote /home/s30027115/bench-ppu-image/pinned.json
 === [18] pinned OK
 === [19] pinned-pageable
-cmd: python compute_bench.py --scene pinned --iters 20 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu2/pinned-pageable.json --codec base64 --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pageable --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu2/pinned-pageable.json
+cmd: python compute_bench.py --scene pinned --iters 20 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu-image/pinned-pageable.json --codec base64 --size 64M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pageable --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
+[compute] wrote /home/s30027115/bench-ppu-image/pinned-pageable.json
 === [19] pinned-pageable OK
 === [20] pipeline
-cmd: python compute_bench.py --scene pipeline --iters 20 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu2/pipeline-add.json --codec base64 --size 32M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote /home/s30027115/bench-ppu2/pipeline-add.json
+cmd: python compute_bench.py --scene pipeline --iters 20 --cpu-range 64-95 --label  --backend ppu --dtype float32 --out /home/s30027115/bench-ppu-image/pipeline-add.json --codec base64 --size 32M --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
+[compute] wrote /home/s30027115/bench-ppu-image/pipeline-add.json
 === [20] pipeline OK
-=== all-v2 done: 20 scene commands OK, 0 FAILED, 8 skipped runs; output=/home/s30027115/bench-ppu2
-(base) [root@localhost host_cpu_bench]#
+=== all-v2 done: 19 scene commands OK, 1 FAILED, 8 skipped runs; output=/home/s30027115/bench-ppu-image
+root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# python3 -c "import torch; print(torch.__version__)"
+un2.13.0
+mroot@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# python3 -c "import torch; print(torch.__version__)"
+2.13.0
+root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# uname -a
+Linux localhost.localdomain 5.10.134-010.ali5000.al8.x86_64 #1 SMP Fri Jun 28 19:51:27 CST 2024 x86_64 x86_64 x86_64 GNU/Linux
+root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# lscpu -e=CPU,CORE,SOCKET,NODE,ONLINE
+CPU CORE SOCKET NODE ONLINE
+  0    0      0    0    yes
+  1    1      0    0    yes
+  2    2      0    0    yes
+  3    3      0    0    yes
+  4    4      0    0    yes
+  5    5      0    0    yes
+  6    6      0    0    yes
+  7    7      0    0    yes
+  8    8      0    0    yes
+  9    9      0    0    yes
+ 10   10      0    0    yes
+ 11   11      0    0    yes
+ 12   12      0    0    yes
+ 13   13      0    0    yes
+ 14   14      0    0    yes
+ 15   15      0    0    yes
+ 16   16      0    1    yes
+ 17   17      0    1    yes
+ 18   18      0    1    yes
+ 19   19      0    1    yes
+ 20   20      0    1    yes
+ 21   21      0    1    yes
+ 22   22      0    1    yes
+ 23   23      0    1    yes
+ 24   24      0    1    yes
+ 25   25      0    1    yes
+ 26   26      0    1    yes
+ 27   27      0    1    yes
+ 28   28      0    1    yes
+ 29   29      0    1    yes
+ 30   30      0    1    yes
+ 31   31      0    1    yes
+ 32   32      0    2    yes
+ 33   33      0    2    yes
+ 34   34      0    2    yes
+ 35   35      0    2    yes
+ 36   36      0    2    yes
+ 37   37      0    2    yes
+ 38   38      0    2    yes
+ 39   39      0    2    yes
+ 40   40      0    2    yes
+ 41   41      0    2    yes
+ 42   42      0    2    yes
+ 43   43      0    2    yes
+ 44   44      0    2    yes
+ 45   45      0    2    yes
+ 46   46      0    2    yes
+ 47   47      0    2    yes
+ 48   48      0    3    yes
+ 49   49      0    3    yes
+ 50   50      0    3    yes
+ 51   51      0    3    yes
+ 52   52      0    3    yes
+ 53   53      0    3    yes
+ 54   54      0    3    yes
+ 55   55      0    3    yes
+ 56   56      0    3    yes
+ 57   57      0    3    yes
+ 58   58      0    3    yes
+ 59   59      0    3    yes
+ 60   60      0    3    yes
+ 61   61      0    3    yes
+ 62   62      0    3    yes
+ 63   63      0    3    yes
+ 64   64      1    4    yes
+ 65   65      1    4    yes
+ 66   66      1    4    yes
+ 67   67      1    4    yes
+ 68   68      1    4    yes
+ 69   69      1    4    yes
+ 70   70      1    4    yes
+ 71   71      1    4    yes
+ 72   72      1    4    yes
+ 73   73      1    4    yes
+ 74   74      1    4    yes
+ 75   75      1    4    yes
+ 76   76      1    4    yes
+ 77   77      1    4    yes
+ 78   78      1    4    yes
+ 79   79      1    4    yes
+ 80   80      1    5    yes
+ 81   81      1    5    yes
+ 82   82      1    5    yes
+ 83   83      1    5    yes
+ 84   84      1    5    yes
+ 85   85      1    5    yes
+ 86   86      1    5    yes
+ 87   87      1    5    yes
+ 88   88      1    5    yes
+ 89   89      1    5    yes
+ 90   90      1    5    yes
+ 91   91      1    5    yes
+ 92   92      1    5    yes
+ 93   93      1    5    yes
+ 94   94      1    5    yes
+ 95   95      1    5    yes
+ 96   96      1    6    yes
+ 97   97      1    6    yes
+ 98   98      1    6    yes
+ 99   99      1    6    yes
+100  100      1    6    yes
+101  101      1    6    yes
+102  102      1    6    yes
+103  103      1    6    yes
+104  104      1    6    yes
+105  105      1    6    yes
+106  106      1    6    yes
+107  107      1    6    yes
+108  108      1    6    yes
+109  109      1    6    yes
+110  110      1    6    yes
+111  111      1    6    yes
+112  112      1    7    yes
+113  113      1    7    yes
+114  114      1    7    yes
+115  115      1    7    yes
+116  116      1    7    yes
+117  117      1    7    yes
+118  118      1    7    yes
+119  119      1    7    yes
+120  120      1    7    yes
+121  121      1    7    yes
+122  122      1    7    yes
+123  123      1    7    yes
+124  124      1    7    yes
+125  125      1    7    yes
+126  126      1    7    yes
+127  127      1    7    yes
+128    0      0    0    yes
+129    1      0    0    yes
+130    2      0    0    yes
+131    3      0    0    yes
+132    4      0    0    yes
+133    5      0    0    yes
+134    6      0    0    yes
+135    7      0    0    yes
+136    8      0    0    yes
+137    9      0    0    yes
+138   10      0    0    yes
+139   11      0    0    yes
+140   12      0    0    yes
+141   13      0    0    yes
+142   14      0    0    yes
+143   15      0    0    yes
+144   16      0    1    yes
+145   17      0    1    yes
+146   18      0    1    yes
+147   19      0    1    yes
+148   20      0    1    yes
+149   21      0    1    yes
+150   22      0    1    yes
+151   23      0    1    yes
+152   24      0    1    yes
+153   25      0    1    yes
+154   26      0    1    yes
+155   27      0    1    yes
+156   28      0    1    yes
+157   29      0    1    yes
+158   30      0    1    yes
+159   31      0    1    yes
+160   32      0    2    yes
+161   33      0    2    yes
+162   34      0    2    yes
+163   35      0    2    yes
+164   36      0    2    yes
+165   37      0    2    yes
+166   38      0    2    yes
+167   39      0    2    yes
+168   40      0    2    yes
+169   41      0    2    yes
+170   42      0    2    yes
+171   43      0    2    yes
+172   44      0    2    yes
+173   45      0    2    yes
+174   46      0    2    yes
+175   47      0    2    yes
+176   48      0    3    yes
+177   49      0    3    yes
+178   50      0    3    yes
+179   51      0    3    yes
+180   52      0    3    yes
+181   53      0    3    yes
+182   54      0    3    yes
+183   55      0    3    yes
+184   56      0    3    yes
+185   57      0    3    yes
+186   58      0    3    yes
+187   59      0    3    yes
+188   60      0    3    yes
+189   61      0    3    yes
+190   62      0    3    yes
+191   63      0    3    yes
+192   64      1    4    yes
+193   65      1    4    yes
+194   66      1    4    yes
+195   67      1    4    yes
+196   68      1    4    yes
+197   69      1    4    yes
+198   70      1    4    yes
+199   71      1    4    yes
+200   72      1    4    yes
+201   73      1    4    yes
+202   74      1    4    yes
+203   75      1    4    yes
+204   76      1    4    yes
+205   77      1    4    yes
+206   78      1    4    yes
+207   79      1    4    yes
+208   80      1    5    yes
+209   81      1    5    yes
+210   82      1    5    yes
+211   83      1    5    yes
+212   84      1    5    yes
+213   85      1    5    yes
+214   86      1    5    yes
+215   87      1    5    yes
+216   88      1    5    yes
+217   89      1    5    yes
+218   90      1    5    yes
+219   91      1    5    yes
+220   92      1    5    yes
+221   93      1    5    yes
+222   94      1    5    yes
+223   95      1    5    yes
+224   96      1    6    yes
+225   97      1    6    yes
+226   98      1    6    yes
+227   99      1    6    yes
+228  100      1    6    yes
+229  101      1    6    yes
+230  102      1    6    yes
+231  103      1    6    yes
+232  104      1    6    yes
+233  105      1    6    yes
+234  106      1    6    yes
+235  107      1    6    yes
+236  108      1    6    yes
+237  109      1    6    yes
+238  110      1    6    yes
+239  111      1    6    yes
+240  112      1    7    yes
+241  113      1    7    yes
+242  114      1    7    yes
+243  115      1    7    yes
+244  116      1    7    yes
+245  117      1    7    yes
+246  118      1    7    yes
+247  119      1    7    yes
+248  120      1    7    yes
+249  121      1    7    yes
+250  122      1    7    yes
+251  123      1    7    yes
+252  124      1    7    yes
+253  125      1    7    yes
+254  126      1    7    yes
+255  127      1    7    yes
+root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench#
