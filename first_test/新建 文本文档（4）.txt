@@ -1,109 +1,136 @@
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# python3 - <<'PY'
-import torch
+这次找到关键了：
 
-print("torch", torch.__version__)
-print("cuda", torch.version.cuda)
-print("cuda available", torch.cuda.is_available())
+PPU 的 torch 2.13 是通过 CUDA 兼容层暴露的，不是 ppu，也不是 privateuseone。
 
-try:
-    print("privateuse1 name:", torch._C._get_privateuse1_backend_name())
-except Exception as e:
-    print("privateuse1 name error:", e)
+你的 probe 显示：
 
-for name in ["cpu", "cuda", "privateuseone", "ppu"]:
-    try:
-        print(name, "->", torch.device(name))
-    except Exception as e:
-        print(name, "ERR", e)
+代码块
 
-print("ppu symbols:", [x for x in dir(torch) if "ppu" in x.lower()])
 
-try:
-    torch.utils.rename_privateuse1_backend("ppu")
-    print("renamed ->", torch.device("ppu"))
-    x = torch.randn(4, device="ppu")
-    print("tensor:", x.device, x)
-except Exception as e:
-    print("rename/ppu tensor ERR:", e)
-PY
 torch 2.13.0
 cuda 13.0
-cuda available True
+torch.cuda.is_available() = True
 privateuse1 name: privateuseone
-cpu -> cpu
-cuda -> cuda
-privateuseone -> privateuseone
-ppu ERR Expected one of cpu, cuda, ipu, xpu, mkldnn, opengl, opencl, ideep, hip, ve, fpga, maia, xla, lazy, vulkan, mps, meta, hpu, mtia, privateuseone device type at start of device string: ppu
-ppu symbols: []
-renamed -> ppu
-rename/ppu tensor ERR: No module named 'torch.ppu'
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# cd /home/s30027115/cpu-skill-main/host_cpu_bench
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# chmod 777 run.sh
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# ./run.sh run --scene torch-ops --backend privateuseone \
-  --ops add,matmul --iters 1 \
-  --out ppu-torch-smoke.json
-cmd: python compute_bench.py --scene torch-ops --iters 1 --cpu-range 0-0 --label  --backend privateuseone --dtype float32 --out ppu-torch-smoke.json --codec base64 --size 64M --ops add,matmul --graph-block transformer --sizes 1K,32K,512K,32M,512M --mode both --op add --host-mem pinned --video-size 1280x720 --video-seconds 2 --batch-size 1 --seq-len 512 --dim 1024 --heads 8
-[compute] wrote ppu-torch-smoke.json
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# python
+torch.device("ppu") 失败
+torch.utils.rename_privateuse1_backend("ppu") 后 tensor 失败：No module named 'torch.ppu'
+torch.cuda.CUDAGraph 存在
+所以：
+
+不要 rename 成 ppu；
+不要用 --backend privateuseone；
+PPU torch 场景应该用 --backend cuda；
+因为 torch.cuda.CUDAGraph 存在，graph-layers 的 PPU 路径也可以用 CUDA graph 跑。
+我已经在代码里加了自动映射：
+
+代码块
 
 
+--backend ppu 且 hasattr(torch, "ppu") == False
+且 torch.cuda.is_available() == True
+→ 自动用 cuda
+提交：
+
+代码块
+
+
+1b03408 Map PPU torch backend to CUDA compatibility layer
+一、更新代码
+bash
+
+
+cd /home/s30027115/cpu-skill-main
+git pull --ff-only
+git log -1 --oneline
+应该看到：
+
+代码块
+
+
+1b03408 Map PPU torch backend to CUDA compatibility layer
+二、先确认张量能建
+bash
+
+
+python3 - <<'PY'
 import torch
-torch.utils.rename_privateuse1_backend("ppu")
-x = torch.randn(4, device="ppu")
-Python 3.12.3 (main, Oct 17 2026, 18:05:32) [GCC 13.3.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import torch
+print(torch.__version__)
+print(torch.cuda.is_available())
+print(torch.cuda.device_count())
+print(torch.cuda.get_device_name(0))
+x = torch.randn(4, device="cuda")
+print(x.device, x)
+PY
+如果这里能打印出 cuda:0 和 tensor，PPU torch 就通了。
 
->>> torch.utils.rename_privateuse1_backend("ppu")
->>> x = torch.randn(4, device="ppu")
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-ModuleNotFoundError: No module named 'torch.ppu'
->>>
-bash: import: command not found
-bash: syntax error near unexpected token `"ppu"'
-bash: syntax error near unexpected token `('
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# python
-Python 3.12.3 (main, Oct 17 2026, 18:05:32) [GCC 13.3.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> torch.npu.NPUGraph
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-NameError: name 'torch' is not defined
->>> torch.cuda.CUDAGraph
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-NameError: name 'torch' is not defined
->>> print([x for x in dir(torch.ppu) if "graph" in x.lower()])
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-NameError: name 'torch' is not defined
->>> print([x for x in dir(torch) if "graph" in x.lower()])
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-NameError: name 'torch' is not defined
->>> print([x for x in dir(torch.cuda) if "graph" in x.lower()])
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-NameError: name 'torch' is not defined
->>> import torch
->>> torch.npu.NPUGraph
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "/usr/local/lib/python3.12/site-packages/torch/__init__.py", line 2963, in __getattr__
-    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
-AttributeError: module 'torch' has no attribute 'npu'
->>> torch.cuda.CUDAGraph
-<class 'torch.cuda.graphs.CUDAGraph'>
->>> print([x for x in dir(torch.ppu) if "graph" in x.lower()])
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "/usr/local/lib/python3.12/site-packages/torch/__init__.py", line 2963, in __getattr__
-    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
-AttributeError: module 'torch' has no attribute 'ppu'
->>> print([x for x in dir(torch) if "graph" in x.lower()])
-['Graph', 'GraphExecutorState', 'profiler_allow_cudagraph_cupti_lazy_reinit_cuda12']
->>> print([x for x in dir(torch.cuda) if "graph" in x.lower()])
-['CUDAGraph', 'graph', 'graph_pool_handle', 'graphs', 'make_graphed_callables']
->>>
-root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench#
+三、跑 torch smoke
+bash
+
+
+cd /home/s30027115/cpu-skill-main/host_cpu_bench
+
+./run.sh run --scene torch-ops --backend ppu --device 2 \
+  --ops add,matmul --iters 1 \
+  --out /home/s30027115/ppu-torch-smoke.json
+现在代码会把 ppu 自动映射到 cuda，并使用 cuda:2。
+
+然后：
+
+bash
+
+
+./run.sh run --scene pinned --backend ppu --device 2 \
+  --sizes 1K,1M --mode copy \
+  --out /home/s30027115/ppu-pinned-smoke.json
+
+./run.sh run --scene pipeline --backend ppu --device 2 \
+  --op add --size 32M \
+  --out /home/s30027115/ppu-pipeline-smoke.json
+四、graph-layers 也可以试了
+之前 PPU graph 没实现，是因为以为它走 torch.ppu。现在确认它走 torch.cuda，所以现有 CUDA graph 分支应该能用：
+
+bash
+
+
+./run.sh run --scene graph-layers --backend ppu --device 2 \
+  --graph-block mlp --iters 3 \
+  --out /home/s30027115/ppu-graph-mlp.json
+如果成功，再跑：
+
+bash
+
+
+for blk in transformer cnn mlp attention; do
+  ./run.sh run --scene graph-layers --backend ppu --device 2 \
+    --graph-block "$blk" --iters 3 \
+    --out "/home/s30027115/ppu-graph-$blk.json"
+done
+五、all-v2
+bash
+
+
+./run.sh all-v2 --backend ppu --device 2 \
+  --cpu-range 64-95 --agent-range 64-79 \
+  --link-range 64-67 --iters 20 \
+  --outdir /home/s30027115/bench-ppu-image2
+注意：all-v2 的 --device 2 目前主要作用于 C 的 h2d/d2h；Python torch 部分默认还是 PPU0。
+要强制 torch 用 2 号卡，可以：
+
+bash
+
+
+CUDA_VISIBLE_DEVICES=2 ./run.sh all-v2 --backend ppu ...
+或者先按上面单独跑 torch smoke 确认 2 号卡可用。
+
+六、zstd
+zstd 仍然缺，但代码 dd6b726 已经改成 skip，不会再让 all-v2 FAILED。
+不装也可以；要补齐就按之前给的源码编译方式装到 /home/s30027115/bin。
+
+七、预期结果
+修好后：
+
+torch-ops 34 条 run 全部有数据；
+pinned / pinned-pageable 各 20 条；
+pipeline 有分阶段耗时；
+graph-layers 4 个 block 走 CUDA graph；
+all-v2 只剩 codec-zstd 一个 skip（如果还不装 zstd）。
+先跑张量 smoke 和 torch-ops，把输出发我；如果 torch.cuda 张量能建但 top20 某个算子报错，我再按算子补兼容。
