@@ -1,714 +1,314 @@
-{
-  "schema": "host_cpu_bench/compare/v1",
-  "rule": "points = 100 * rate / best_rate_in_this_compare; single-core score = geometric mean of kind=cpu scenes with cpu_util>=0.2; multi-core score = geometric mean of kind=mt scenes with cpu_util>=1.0; scenes with different method/host_mem/build.native, or a deterministic checksum mismatch, get points=null; IPC/miss/mhz are explain-only",
-  "glossary": [
-    {
-      "name": "rate_mbs",
-      "role": "score",
-      "meaning": "完成速率：bytes_in / 墙钟秒数，单位 MB/s（1e6 字节）。",
-      "how": "同场景、同 shape、同 iters 下越大越好；compare 的 points 主要按它计算。",
-      "not": "不是 DRAM 峰值带宽，也不是 PCIe 带宽；不同场景的 bytes_in 含义不同。"
-    },
-    {
-      "name": "seconds",
-      "role": "score",
-      "meaning": "场景函数完成固定 iters 的墙钟时间，包含场景内部 setup、同步和等待。",
-      "how": "同工作量下越小越好；和 rate_mbs 互为倒数关系。",
-      "not": "不要把不同 iters/shape 的 seconds 直接比较。"
-    },
-    {
-      "name": "points",
-      "role": "score",
-      "meaning": "本轮对比里的相对分 = 100 × 本机 rate / 本轮该场景最高 rate。",
-      "how": "100 = 本轮该场景最快；CPU 总分 = kind=cpu 且 cpu_util>=0.2 的几何平均；MT 总分 = kind=mt 且 cpu_util>=1.0 的几何平均。",
-      "not": "换一组对比对象分数会变；device/codec/numpy/torch/graph 不汇总成 CPU/MT 总分。"
-    },
-    {
-      "name": "bytes_in",
-      "role": "score",
-      "meaning": "计时窗口内声明的输入字节数（所有 iters 合计）。",
-      "how": "rate_mbs = bytes_in / 1e6 / seconds；两边必须同工作量。",
-      "not": "不同场景口径不同：h2d/d2h 是真实拷贝，preprocess 只算输入，agent 是名义权重读取。"
-    },
-    {
-      "name": "units_s / unit_name",
-      "role": "score",
-      "meaning": "业务单位速率：batches/s、samples/s、tokens/s、copies/s、ops/s、graphs/s、launches/s。",
-      "how": "和 rate_mbs 同源；看吞吐时更直观。",
-      "not": "不要把 tokens/s、samples/s、graphs/s 混成一个数。"
-    },
-    {
-      "name": "cpu_util",
-      "role": "gate",
-      "meaning": "进程 CPU 时间 / 墙钟。接近 1 表示一个核在干活；>1 表示多线程。",
-      "how": "kind=cpu 要求 >=0.2 才进单核分；kind=mt 要求 >=1.0 才进多核分。",
-      "not": "高占用只说明没在睡，不说明算得快；拷贝场景低占用是等 DMA，不是 CPU 弱。"
-    },
-    {
-      "name": "ipc",
-      "role": "explain",
-      "meaning": "instructions / cycles，每个时钟周期完成多少条指令。",
-      "how": "同场景、相近 ISA 下更高通常表示 stall 更少；跨 x86/ARM 只作解释，不进总分。",
-      "not": "没有全局标准值；访存型负载 IPC 通常更低。"
-    },
-    {
-      "name": "miss_rate",
-      "role": "explain",
-      "meaning": "cache-misses / cache-references。",
-      "how": "同场景下更高说明更多访问落到外层缓存或 DRAM。",
-      "not": "不同 CPU 缓存容量不同，不能跨机当绝对标准；PPU 上全 0 通常表示 PMU 未映射，不是没有 miss。"
-    },
-    {
-      "name": "mhz",
-      "role": "explain",
-      "meaning": "实测频率 = cycles / CPU 时间 / 1e6，不是规格书主频。",
-      "how": "成绩差且明显低于对方时，先检查降频、governor、绑核。",
-      "not": "不要用规格 GHz 乘 IPC 当分数。"
-    },
-    {
-      "name": "idle_check.busy_pct",
-      "role": "gate",
-      "meaning": "压测前 1 秒内绑定核上非 idle 时间占比。",
-      "how": "默认阈值 5%；超过只告警，--fail-if-busy 才会退出 3。",
-      "not": "空闲机 2–4% 也常见；1% 阈值过严。"
-    },
-    {
-      "name": "pmu",
-      "role": "explain",
-      "meaning": "硬件计数是否采到：ok / multiplexed / unavailable。",
-      "how": "unavailable 时仍可按 rate_mbs 打分，只是没有 IPC/miss/mhz。",
-      "not": "multiplexed 表示计数器分时，IPC 精度下降。"
-    },
-    {
-      "name": "kind",
-      "role": "gate",
-      "meaning": "场景类别：spec / cpu / mt / compute / codec / torch / graph / copy / operator。",
-      "how": "kind=cpu 进单核总分；kind=mt 进多核总分；其余按场景单独对比。",
-      "not": "不要把所有 kind 合成一个总分；codec/numpy/torch/graph 不能和 CPU 分混算。"
-    },
-    {
-      "name": "step",
-      "role": "gate",
-      "meaning": "场景所在阶段：1 SPEC、2 dataloader、3 h2d/d2h、4 preprocess/pipeline、5 tokenize/agent、6 numpy/codec。",
-      "how": "和 kind 一起看覆盖范围。",
-      "not": "不要按 step 把不同 kind 合成一个总分。"
-    },
-    {
-      "name": "spec_score",
-      "role": "score",
-      "meaning": "SPEC CPU 2017 套件分（如 SPECspeed2017_int_base）。",
-      "how": "同 suite、同 size 下越大越好；kind=spec 单独对比，不进 CPU 总分。",
-      "not": "train 不是 SPEC 官方发表分；正式发表用 ref。"
-    },
-    {
-      "name": "checksum",
-      "role": "gate",
-      "meaning": "防止编译器把循环优化掉的校验和。",
-      "how": "C 整数场景两边必须一致；Python 随机输入/浮点场景 checksum 通常不同，不能当硬门槛。",
-      "not": "不是正确性测试；codec/numpy/torch/graph/pinned 的 checksum 随机，compare 判 null 不代表性能不可比。"
-    },
-    {
-      "name": "method",
-      "role": "gate",
-      "meaning": "旧 launch/operator 实际下发的内容：add（真 Add）或 copy（D2D 拷贝替代）。",
-      "how": "两边 method 相同才可打分；旧场景已从 CLI 移除，仍可能出现在历史 JSON。",
-      "not": "copy 和 add 不是同一量纲。"
-    },
-    {
-      "name": "host_mem",
-      "role": "gate",
-      "meaning": "H2D/D2H/operator/pinned 使用的主机内存：pinned 或 pageable。",
-      "how": "两边必须同为 pinned 或同为 pageable。",
-      "not": "pinned 申请失败退回 pageable 时，bandwidth 不能当 pinned 对比。"
-    },
-    {
-      "name": "build.native",
-      "role": "gate",
-      "meaning": "二进制是否用 -march=native 编译。",
-      "how": "kind=cpu/mt 对比时两边必须同开或同关。",
-      "not": "一边 native、一边默认 -O3 时，比的是不同 ISA 代码。"
-    },
-    {
-      "name": "device_check",
-      "role": "gate",
-      "meaning": "设备场景开跑前的空闲卡检查：backend、device_id、util/进程/显存。",
-      "how": "h2d/d2h/pinned/pipeline 等设备场景需要空闲卡；失败退出 4。",
-      "not": "显存够用不等于空闲；忙卡上的拷贝/下发会偏。"
-    },
-    {
-      "name": "variant / op_name / size_bytes",
-      "role": "gate",
-      "meaning": "同一场景内的细分：codec 变体、op 名称、h2d/d2h/pinned 数据量、torch shape。",
-      "how": "compare 会把不同 variant/op/size 分开配对；不要跨 size 或跨 op 比。",
-      "not": "1K 和 512M、matmul 和 softmax 不能合并成一个平均分。"
-    },
-    {
-      "name": "host_dispatch_us",
-      "role": "explain",
-      "meaning": "torch 单次算子调用从 host 进入 fn() 到 API 返回的时间。",
-      "how": "包含 Python/torch dispatcher、参数检查、allocator/stream、后端 launch API；不含设备执行完成和 sync。",
-      "not": "不是 kernel 时间；异步后端返回时 kernel 可能还没执行。"
-    },
-    {
-      "name": "device_span_us",
-      "role": "explain",
-      "meaning": "torch 用 CUDA/NPU Event 测的单次设备事件跨度。",
-      "how": "比 host_dispatch_us 更接近设备执行；可能包含流上的 host 下发间隙。",
-      "not": "不是绝对纯 kernel 时间；要更纯用 torch.profiler。"
-    },
-    {
-      "name": "sync_us",
-      "role": "explain",
-      "meaning": "torch 单次算子调用后 synchronize() 的等待时间。",
-      "how": "小算子上 sync 往往占主导，说明瓶颈在调度/同步，不是 kernel。",
-      "not": "不要把 sync_us 当设备执行时间。"
-    },
-    {
-      "name": "e2e_us",
-      "role": "explain",
-      "meaning": "torch 单次 host_dispatch_us + sync_us。",
-      "how": "看单算子端到端延迟；和 device_span_us 对比可判断 host/同步占比。",
-      "not": "不含 H2D/D2H；完整往返看 pipeline。"
-    },
-    {
-      "name": "host_dispatch_total_us / sync_total_us / e2e_total_us",
-      "role": "explain",
-      "meaning": "torch N 次循环的总下发、总同步等待、总墙钟。",
-      "how": "host_dispatch_total_us/iters 是比单次采样更稳的每算子下发成本。",
-      "not": "不同 iters 不能直接比总量。"
-    },
-    {
-      "name": "stages",
-      "role": "explain",
-      "meaning": "pipeline 的 h2d / kernel / d2h 分阶段微秒数。",
-      "how": "用来看完整往返中哪一段占比最大。",
-      "not": "每段仍是 host 调用 + sync 的组合，不是纯 kernel/纯拷贝时间。"
-    },
-    {
-      "name": "graph_mode",
-      "role": "explain",
-      "meaning": "graph-layers 实际使用的模式：npu-graph / cuda-graph / eager-fallback。",
-      "how": "只有 npu-graph/cuda-graph 才能当图模式结果；eager-fallback 只能当 eager 参考。",
-      "not": "空图或 fallback 不能当 graph 成绩。"
-    },
-    {
-      "name": "mode / direction",
-      "role": "explain",
-      "meaning": "pinned 场景的动作：alloc / free / copy；copy 再分 h2d / d2h。",
-      "how": "同一 mode/direction/size 才能对比。",
-      "not": "不要把 alloc 和 copy、h2d 和 d2h 混在一起。"
-    },
-    {
-      "name": "host_info",
-      "role": "explain",
-      "meaning": "CPU 型号、sockets/cores/threads、NUMA、L3、内存、DIMM 速率、governor、OS。",
-      "how": "compare 会打印差异；硬件不同不直接改分，但解释速率差异时必须看。",
-      "not": "host_info 是主机信息，不是设备 HBM 带宽。"
-    }
-  ],
-  "totals": [
-    {
-      "label": "195.121.9.25",
-      "host": "195.121.9.25",
-      "machine": "aarch64",
-      "path": "/home/s30027115/bench-arm-cmp/agent.json",
-      "cpu_points": null,
-      "scenes_in_score": 0,
-      "mt_points": null,
-      "mt_scenes_in_score": 0,
-      "idle_check": {
-        "cpu": 368,
-        "window_s": 1.0,
-        "busy_pct": 1.0,
-        "threshold_pct": 5.0,
-        "warn": false
-      },
-      "device_check": null,
-      "spec_check": null,
-      "build": {
-        "native": false,
-        "cc": "gcc 12.3.1 (openEuler 12.3.1-111.oe2403sp3)"
-      },
-      "host_info": {
-        "collected_at": "2026-12-08T03:18:52+00:00",
-        "cpu": {
-          "model": "Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz",
-          "vendor": "HiSilicon",
-          "architecture": "aarch64",
-          "sockets": 2,
-          "cores_per_socket": 96,
-          "threads_per_core": 2,
-          "logical_cpus": 384,
-          "numa_nodes": 4,
-          "max_mhz": 2300.0,
-          "min_mhz": 1200.0,
-          "cache_kb": {
-            "l1d": 12288,
-            "l1i": 24576,
-            "l2": 196608,
-            "l3": 559104
-          },
-          "isa_flags": "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm ssbs sb dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng ecv afp rpres wfxt rprfm hbc ls64 ls64_v"
-        },
-        "cpu_clock": {
-          "governor": "performance",
-          "cur_mhz_avg": 2298.5
-        },
-        "memory": {
-          "total_kb": 2371240304,
-          "available_kb": 2324172648,
-          "swap_total_kb": 0,
-          "hugepages_total": 0,
-          "hugepages_free": 0,
-          "anon_hugepages_kb": 24576,
-          "transparent_hugepage": "always [madvise] never",
-          "dimms": {
-            "source": "dmidecode -t 17",
-            "dimm_count": 24,
-            "total_gb": 2304.0,
-            "types": [
-              "DDR5"
-            ],
-            "speeds_mts": [
-              5600
-            ],
-            "configured_speeds_mts": [
-              5600
-            ],
-            "channel_labels": [],
-            "dimms": [
-              {
-                "locator": "DIMM000",
-                "bank": "SOCKET 0 CHANNEL 0 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM010",
-                "bank": "SOCKET 0 CHANNEL 1 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM020",
-                "bank": "SOCKET 0 CHANNEL 2 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM030",
-                "bank": "SOCKET 0 CHANNEL 3 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM040",
-                "bank": "SOCKET 0 CHANNEL 4 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM050",
-                "bank": "SOCKET 0 CHANNEL 5 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM060",
-                "bank": "SOCKET 0 CHANNEL 6 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM070",
-                "bank": "SOCKET 0 CHANNEL 7 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM080",
-                "bank": "SOCKET 0 CHANNEL 8 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM090",
-                "bank": "SOCKET 0 CHANNEL 9 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM0A0",
-                "bank": "SOCKET 0 CHANNEL A DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM0B0",
-                "bank": "SOCKET 0 CHANNEL B DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM100",
-                "bank": "SOCKET 1 CHANNEL 0 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM110",
-                "bank": "SOCKET 1 CHANNEL 1 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM120",
-                "bank": "SOCKET 1 CHANNEL 2 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM130",
-                "bank": "SOCKET 1 CHANNEL 3 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM140",
-                "bank": "SOCKET 1 CHANNEL 4 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM150",
-                "bank": "SOCKET 1 CHANNEL 5 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM160",
-                "bank": "SOCKET 1 CHANNEL 6 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM170",
-                "bank": "SOCKET 1 CHANNEL 7 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM180",
-                "bank": "SOCKET 1 CHANNEL 8 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM190",
-                "bank": "SOCKET 1 CHANNEL 9 DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM1A0",
-                "bank": "SOCKET 1 CHANNEL A DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              },
-              {
-                "locator": "DIMM1B0",
-                "bank": "SOCKET 1 CHANNEL B DIMM 0",
-                "size_gb": 96.0,
-                "type": "DDR5",
-                "speed_mts": 5600,
-                "configured_mts": 5600,
-                "manufacturer": "HIPPSTOR",
-                "part": "HPCGM4MGBRB808N",
-                "rank": "2"
-              }
-            ]
+        {
+          "label": "localhost.localdomain",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.014665,
+          "rate_mbs": 17876.077,
+          "units_s": 34095.911,
+          "method": null,
+          "host_mem": "pinned",
+          "checksum": 244250,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": "d2h",
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 2.055,
+            "miss_rate": 0.0,
+            "mhz": 3010.1,
+            "cpu_util": 0.99,
+            "pmu": "ok"
           }
-        },
-        "numa": [
-          {
-            "node": 0,
-            "cpulist": "0-95",
-            "mem_total_kb": 588724092,
-            "distance": "10 15 20 20"
-          },
-          {
-            "node": 1,
-            "cpulist": "96-191",
-            "mem_total_kb": 594528344,
-            "distance": "15 10 20 20"
-          },
-          {
-            "node": 2,
-            "cpulist": "192-287",
-            "mem_total_kb": 594528344,
-            "distance": "20 20 10 15"
-          },
-          {
-            "node": 3,
-            "cpulist": "288-383",
-            "mem_total_kb": 593459524,
-            "distance": "20 20 15 10"
-          }
-        ],
-        "os": {
-          "sysname": "Linux",
-          "release": "6.6.0-145.3.38.169.oe2403sp3.aarch64",
-          "version": "#1 SMP Mon Nov  9 19:19:21 CST 2026",
-          "machine": "aarch64",
-          "distro": "openEuler 24.03 (LTS-SP3)",
-          "glibc": "ldd (GNU libc) 2.38",
-          "gcc": "gcc (GCC) 12.3.1 (openEuler 12.3.1-111.oe2403sp3)"
         }
-      }
+      ],
+      "comments": [
+        "不可直接对比：缺少场景: 195.121.9.25, localhost.localdomain"
+      ]
     },
     {
-      "label": "localhost.localdomain",
-      "host": "localhost.localdomain",
-      "machine": "x86_64",
-      "path": "/home/s30027115/bench-ppu-cmp/agent.json",
-      "cpu_points": null,
-      "scenes_in_score": 0,
-      "mt_points": null,
-      "mt_scenes_in_score": 0,
-      "idle_check": {
-        "cpu": 240,
-        "window_s": 1.0,
-        "busy_pct": 0.0,
-        "threshold_pct": 5.0,
-        "warn": false
-      },
-      "device_check": null,
-      "spec_check": null,
-      "build": {
-        "native": false,
-        "cc": "gcc 13.3.0"
-      },
-      "host_info": {
-        "collected_at": "2026-12-08T03:53:51+00:00",
-        "cpu": {
-          "model": "Hygon C86-4G (OPN:7490)",
-          "vendor": "HygonGenuine",
-          "architecture": "x86_64",
-          "sockets": 2,
-          "cores_per_socket": 64,
-          "threads_per_core": 2,
-          "logical_cpus": 256,
-          "numa_nodes": 8,
-          "max_mhz": null,
-          "min_mhz": null,
-          "cache_kb": {
-            "l1d": 4096,
-            "l1i": 4096,
-            "l2": 65536,
-            "l3": 524288
-          },
-          "isa_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc cpuid extd_apicid amd_dcm aperfmperf pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb hw_pstate ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 rdseed adx smap clflushopt sha_ni xsaveopt xsavec xgetbv1 xsaves clzero irperf xsaveerptr arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif umip overflow_recov succor smca sm3 sm4"
-        },
-        "cpu_clock": {
-          "governor": "",
-          "cur_mhz_avg": null
-        },
-        "memory": {
-          "total_kb": 1580367132,
-          "available_kb": 1520085676,
-          "swap_total_kb": 0,
-          "hugepages_total": 0,
-          "hugepages_free": 0,
-          "anon_hugepages_kb": 13017088,
-          "transparent_hugepage": "[always] madvise never",
-          "dimms": {
-            "source": "dmidecode not installed",
-            "dimms": []
-          }
-        },
-        "numa": [
-          {
-            "node": 0,
-            "cpulist": "0-15,128-143",
-            "mem_total_kb": 196791460,
-            "distance": "10 15 15 15 25 27 27 27"
-          },
-          {
-            "node": 1,
-            "cpulist": "16-31,144-159",
-            "mem_total_kb": 197654024,
-            "distance": "15 10 15 15 27 25 27 27"
-          },
-          {
-            "node": 2,
-            "cpulist": "32-47,160-175",
-            "mem_total_kb": 197654024,
-            "distance": "15 15 10 15 27 27 25 27"
-          },
-          {
-            "node": 3,
-            "cpulist": "48-63,176-191",
-            "mem_total_kb": 197654024,
-            "distance": "15 15 15 10 27 27 27 25"
-          },
-          {
-            "node": 4,
-            "cpulist": "64-79,192-207",
-            "mem_total_kb": 197654032,
-            "distance": "25 27 27 27 10 15 15 15"
-          },
-          {
-            "node": 5,
-            "cpulist": "80-95,208-223",
-            "mem_total_kb": 197654024,
-            "distance": "27 25 27 27 15 10 15 15"
-          },
-          {
-            "node": 6,
-            "cpulist": "96-111,224-239",
-            "mem_total_kb": 197654024,
-            "distance": "27 27 25 27 15 15 10 15"
-          },
-          {
-            "node": 7,
-            "cpulist": "112-127,240-255",
-            "mem_total_kb": 197651520,
-            "distance": "27 27 27 25 15 15 15 10"
-          }
-        ],
-        "os": {
-          "sysname": "Linux",
-          "release": "5.10.134-010.ali5000.al8.x86_64",
-          "version": "#1 SMP Fri Jun 28 19:51:27 CST 2024",
-          "machine": "x86_64",
-          "distro": "Ubuntu 24.04.2 LTS",
-          "glibc": "ldd (Ubuntu GLIBC 2.39-0ubuntu8.9) 2.39",
-          "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
-        }
-      }
-    }
-  ],
-  "scenes": [
-    {
-      "scene": "agent",
-      "kind": "mt",
+      "scene": "d2h",
+      "kind": "copy",
       "work": {
-        "n": 16,
+        "n": 1,
+        "c": 1,
+        "h": 1,
+        "w": 8388608,
+        "iters": 50,
+        "spec_suite": "",
+        "spec_size": "",
+        "variant": "32M",
+        "op_name": "",
+        "size_bytes": 33554432,
+        "codec": "",
+        "backend": "ascend+ppu"
+      },
+      "best_rate_mbs": 24760.313,
+      "methods": [],
+      "host_mems": [
+        "pinned"
+      ],
+      "comparable": false,
+      "incompat": [
+        "缺少场景: 195.121.9.25, localhost.localdomain"
+      ],
+      "present_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "missing_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "cpus": [
+        {
+          "label": "195.121.9.25",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.067758,
+          "rate_mbs": 24760.313,
+          "units_s": 737.915,
+          "method": null,
+          "host_mem": "pinned",
+          "checksum": 13175,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": "d2h",
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 2.541,
+            "miss_rate": 0.0166,
+            "mhz": 2226.6,
+            "cpu_util": 0.137,
+            "pmu": "ok"
+          },
+          "note": "cpu_util < 0.2; not a CPU-compute score"
+        },
+        {
+          "label": "localhost.localdomain",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.095263,
+          "rate_mbs": 17611.527,
+          "units_s": 524.864,
+          "method": null,
+          "host_mem": "pinned",
+          "checksum": 13175,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": "d2h",
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 2.0,
+            "miss_rate": 0.0,
+            "mhz": 3012.3,
+            "cpu_util": 0.994,
+            "pmu": "ok"
+          }
+        }
+      ],
+      "comments": [
+        "不可直接对比：缺少场景: 195.121.9.25, localhost.localdomain"
+      ]
+    },
+    {
+      "scene": "d2h",
+      "kind": "copy",
+      "work": {
+        "n": 1,
+        "c": 1,
+        "h": 1,
+        "w": 134217728,
+        "iters": 10,
+        "spec_suite": "",
+        "spec_size": "",
+        "variant": "512M",
+        "op_name": "",
+        "size_bytes": 536870912,
+        "codec": "",
+        "backend": "ascend+ppu"
+      },
+      "best_rate_mbs": 22565.255,
+      "methods": [],
+      "host_mems": [
+        "pinned"
+      ],
+      "comparable": false,
+      "incompat": [
+        "缺少场景: 195.121.9.25, localhost.localdomain"
+      ],
+      "present_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "missing_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "cpus": [
+        {
+          "label": "195.121.9.25",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.237919,
+          "rate_mbs": 22565.255,
+          "units_s": 42.031,
+          "method": null,
+          "host_mem": "pinned",
+          "checksum": 2435,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": "d2h",
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 3.159,
+            "miss_rate": 0.0096,
+            "mhz": 2293.6,
+            "cpu_util": 0.478,
+            "pmu": "ok"
+          }
+        },
+        {
+          "label": "localhost.localdomain",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.830049,
+          "rate_mbs": 6467.939,
+          "units_s": 12.047,
+          "method": null,
+          "host_mem": "pinned",
+          "checksum": 2435,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": "d2h",
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 1.69,
+            "miss_rate": 0.0,
+            "mhz": 3019.9,
+            "cpu_util": 0.99,
+            "pmu": "ok"
+          }
+        }
+      ],
+      "comments": [
+        "不可直接对比：缺少场景: 195.121.9.25, localhost.localdomain"
+      ]
+    },
+    {
+      "scene": "dataloader",
+      "kind": "cpu",
+      "work": {
+        "n": 8,
         "c": 64,
         "h": 128,
         "w": 128,
@@ -721,7 +321,7 @@
         "codec": "",
         "backend": "cpu"
       },
-      "best_rate_mbs": 63139.299,
+      "best_rate_mbs": 28513.73,
       "methods": [],
       "host_mems": [],
       "comparable": false,
@@ -742,12 +342,12 @@
           "missing": false,
           "skipped": false,
           "skip_reason": null,
-          "seconds": 56.812934,
-          "rate_mbs": 60478.956,
-          "units_s": 901.203,
+          "seconds": 0.029197,
+          "rate_mbs": 28513.73,
+          "units_s": 13700.25,
           "method": null,
           "host_mem": null,
-          "checksum": 20682000,
+          "checksum": 856619378270,
           "spec_score": null,
           "spec_metric": null,
           "spec_reportable": false,
@@ -774,10 +374,10 @@
           "points": null,
           "incomparable": true,
           "explain": {
-            "ipc": 3.294,
-            "miss_rate": 0.0589,
-            "mhz": 2304.5,
-            "cpu_util": 15.942,
+            "ipc": 4.181,
+            "miss_rate": 0.0168,
+            "mhz": 2302.0,
+            "cpu_util": 0.998,
             "pmu": "ok"
           }
         },
@@ -786,12 +386,12 @@
           "missing": false,
           "skipped": false,
           "skip_reason": null,
-          "seconds": 54.419149,
-          "rate_mbs": 63139.299,
-          "units_s": 940.845,
+          "seconds": 0.029378,
+          "rate_mbs": 28337.14,
+          "units_s": 13615.403,
           "method": null,
           "host_mem": null,
-          "checksum": 20682000,
+          "checksum": 856619378270,
           "spec_score": null,
           "spec_metric": null,
           "spec_reportable": false,
@@ -818,10 +418,10 @@
           "points": null,
           "incomparable": true,
           "explain": {
-            "ipc": 2.975,
+            "ipc": 3.861,
             "miss_rate": 0.0,
-            "mhz": 3017.3,
-            "cpu_util": 15.839,
+            "mhz": 3006.9,
+            "cpu_util": 0.996,
             "pmu": "ok"
           }
         }
@@ -831,8 +431,8 @@
       ]
     },
     {
-      "scene": "codec",
-      "kind": "codec",
+      "scene": "graph-layers",
+      "kind": "graph",
       "work": {
         "n": 1,
         "c": 0,
@@ -841,13 +441,13 @@
         "iters": 1,
         "spec_suite": "",
         "spec_size": "",
-        "variant": "base64-encode",
+        "variant": "attention",
         "op_name": "",
-        "size_bytes": 134217728,
-        "codec": "base64",
-        "backend": "cpu"
+        "size_bytes": 0,
+        "codec": "",
+        "backend": "cuda+npu"
       },
-      "best_rate_mbs": 448.52273582046695,
+      "best_rate_mbs": 3784.3655575175076,
       "methods": [],
       "host_mems": [],
       "comparable": false,
@@ -868,12 +468,12 @@
           "missing": false,
           "skipped": false,
           "skip_reason": null,
-          "seconds": 0.34961810894310474,
-          "rate_mbs": 383.89810071835257,
-          "units_s": 383898100.7183526,
+          "seconds": 0.0017195979598909616,
+          "rate_mbs": 1744.5938352882365,
+          "units_s": 1744.5938352882365,
           "method": null,
           "host_mem": null,
-          "checksum": 7641,
+          "checksum": -856282714,
           "spec_score": null,
           "spec_metric": null,
           "spec_reportable": false,
@@ -888,7 +488,7 @@
           "sync_total_us": null,
           "e2e_total_us": null,
           "stages": null,
-          "graph_mode": null,
+          "graph_mode": "npu-graph",
           "mode": null,
           "direction": null,
           "runcpu_seconds": null,
@@ -903,7 +503,7 @@
             "ipc": 0.0,
             "miss_rate": 0.0,
             "mhz": 0.0,
-            "cpu_util": 2.907,
+            "cpu_util": 0.519,
             "pmu": "unavailable"
           }
         },
@@ -912,12 +512,12 @@
           "missing": false,
           "skipped": false,
           "skip_reason": null,
-          "seconds": 0.299243978690356,
-          "rate_mbs": 448.52273582046695,
-          "units_s": 448522735.820467,
+          "seconds": 0.000792735256254673,
+          "rate_mbs": 3784.3655575175076,
+          "units_s": 3784.3655575175076,
           "method": null,
           "host_mem": null,
-          "checksum": 7445,
+          "checksum": -1320589843,
           "spec_score": null,
           "spec_metric": null,
           "spec_reportable": false,
@@ -932,7 +532,7 @@
           "sync_total_us": null,
           "e2e_total_us": null,
           "stages": null,
-          "graph_mode": null,
+          "graph_mode": "cuda-graph",
           "mode": null,
           "direction": null,
           "runcpu_seconds": null,
@@ -947,7 +547,7 @@
             "ipc": 0.0,
             "miss_rate": 0.0,
             "mhz": 0.0,
-            "cpu_util": 2.662,
+            "cpu_util": 1.039,
             "pmu": "unavailable"
           }
         }
@@ -957,8 +557,8 @@
       ]
     },
     {
-      "scene": "codec",
-      "kind": "codec",
+      "scene": "graph-layers",
+      "kind": "graph",
       "work": {
         "n": 1,
         "c": 0,
@@ -967,13 +567,13 @@
         "iters": 1,
         "spec_suite": "",
         "spec_size": "",
-        "variant": "base64-decode",
+        "variant": "cnn",
         "op_name": "",
-        "size_bytes": 134217728,
-        "codec": "base64",
-        "backend": "cpu"
+        "size_bytes": 0,
+        "codec": "",
+        "backend": "cuda+npu"
       },
-      "best_rate_mbs": 685.363156184133,
+      "best_rate_mbs": 3854.8281568246384,
       "methods": [],
       "host_mems": [],
       "comparable": false,
@@ -994,12 +594,12 @@
           "missing": false,
           "skipped": false,
           "skip_reason": null,
-          "seconds": 0.4532455960288644,
-          "rate_mbs": 394.8344420065879,
-          "units_s": 296125829.29863155,
+          "seconds": 0.0017348480178043246,
+          "rate_mbs": 1729.2581074605541,
+          "units_s": 1729.2581074605541,
           "method": null,
           "host_mem": null,
-          "checksum": 7641,
+          "checksum": 38665134,
           "spec_score": null,
           "spec_metric": null,
           "spec_reportable": false,
@@ -1014,7 +614,7 @@
           "sync_total_us": null,
           "e2e_total_us": null,
           "stages": null,
-          "graph_mode": null,
+          "graph_mode": "npu-graph",
           "mode": null,
           "direction": null,
           "runcpu_seconds": null,
@@ -1029,7 +629,7 @@
             "ipc": 0.0,
             "miss_rate": 0.0,
             "mhz": 0.0,
-            "cpu_util": 3.056,
+            "cpu_util": 0.521,
             "pmu": "unavailable"
           }
         },
@@ -1038,12 +638,12 @@
           "missing": false,
           "skipped": false,
           "skip_reason": null,
-          "seconds": 0.26111262384802103,
-          "rate_mbs": 685.363156184133,
-          "units_s": 514022363.3083347,
+          "seconds": 0.0007782448083162308,
+          "rate_mbs": 3854.8281568246384,
+          "units_s": 3854.8281568246384,
           "method": null,
           "host_mem": null,
-          "checksum": 7445,
+          "checksum": 2107148,
           "spec_score": null,
           "spec_metric": null,
           "spec_reportable": false,
@@ -1058,7 +658,7 @@
           "sync_total_us": null,
           "e2e_total_us": null,
           "stages": null,
-          "graph_mode": null,
+          "graph_mode": "cuda-graph",
           "mode": null,
           "direction": null,
           "runcpu_seconds": null,
@@ -1073,7 +673,7 @@
             "ipc": 0.0,
             "miss_rate": 0.0,
             "mhz": 0.0,
-            "cpu_util": 3.328,
+            "cpu_util": 1.04,
             "pmu": "unavailable"
           }
         }
@@ -1083,8 +683,8 @@
       ]
     },
     {
-      "scene": "codec",
-      "kind": "codec",
+      "scene": "graph-layers",
+      "kind": "graph",
       "work": {
         "n": 1,
         "c": 0,
@@ -1093,13 +693,13 @@
         "iters": 1,
         "spec_suite": "",
         "spec_size": "",
-        "variant": "gzip-decode",
+        "variant": "mlp",
         "op_name": "",
-        "size_bytes": 134217728,
-        "codec": "gzip",
-        "backend": "cpu"
+        "size_bytes": 0,
+        "codec": "",
+        "backend": "cuda+npu"
       },
-      "best_rate_mbs": 332.31853017980006,
+      "best_rate_mbs": 3914.582130897818,
       "methods": [],
       "host_mems": [],
       "comparable": false,
@@ -1120,12 +720,1160 @@
           "missing": false,
           "skipped": false,
           "skip_reason": null,
-          "seconds": 0.40394661389291286,
-          "rate_mbs": 332.31853017980006,
-          "units_s": 332266005.9123095,
+          "seconds": 0.001806349027901888,
+          "rate_mbs": 1660.8085999218893,
+          "units_s": 1660.8085999218893,
           "method": null,
           "host_mem": null,
-          "checksum": 7906,
+          "checksum": 2978214355,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": "npu-graph",
+          "mode": null,
+          "direction": null,
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 0.0,
+            "miss_rate": 0.0,
+            "mhz": 0.0,
+            "cpu_util": 0.527,
+            "pmu": "unavailable"
+          }
+        },
+        {
+          "label": "localhost.localdomain",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.000766365323215723,
+          "rate_mbs": 3914.582130897818,
+          "units_s": 3914.582130897818,
+          "method": null,
+          "host_mem": null,
+          "checksum": 2610915283,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": "cuda-graph",
+          "mode": null,
+          "direction": null,
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 0.0,
+            "miss_rate": 0.0,
+            "mhz": 0.0,
+            "cpu_util": 1.037,
+            "pmu": "unavailable"
+          }
+        }
+      ],
+      "comments": [
+        "不可直接对比：缺少场景: 195.121.9.25, localhost.localdomain"
+      ]
+    },
+    {
+      "scene": "graph-layers",
+      "kind": "graph",
+      "work": {
+        "n": 1,
+        "c": 0,
+        "h": 0,
+        "w": 0,
+        "iters": 1,
+        "spec_suite": "",
+        "spec_size": "",
+        "variant": "transformer",
+        "op_name": "",
+        "size_bytes": 0,
+        "codec": "",
+        "backend": "cuda+npu"
+      },
+      "best_rate_mbs": 2054.9394498748848,
+      "methods": [],
+      "host_mems": [],
+      "comparable": false,
+      "incompat": [
+        "缺少场景: 195.121.9.25, localhost.localdomain"
+      ],
+      "present_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "missing_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "cpus": [
+        {
+          "label": "195.121.9.25",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.0021538600558415055,
+          "rate_mbs": 1392.848152721747,
+          "units_s": 1392.848152721747,
+          "method": null,
+          "host_mem": null,
+          "checksum": 4756910500000,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": "npu-graph",
+          "mode": null,
+          "direction": null,
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 0.0,
+            "miss_rate": 0.0,
+            "mhz": 0.0,
+            "cpu_util": 0.467,
+            "pmu": "unavailable"
+          }
+        },
+        {
+          "label": "localhost.localdomain",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.0014598970301449299,
+          "rate_mbs": 2054.9394498748848,
+          "units_s": 2054.9394498748848,
+          "method": null,
+          "host_mem": null,
+          "checksum": 1114836125000,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": "cuda-graph",
+          "mode": null,
+          "direction": null,
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 0.0,
+            "miss_rate": 0.0,
+            "mhz": 0.0,
+            "cpu_util": 1.015,
+            "pmu": "unavailable"
+          }
+        }
+      ],
+      "comments": [
+        "不可直接对比：缺少场景: 195.121.9.25, localhost.localdomain"
+      ]
+    },
+    {
+      "scene": "h2d",
+      "kind": "copy",
+      "work": {
+        "n": 1,
+        "c": 1,
+        "h": 1,
+        "w": 256,
+        "iters": 2000,
+        "spec_suite": "",
+        "spec_size": "",
+        "variant": "1K",
+        "op_name": "",
+        "size_bytes": 1024,
+        "codec": "",
+        "backend": "ascend+ppu"
+      },
+      "best_rate_mbs": 92.959,
+      "methods": [],
+      "host_mems": [
+        "pinned"
+      ],
+      "comparable": false,
+      "incompat": [
+        "缺少场景: 195.121.9.25, localhost.localdomain"
+      ],
+      "present_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "missing_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "cpus": [
+        {
+          "label": "195.121.9.25",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.418846,
+          "rate_mbs": 4.89,
+          "units_s": 4775.025,
+          "method": null,
+          "host_mem": "pinned",
+          "checksum": 2249008,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": "h2d",
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 0.69,
+            "miss_rate": 0.0408,
+            "mhz": 2087.4,
+            "cpu_util": 0.067,
+            "pmu": "ok"
+          },
+          "note": "cpu_util < 0.2; not a CPU-compute score"
+        },
+        {
+          "label": "localhost.localdomain",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.022031,
+          "rate_mbs": 92.959,
+          "units_s": 90780.579,
+          "method": null,
+          "host_mem": "pinned",
+          "checksum": 2249008,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": "h2d",
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 1.722,
+            "miss_rate": 0.0,
+            "mhz": 3014.0,
+            "cpu_util": 0.991,
+            "pmu": "ok"
+          }
+        }
+      ],
+      "comments": [
+        "不可直接对比：缺少场景: 195.121.9.25, localhost.localdomain"
+      ]
+    },
+    {
+      "scene": "h2d",
+      "kind": "copy",
+      "work": {
+        "n": 1,
+        "c": 1,
+        "h": 1,
+        "w": 8192,
+        "iters": 2000,
+        "spec_suite": "",
+        "spec_size": "",
+        "variant": "32K",
+        "op_name": "",
+        "size_bytes": 32768,
+        "codec": "",
+        "backend": "ascend+ppu"
+      },
+      "best_rate_mbs": 2498.735,
+      "methods": [],
+      "host_mems": [
+        "pinned"
+      ],
+      "comparable": false,
+      "incompat": [
+        "缺少场景: 195.121.9.25, localhost.localdomain"
+      ],
+      "present_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "missing_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "cpus": [
+        {
+          "label": "195.121.9.25",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.131699,
+          "rate_mbs": 497.62,
+          "units_s": 15186.164,
+          "method": null,
+          "host_mem": "pinned",
+          "checksum": 2249008,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": "h2d",
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 1.041,
+            "miss_rate": 0.032,
+            "mhz": 2189.3,
+            "cpu_util": 0.138,
+            "pmu": "ok"
+          },
+          "note": "cpu_util < 0.2; not a CPU-compute score"
+        },
+        {
+          "label": "localhost.localdomain",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.026228,
+          "rate_mbs": 2498.735,
+          "units_s": 76255.344,
+          "method": null,
+          "host_mem": "pinned",
+          "checksum": 2249008,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": "h2d",
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 1.755,
+            "miss_rate": 0.0,
+            "mhz": 3014.4,
+            "cpu_util": 0.992,
+            "pmu": "ok"
+          }
+        }
+      ],
+      "comments": [
+        "不可直接对比：缺少场景: 195.121.9.25, localhost.localdomain"
+      ]
+    },
+    {
+      "scene": "h2d",
+      "kind": "copy",
+      "work": {
+        "n": 1,
+        "c": 1,
+        "h": 1,
+        "w": 131072,
+        "iters": 500,
+        "spec_suite": "",
+        "spec_size": "",
+        "variant": "512K",
+        "op_name": "",
+        "size_bytes": 524288,
+        "codec": "",
+        "backend": "ascend+ppu"
+      },
+      "best_rate_mbs": 11239.308,
+      "methods": [],
+      "host_mems": [
+        "pinned"
+      ],
+      "comparable": false,
+      "incompat": [
+        "缺少场景: 195.121.9.25, localhost.localdomain"
+      ],
+      "present_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "missing_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "cpus": [
+        {
+          "label": "195.121.9.25",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.02444,
+          "rate_mbs": 10725.806,
+          "units_s": 20457.852,
+          "method": null,
+          "host_mem": "pinned",
+          "checksum": 187036,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": "h2d",
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 1.132,
+            "miss_rate": 0.0259,
+            "mhz": 2176.3,
+            "cpu_util": 0.177,
+            "pmu": "ok"
+          },
+          "note": "cpu_util < 0.2; not a CPU-compute score"
+        },
+        {
+          "label": "localhost.localdomain",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.023324,
+          "rate_mbs": 11239.308,
+          "units_s": 21437.279,
+          "method": null,
+          "host_mem": "pinned",
+          "checksum": 187036,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": "h2d",
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 2.074,
+            "miss_rate": 0.0,
+            "mhz": 3014.7,
+            "cpu_util": 0.991,
+            "pmu": "ok"
+          }
+        }
+      ],
+      "comments": [
+        "不可直接对比：缺少场景: 195.121.9.25, localhost.localdomain"
+      ]
+    },
+    {
+      "scene": "h2d",
+      "kind": "copy",
+      "work": {
+        "n": 1,
+        "c": 1,
+        "h": 1,
+        "w": 8388608,
+        "iters": 50,
+        "spec_suite": "",
+        "spec_size": "",
+        "variant": "32M",
+        "op_name": "",
+        "size_bytes": 33554432,
+        "codec": "",
+        "backend": "ascend+ppu"
+      },
+      "best_rate_mbs": 25062.615,
+      "methods": [],
+      "host_mems": [
+        "pinned"
+      ],
+      "comparable": false,
+      "incompat": [
+        "缺少场景: 195.121.9.25, localhost.localdomain"
+      ],
+      "present_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "missing_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "cpus": [
+        {
+          "label": "195.121.9.25",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.066941,
+          "rate_mbs": 25062.615,
+          "units_s": 746.924,
+          "method": null,
+          "host_mem": "pinned",
+          "checksum": 2450,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": "h2d",
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 2.493,
+            "miss_rate": 0.0168,
+            "mhz": 2276.5,
+            "cpu_util": 0.133,
+            "pmu": "ok"
+          },
+          "note": "cpu_util < 0.2; not a CPU-compute score"
+        },
+        {
+          "label": "localhost.localdomain",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.117914,
+          "rate_mbs": 14228.393,
+          "units_s": 424.039,
+          "method": null,
+          "host_mem": "pinned",
+          "checksum": 2450,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": "h2d",
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 2.06,
+            "miss_rate": 0.0,
+            "mhz": 3017.1,
+            "cpu_util": 0.993,
+            "pmu": "ok"
+          }
+        }
+      ],
+      "comments": [
+        "不可直接对比：缺少场景: 195.121.9.25, localhost.localdomain"
+      ]
+    },
+    {
+      "scene": "h2d",
+      "kind": "copy",
+      "work": {
+        "n": 1,
+        "c": 1,
+        "h": 1,
+        "w": 134217728,
+        "iters": 10,
+        "spec_suite": "",
+        "spec_size": "",
+        "variant": "512M",
+        "op_name": "",
+        "size_bytes": 536870912,
+        "codec": "",
+        "backend": "ascend+ppu"
+      },
+      "best_rate_mbs": 23909.453,
+      "methods": [],
+      "host_mems": [
+        "pinned"
+      ],
+      "comparable": false,
+      "incompat": [
+        "缺少场景: 195.121.9.25, localhost.localdomain"
+      ],
+      "present_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "missing_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "cpus": [
+        {
+          "label": "195.121.9.25",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.224543,
+          "rate_mbs": 23909.453,
+          "units_s": 44.535,
+          "method": null,
+          "host_mem": "pinned",
+          "checksum": 90,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": "h2d",
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 3.094,
+            "miss_rate": 0.0098,
+            "mhz": 2297.2,
+            "cpu_util": 0.495,
+            "pmu": "ok"
+          }
+        },
+        {
+          "label": "localhost.localdomain",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.822535,
+          "rate_mbs": 6527.031,
+          "units_s": 12.158,
+          "method": null,
+          "host_mem": "pinned",
+          "checksum": 90,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": "h2d",
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 1.706,
+            "miss_rate": 0.0,
+            "mhz": 3019.2,
+            "cpu_util": 0.991,
+            "pmu": "ok"
+          }
+        }
+      ],
+      "comments": [
+        "不可直接对比：缺少场景: 195.121.9.25, localhost.localdomain"
+      ]
+    },
+    {
+      "scene": "numpy-compute",
+      "kind": "compute",
+      "work": {
+        "n": 1,
+        "c": 0,
+        "h": 0,
+        "w": 0,
+        "iters": 3,
+        "spec_suite": "",
+        "spec_size": "",
+        "variant": "matmul",
+        "op_name": "matmul",
+        "size_bytes": 0,
+        "codec": "",
+        "backend": "cpu"
+      },
+      "best_rate_mbs": 2958.127538359016,
+      "methods": [],
+      "host_mems": [],
+      "comparable": false,
+      "incompat": [
+        "缺少场景: 195.121.9.25, localhost.localdomain"
+      ],
+      "present_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "missing_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "cpus": [
+        {
+          "label": "195.121.9.25",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.036680122022517025,
+          "rate_mbs": 1029.1333266783295,
+          "units_s": 175638754419.76822,
+          "method": null,
+          "host_mem": null,
+          "checksum": 258713653,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": null,
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 0.0,
+            "miss_rate": 0.0,
+            "mhz": 0.0,
+            "cpu_util": 17.316,
+            "pmu": "unavailable"
+          }
+        },
+        {
+          "label": "localhost.localdomain",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.012761023826897144,
+          "rate_mbs": 2958.127538359016,
+          "units_s": 504853766546.6054,
+          "method": null,
+          "host_mem": null,
+          "checksum": 258713680,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": null,
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 0.0,
+            "miss_rate": 0.0,
+            "mhz": 0.0,
+            "cpu_util": 15.011,
+            "pmu": "unavailable"
+          }
+        }
+      ],
+      "comments": [
+        "不可直接对比：缺少场景: 195.121.9.25, localhost.localdomain"
+      ]
+    },
+    {
+      "scene": "numpy-compute",
+      "kind": "compute",
+      "work": {
+        "n": 1,
+        "c": 0,
+        "h": 0,
+        "w": 0,
+        "iters": 3,
+        "spec_suite": "",
+        "spec_size": "",
+        "variant": "add",
+        "op_name": "add",
+        "size_bytes": 0,
+        "codec": "",
+        "backend": "cpu"
+      },
+      "best_rate_mbs": 19942.02543166234,
+      "methods": [],
+      "host_mems": [],
+      "comparable": false,
+      "incompat": [
+        "缺少场景: 195.121.9.25, localhost.localdomain"
+      ],
+      "present_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "missing_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "cpus": [
+        {
+          "label": "195.121.9.25",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.015143390977755189,
+          "rate_mbs": 19942.02543166234,
+          "units_s": 1661835452.6385283,
+          "method": null,
+          "host_mem": null,
+          "checksum": 1537947,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": null,
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 0.0,
+            "miss_rate": 0.0,
+            "mhz": 0.0,
+            "cpu_util": 16.804,
+            "pmu": "unavailable"
+          }
+        },
+        {
+          "label": "localhost.localdomain",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.019468271173536777,
+          "rate_mbs": 15511.900636071625,
+          "units_s": 1292658386.339302,
+          "method": null,
+          "host_mem": null,
+          "checksum": 1537947,
+          "spec_score": null,
+          "spec_metric": null,
+          "spec_reportable": false,
+          "spec_benchmarks": 0,
+          "spec_progress": null,
+          "host_dispatch_us": null,
+          "device_span_us": null,
+          "sync_us": null,
+          "e2e_us": null,
+          "host_dispatch_total_us": null,
+          "device_loop_span_us": null,
+          "sync_total_us": null,
+          "e2e_total_us": null,
+          "stages": null,
+          "graph_mode": null,
+          "mode": null,
+          "direction": null,
+          "runcpu_seconds": null,
+          "spec_runcpu_rc": null,
+          "spec_cmd": null,
+          "spec_runcpu_log": null,
+          "spec_timed_out": null,
+          "spec_result": null,
+          "points": null,
+          "incomparable": true,
+          "explain": {
+            "ipc": 0.0,
+            "miss_rate": 0.0,
+            "mhz": 0.0,
+            "cpu_util": 16.292,
+            "pmu": "unavailable"
+          }
+        }
+      ],
+      "comments": [
+        "不可直接对比：缺少场景: 195.121.9.25, localhost.localdomain"
+      ]
+    },
+    {
+      "scene": "numpy-compute",
+      "kind": "compute",
+      "work": {
+        "n": 1,
+        "c": 0,
+        "h": 0,
+        "w": 0,
+        "iters": 3,
+        "spec_suite": "",
+        "spec_size": "",
+        "variant": "mul",
+        "op_name": "mul",
+        "size_bytes": 0,
+        "codec": "",
+        "backend": "cpu"
+      },
+      "best_rate_mbs": 17521.844730880188,
+      "methods": [],
+      "host_mems": [],
+      "comparable": false,
+      "incompat": [
+        "缺少场景: 195.121.9.25, localhost.localdomain"
+      ],
+      "present_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "missing_labels": [
+        "195.121.9.25",
+        "localhost.localdomain"
+      ],
+      "cpus": [
+        {
+          "label": "195.121.9.25",
+          "missing": false,
+          "skipped": false,
+          "skip_reason": null,
+          "seconds": 0.017235051025636494,
+          "rate_mbs": 17521.844730880188,
+          "units_s": 1460153727.573349,
+          "method": null,
+          "host_mem": null,
+          "checksum": 589511,
           "spec_score": null,
           "spec_metric": null,
           "spec_reportable": false,
@@ -1164,12 +1912,12 @@
           "missing": false,
           "skipped": false,
           "skip_reason": null,
-          "seconds": 0.8239247361198068,
-          "rate_mbs": 162.92622021786264,
-          "units_s": 162900471.5067608,
+          "seconds": 0.019898854661732912,
+          "rate_mbs": 15176.244720292907,
+          "units_s": 1264687060.0244088,
           "method": null,
           "host_mem": null,
-          "checksum": 8361,
+          "checksum": 589511,
           "spec_score": null,
           "spec_metric": null,
           "spec_reportable": false,
@@ -1199,7 +1947,7 @@
             "ipc": 0.0,
             "miss_rate": 0.0,
             "mhz": 0.0,
-            "cpu_util": 0.995,
+            "cpu_util": 0.993,
             "pmu": "unavailable"
           }
         }
@@ -1209,441 +1957,25 @@
       ]
     },
     {
-      "scene": "codec",
-      "kind": "codec",
+      "scene": "numpy-compute",
+      "kind": "compute",
       "work": {
         "n": 1,
         "c": 0,
         "h": 0,
         "w": 0,
-        "iters": 1,
+        "iters": 3,
         "spec_suite": "",
         "spec_size": "",
-        "variant": "tar.gz-decode",
-        "op_name": "",
-        "size_bytes": 134217728,
-        "codec": "tar.gz",
-        "backend": "cpu"
-      },
-      "best_rate_mbs": 245.81191036960038,
-      "methods": [],
-      "host_mems": [],
-      "comparable": false,
-      "incompat": [
-        "缺少场景: 195.121.9.25, localhost.localdomain"
-      ],
-      "present_labels": [
-        "195.121.9.25",
-        "localhost.localdomain"
-      ],
-      "missing_labels": [
-        "195.121.9.25",
-        "localhost.localdomain"
-      ],
-      "cpus": [
-        {
-          "label": "195.121.9.25",
-          "missing": false,
-          "skipped": false,
-          "skip_reason": null,
-          "seconds": 0.5461046610726044,
-          "rate_mbs": 245.81191036960038,
-          "units_s": 245772903.19475192,
-          "method": null,
-          "host_mem": null,
-          "checksum": 7617,
-          "spec_score": null,
-          "spec_metric": null,
-          "spec_reportable": false,
-          "spec_benchmarks": 0,
-          "spec_progress": null,
-          "host_dispatch_us": null,
-          "device_span_us": null,
-          "sync_us": null,
-          "e2e_us": null,
-          "host_dispatch_total_us": null,
-          "device_loop_span_us": null,
-          "sync_total_us": null,
-          "e2e_total_us": null,
-          "stages": null,
-          "graph_mode": null,
-          "mode": null,
-          "direction": null,
-          "runcpu_seconds": null,
-          "spec_runcpu_rc": null,
-          "spec_cmd": null,
-          "spec_runcpu_log": null,
-          "spec_timed_out": null,
-          "spec_result": null,
-          "points": null,
-          "incomparable": true,
-          "explain": {
-            "ipc": 0.0,
-            "miss_rate": 0.0,
-            "mhz": 0.0,
-            "cpu_util": 0.851,
-            "pmu": "unavailable"
-          }
-        },
-        {
-          "label": "localhost.localdomain",
-          "missing": false,
-          "skipped": false,
-          "skip_reason": null,
-          "seconds": 0.8446464971639216,
-          "rate_mbs": 158.9293265889766,
-          "units_s": 158904024.8798335,
-          "method": null,
-          "host_mem": null,
-          "checksum": 8568,
-          "spec_score": null,
-          "spec_metric": null,
-          "spec_reportable": false,
-          "spec_benchmarks": 0,
-          "spec_progress": null,
-          "host_dispatch_us": null,
-          "device_span_us": null,
-          "sync_us": null,
-          "e2e_us": null,
-          "host_dispatch_total_us": null,
-          "device_loop_span_us": null,
-          "sync_total_us": null,
-          "e2e_total_us": null,
-          "stages": null,
-          "graph_mode": null,
-          "mode": null,
-          "direction": null,
-          "runcpu_seconds": null,
-          "spec_runcpu_rc": null,
-          "spec_cmd": null,
-          "spec_runcpu_log": null,
-          "spec_timed_out": null,
-          "spec_result": null,
-          "points": null,
-          "incomparable": true,
-          "explain": {
-            "ipc": 0.0,
-            "miss_rate": 0.0,
-            "mhz": 0.0,
-            "cpu_util": 1.023,
-            "pmu": "unavailable"
-          }
-        }
-      ],
-      "comments": [
-        "不可直接对比：缺少场景: 195.121.9.25, localhost.localdomain"
-      ]
-    },
-    {
-      "scene": "codec",
-      "kind": "codec",
-      "work": {
-        "n": 1,
-        "c": 0,
-        "h": 0,
-        "w": 0,
-        "iters": 1,
-        "spec_suite": "",
-        "spec_size": "",
-        "variant": "video-decode",
-        "op_name": "",
-        "size_bytes": 1865632,
-        "codec": "video",
-        "backend": "cpu"
-      },
-      "best_rate_mbs": 19.265440431562492,
-      "methods": [],
-      "host_mems": [],
-      "comparable": false,
-      "incompat": [
-        "缺少场景: 195.121.9.25, localhost.localdomain"
-      ],
-      "present_labels": [
-        "195.121.9.25"
-      ],
-      "missing_labels": [
-        "195.121.9.25",
-        "localhost.localdomain"
-      ],
-      "cpus": [
-        {
-          "label": "195.121.9.25",
-          "missing": false,
-          "skipped": false,
-          "skip_reason": null,
-          "seconds": 0.0968382740393281,
-          "rate_mbs": 19.265440431562492,
-          "units_s": 619.5897293216184,
-          "method": null,
-          "host_mem": null,
-          "checksum": 1865632,
-          "spec_score": null,
-          "spec_metric": null,
-          "spec_reportable": false,
-          "spec_benchmarks": 0,
-          "spec_progress": null,
-          "host_dispatch_us": null,
-          "device_span_us": null,
-          "sync_us": null,
-          "e2e_us": null,
-          "host_dispatch_total_us": null,
-          "device_loop_span_us": null,
-          "sync_total_us": null,
-          "e2e_total_us": null,
-          "stages": null,
-          "graph_mode": null,
-          "mode": null,
-          "direction": null,
-          "runcpu_seconds": null,
-          "spec_runcpu_rc": null,
-          "spec_cmd": null,
-          "spec_runcpu_log": null,
-          "spec_timed_out": null,
-          "spec_result": null,
-          "points": null,
-          "incomparable": true,
-          "explain": {
-            "ipc": 0.0,
-            "miss_rate": 0.0,
-            "mhz": 0.0,
-            "cpu_util": 1.89,
-            "pmu": "unavailable"
-          }
-        }
-      ],
-      "comments": [
-        "不可直接对比：缺少场景: 195.121.9.25, localhost.localdomain"
-      ]
-    },
-    {
-      "scene": "codec",
-      "kind": "codec",
-      "work": {
-        "n": 1,
-        "c": 0,
-        "h": 0,
-        "w": 0,
-        "iters": 1,
-        "spec_suite": "",
-        "spec_size": "",
-        "variant": "video-encode",
-        "op_name": "",
-        "size_bytes": 1865632,
-        "codec": "video",
-        "backend": "cpu"
-      },
-      "best_rate_mbs": 6.776869522810577,
-      "methods": [],
-      "host_mems": [],
-      "comparable": false,
-      "incompat": [
-        "缺少场景: 195.121.9.25, localhost.localdomain"
-      ],
-      "present_labels": [
-        "195.121.9.25"
-      ],
-      "missing_labels": [
-        "195.121.9.25",
-        "localhost.localdomain"
-      ],
-      "cpus": [
-        {
-          "label": "195.121.9.25",
-          "missing": false,
-          "skipped": false,
-          "skip_reason": null,
-          "seconds": 0.2752940710633993,
-          "rate_mbs": 6.776869522810577,
-          "units_s": 217.94875482873076,
-          "method": null,
-          "host_mem": null,
-          "checksum": 1865632,
-          "spec_score": null,
-          "spec_metric": null,
-          "spec_reportable": false,
-          "spec_benchmarks": 0,
-          "spec_progress": null,
-          "host_dispatch_us": null,
-          "device_span_us": null,
-          "sync_us": null,
-          "e2e_us": null,
-          "host_dispatch_total_us": null,
-          "device_loop_span_us": null,
-          "sync_total_us": null,
-          "e2e_total_us": null,
-          "stages": null,
-          "graph_mode": null,
-          "mode": null,
-          "direction": null,
-          "runcpu_seconds": null,
-          "spec_runcpu_rc": null,
-          "spec_cmd": null,
-          "spec_runcpu_log": null,
-          "spec_timed_out": null,
-          "spec_result": null,
-          "points": null,
-          "incomparable": true,
-          "explain": {
-            "ipc": 0.0,
-            "miss_rate": 0.0,
-            "mhz": 0.0,
-            "cpu_util": 3.725,
-            "pmu": "unavailable"
-          }
-        }
-      ],
-      "comments": [
-        "不可直接对比：缺少场景: 195.121.9.25, localhost.localdomain"
-      ]
-    },
-    {
-      "scene": "codec",
-      "kind": "codec",
-      "work": {
-        "n": 1,
-        "c": 0,
-        "h": 0,
-        "w": 0,
-        "iters": 1,
-        "spec_suite": "",
-        "spec_size": "",
-        "variant": "zstd-decode",
-        "op_name": "",
-        "size_bytes": 134217728,
-        "codec": "zstd",
-        "backend": "cpu"
-      },
-      "best_rate_mbs": 4260.446965593539,
-      "methods": [],
-      "host_mems": [],
-      "comparable": false,
-      "incompat": [
-        "缺少场景: 195.121.9.25, localhost.localdomain"
-      ],
-      "present_labels": [
-        "195.121.9.25",
-        "localhost.localdomain"
-      ],
-      "missing_labels": [
-        "195.121.9.25",
-        "localhost.localdomain"
-      ],
-      "cpus": [
-        {
-          "label": "195.121.9.25",
-          "missing": false,
-          "skipped": false,
-          "skip_reason": null,
-          "seconds": 0.031503927893936634,
-          "rate_mbs": 4260.446965593539,
-          "units_s": 4260349009.554204,
-          "method": null,
-          "host_mem": null,
-          "checksum": 8002,
-          "spec_score": null,
-          "spec_metric": null,
-          "spec_reportable": false,
-          "spec_benchmarks": 0,
-          "spec_progress": null,
-          "host_dispatch_us": null,
-          "device_span_us": null,
-          "sync_us": null,
-          "e2e_us": null,
-          "host_dispatch_total_us": null,
-          "device_loop_span_us": null,
-          "sync_total_us": null,
-          "e2e_total_us": null,
-          "stages": null,
-          "graph_mode": null,
-          "mode": null,
-          "direction": null,
-          "runcpu_seconds": null,
-          "spec_runcpu_rc": null,
-          "spec_cmd": null,
-          "spec_runcpu_log": null,
-          "spec_timed_out": null,
-          "spec_result": null,
-          "points": null,
-          "incomparable": true,
-          "explain": {
-            "ipc": 0.0,
-            "miss_rate": 0.0,
-            "mhz": 0.0,
-            "cpu_util": 1.715,
-            "pmu": "unavailable"
-          }
-        },
-        {
-          "label": "localhost.localdomain",
-          "missing": false,
-          "skipped": false,
-          "skip_reason": null,
-          "seconds": 0.037764144130051136,
-          "rate_mbs": 3554.186572791746,
-          "units_s": 3554104855.065287,
-          "method": null,
-          "host_mem": null,
-          "checksum": 8134,
-          "spec_score": null,
-          "spec_metric": null,
-          "spec_reportable": false,
-          "spec_benchmarks": 0,
-          "spec_progress": null,
-          "host_dispatch_us": null,
-          "device_span_us": null,
-          "sync_us": null,
-          "e2e_us": null,
-          "host_dispatch_total_us": null,
-          "device_loop_span_us": null,
-          "sync_total_us": null,
-          "e2e_total_us": null,
-          "stages": null,
-          "graph_mode": null,
-          "mode": null,
-          "direction": null,
-          "runcpu_seconds": null,
-          "spec_runcpu_rc": null,
-          "spec_cmd": null,
-          "spec_runcpu_log": null,
-          "spec_timed_out": null,
-          "spec_result": null,
-          "points": null,
-          "incomparable": true,
-          "explain": {
-            "ipc": 0.0,
-            "miss_rate": 0.0,
-            "mhz": 0.0,
-            "cpu_util": 1.92,
-            "pmu": "unavailable"
-          }
-        }
-      ],
-      "comments": [
-        "不可直接对比：缺少场景: 195.121.9.25, localhost.localdomain"
-      ]
-    },
-    {
-      "scene": "d2h",
-      "kind": "copy",
-      "work": {
-        "n": 1,
-        "c": 1,
-        "h": 1,
-        "w": 256,
-        "iters": 2000,
-        "spec_suite": "",
-        "spec_size": "",
-        "variant": "1K",
-        "op_name": "",
-        "size_bytes": 1024,
+        "variant": "exp",
+        "op_name": "exp",
+        "size_bytes": 0,
         "codec": "",
-        "backend": "ascend+ppu"
+        "backend": "cpu"
       },
-      "best_rate_mbs": 93.194,
+      "best_rate_mbs": 2511.775235549783,
       "methods": [],
-      "host_mems": [
-        "pinned"
-      ],
+      "host_mems": [],
       "comparable": false,
       "incompat": [
         "缺少场景: 195.121.9.25, localhost.localdomain"
@@ -1662,12 +1994,12 @@
           "missing": false,
           "skipped": false,
           "skip_reason": null,
-          "seconds": 0.622991,
-          "rate_mbs": 3.287,
-          "units_s": 3210.322,
+          "seconds": 0.08395314298104495,
+          "rate_mbs": 2398.082845396935,
+          "units_s": 299760355.6746169,
           "method": null,
-          "host_mem": "pinned",
-          "checksum": 2477000,
+          "host_mem": null,
+          "checksum": 2251292,
           "spec_score": null,
           "spec_metric": null,
           "spec_reportable": false,
@@ -1684,7 +2016,7 @@
           "stages": null,
           "graph_mode": null,
           "mode": null,
-          "direction": "d2h",
+          "direction": null,
           "runcpu_seconds": null,
           "spec_runcpu_rc": null,
           "spec_cmd": null,
@@ -1694,269 +2026,10 @@
           "points": null,
           "incomparable": true,
           "explain": {
-            "ipc": 0.596,
-            "miss_rate": 0.0595,
-            "mhz": 2304.5,
-            "cpu_util": 0.058,
-            "pmu": "ok"
-          },
-          "note": "cpu_util < 0.2; not a CPU-compute score"
-        },
-        {
-          "label": "localhost.localdomain",
-          "missing": false,
-          "skipped": false,
-          "skip_reason": null,
-          "seconds": 0.021976,
-          "rate_mbs": 93.194,
-          "units_s": 91010.104,
-          "method": null,
-          "host_mem": "pinned",
-          "checksum": 2477000,
-          "spec_score": null,
-          "spec_metric": null,
-          "spec_reportable": false,
-          "spec_benchmarks": 0,
-          "spec_progress": null,
-          "host_dispatch_us": null,
-          "device_span_us": null,
-          "sync_us": null,
-          "e2e_us": null,
-          "host_dispatch_total_us": null,
-          "device_loop_span_us": null,
-          "sync_total_us": null,
-          "e2e_total_us": null,
-          "stages": null,
-          "graph_mode": null,
-          "mode": null,
-          "direction": "d2h",
-          "runcpu_seconds": null,
-          "spec_runcpu_rc": null,
-          "spec_cmd": null,
-          "spec_runcpu_log": null,
-          "spec_timed_out": null,
-          "spec_result": null,
-          "points": null,
-          "incomparable": true,
-          "explain": {
-            "ipc": 1.638,
+            "ipc": 0.0,
             "miss_rate": 0.0,
-            "mhz": 3013.3,
-            "cpu_util": 0.991,
-            "pmu": "ok"
+            "mhz": 0.0,
+            "cpu_util": 0.998,
+            "pmu": "unavailable"
           }
-        }
-      ],
-      "comments": [
-        "不可直接对比：缺少场景: 195.121.9.25, localhost.localdomain"
-      ]
-    },
-    {
-      "scene": "d2h",
-      "kind": "copy",
-      "work": {
-        "n": 1,
-        "c": 1,
-        "h": 1,
-        "w": 8192,
-        "iters": 2000,
-        "spec_suite": "",
-        "spec_size": "",
-        "variant": "32K",
-        "op_name": "",
-        "size_bytes": 32768,
-        "codec": "",
-        "backend": "ascend+ppu"
-      },
-      "best_rate_mbs": 2751.203,
-      "methods": [],
-      "host_mems": [
-        "pinned"
-      ],
-      "comparable": false,
-      "incompat": [
-        "缺少场景: 195.121.9.25, localhost.localdomain"
-      ],
-      "present_labels": [
-        "195.121.9.25",
-        "localhost.localdomain"
-      ],
-      "missing_labels": [
-        "195.121.9.25",
-        "localhost.localdomain"
-      ],
-      "cpus": [
-        {
-          "label": "195.121.9.25",
-          "missing": false,
-          "skipped": false,
-          "skip_reason": null,
-          "seconds": 0.570233,
-          "rate_mbs": 114.929,
-          "units_s": 3507.34,
-          "method": null,
-          "host_mem": "pinned",
-          "checksum": 2477000,
-          "spec_score": null,
-          "spec_metric": null,
-          "spec_reportable": false,
-          "spec_benchmarks": 0,
-          "spec_progress": null,
-          "host_dispatch_us": null,
-          "device_span_us": null,
-          "sync_us": null,
-          "e2e_us": null,
-          "host_dispatch_total_us": null,
-          "device_loop_span_us": null,
-          "sync_total_us": null,
-          "e2e_total_us": null,
-          "stages": null,
-          "graph_mode": null,
-          "mode": null,
-          "direction": "d2h",
-          "runcpu_seconds": null,
-          "spec_runcpu_rc": null,
-          "spec_cmd": null,
-          "spec_runcpu_log": null,
-          "spec_timed_out": null,
-          "spec_result": null,
-          "points": null,
-          "incomparable": true,
-          "explain": {
-            "ipc": 0.787,
-            "miss_rate": 0.0613,
-            "mhz": 2511.6,
-            "cpu_util": 0.05,
-            "pmu": "ok"
-          },
-          "note": "cpu_util < 0.2; not a CPU-compute score"
-        },
-        {
-          "label": "localhost.localdomain",
-          "missing": false,
-          "skipped": false,
-          "skip_reason": null,
-          "seconds": 0.023821,
-          "rate_mbs": 2751.203,
-          "units_s": 83960.053,
-          "method": null,
-          "host_mem": "pinned",
-          "checksum": 2477000,
-          "spec_score": null,
-          "spec_metric": null,
-          "spec_reportable": false,
-          "spec_benchmarks": 0,
-          "spec_progress": null,
-          "host_dispatch_us": null,
-          "device_span_us": null,
-          "sync_us": null,
-          "e2e_us": null,
-          "host_dispatch_total_us": null,
-          "device_loop_span_us": null,
-          "sync_total_us": null,
-          "e2e_total_us": null,
-          "stages": null,
-          "graph_mode": null,
-          "mode": null,
-          "direction": "d2h",
-          "runcpu_seconds": null,
-          "spec_runcpu_rc": null,
-          "spec_cmd": null,
-          "spec_runcpu_log": null,
-          "spec_timed_out": null,
-          "spec_result": null,
-          "points": null,
-          "incomparable": true,
-          "explain": {
-            "ipc": 1.687,
-            "miss_rate": 0.0,
-            "mhz": 3010.9,
-            "cpu_util": 0.992,
-            "pmu": "ok"
-          }
-        }
-      ],
-      "comments": [
-        "不可直接对比：缺少场景: 195.121.9.25, localhost.localdomain"
-      ]
-    },
-    {
-      "scene": "d2h",
-      "kind": "copy",
-      "work": {
-        "n": 1,
-        "c": 1,
-        "h": 1,
-        "w": 131072,
-        "iters": 500,
-        "spec_suite": "",
-        "spec_size": "",
-        "variant": "512K",
-        "op_name": "",
-        "size_bytes": 524288,
-        "codec": "",
-        "backend": "ascend+ppu"
-      },
-      "best_rate_mbs": 17876.077,
-      "methods": [],
-      "host_mems": [
-        "pinned"
-      ],
-      "comparable": false,
-      "incompat": [
-        "缺少场景: 195.121.9.25, localhost.localdomain"
-      ],
-      "present_labels": [
-        "195.121.9.25",
-        "localhost.localdomain"
-      ],
-      "missing_labels": [
-        "195.121.9.25",
-        "localhost.localdomain"
-      ],
-      "cpus": [
-        {
-          "label": "195.121.9.25",
-          "missing": false,
-          "skipped": false,
-          "skip_reason": null,
-          "seconds": 0.193145,
-          "rate_mbs": 1357.237,
-          "units_s": 2588.724,
-          "method": null,
-          "host_mem": "pinned",
-          "checksum": 244250,
-          "spec_score": null,
-          "spec_metric": null,
-          "spec_reportable": false,
-          "spec_benchmarks": 0,
-          "spec_progress": null,
-          "host_dispatch_us": null,
-          "device_span_us": null,
-          "sync_us": null,
-          "e2e_us": null,
-          "host_dispatch_total_us": null,
-          "device_loop_span_us": null,
-          "sync_total_us": null,
-          "e2e_total_us": null,
-          "stages": null,
-          "graph_mode": null,
-          "mode": null,
-          "direction": "d2h",
-          "runcpu_seconds": null,
-          "spec_runcpu_rc": null,
-          "spec_cmd": null,
-          "spec_runcpu_log": null,
-          "spec_timed_out": null,
-          "spec_result": null,
-          "points": null,
-          "incomparable": true,
-          "explain": {
-            "ipc": 0.544,
-            "miss_rate": 0.061,
-            "mhz": 2357.4,
-            "cpu_util": 0.055,
-            "pmu": "ok"
-          },
-          "note": "cpu_util < 0.2; not a CPU-compute score"
         },
