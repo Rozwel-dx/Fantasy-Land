@@ -1,209 +1,749 @@
-可以，按下面跑就能得到一组同参数、同场景、可对比的 ARM 和 PPU 结果。
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=mul:4M op=mul bytes=33554432 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=49022.93181233783 seconds=0.000684464 host_mem=pinned
+           us/unit=684.46
+           stages: h2d=323.19us kernel=314.02us d2h=47.25us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=13142.819093308348 seconds=0.002553062 host_mem=pinned
+           us/unit=2553.06
+           stages: h2d=1874.02us kernel=55.94us d2h=623.10us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-核心原则：
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=mul:16M op=mul bytes=134217728 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=79710.82688762614 seconds=0.001683808 host_mem=pinned
+           us/unit=1683.81
+           stages: h2d=419.67us kernel=596.75us d2h=667.38us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=16801.35114091392 seconds=0.007988508 host_mem=pinned
+           us/unit=7988.51
+           stages: h2d=5492.01us kernel=148.83us d2h=2347.67us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-都用 all-v2，不要再用旧的 --scene all；
---iters 20；
-CPU 范围各取 16 个逻辑核、同一个 NUMA：
-ARM：0-15
-PPU：64-79（NUMA4）
-设备都用 0 号逻辑卡：
-ARM：--device 0
-PPU：CUDA_VISIBLE_DEVICES=2 + --device 0，物理 PPU2 映射成逻辑 0
-两边都用最新代码 8e1cee1 之后。
-一、ARM / A5
-bash
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=matmul:1024 op=matmul bytes=8388608 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=5602.987509075474 seconds=0.001497167 host_mem=pinned
+           us/unit=1497.17
+           stages: h2d=511.51us kernel=498.90us d2h=486.75us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=1410.8004181640338 seconds=0.005945992 host_mem=pinned
+           us/unit=5945.99
+           stages: h2d=290.40us kernel=90.21us d2h=5565.38us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=matmul:2048 op=matmul bytes=33554432 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=24144.62120977717 seconds=0.0013897269999999999 host_mem=pinned
+           us/unit=1389.73
+           stages: h2d=407.52us kernel=490.13us d2h=492.07us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=15956.43304081359 seconds=0.002102878 host_mem=pinned
+           us/unit=2102.88
+           stages: h2d=1123.66us kernel=362.04us d2h=617.18us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-cd /home/h00842601/host_cpu_bench
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=relu:4M op=relu bytes=16777216 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=21184.851454143223 seconds=0.0007919439999999999 host_mem=pinned
+           us/unit=791.94
+           stages: h2d=639.33us kernel=89.63us d2h=62.98us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=8231.85294038276 seconds=0.0020380850000000002 host_mem=pinned
+           us/unit=2038.09
+           stages: h2d=1036.59us kernel=45.57us d2h=955.92us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-git pull --ff-only
-./run.sh deps
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=relu:16M op=relu bytes=67108864 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=45597.81920372671 seconds=0.0014717559999999998 host_mem=pinned
+           us/unit=1471.76
+           stages: h2d=359.93us kernel=560.81us d2h=551.01us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=12028.12021728053 seconds=0.005579331 host_mem=pinned
+           us/unit=5579.33
+           stages: h2d=3133.26us kernel=103.43us d2h=2342.64us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-# 确认 NPU 空闲
-npu-smi info
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=gelu:4M op=gelu bytes=16777216 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=15841.101922964344 seconds=0.001059094 host_mem=pinned
+           us/unit=1059.09
+           stages: h2d=130.45us kernel=476.83us d2h=451.81us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=9843.323206756995 seconds=0.001704426 host_mem=pinned
+           us/unit=1704.43
+           stages: h2d=1029.69us kernel=55.50us d2h=619.23us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-./run.sh all-v2 \
-  --backend ascend \
-  --device 0 \
-  --cpu-range 0-15 \
-  --agent-range 0-15 \
-  --link-range 0-3 \
-  --iters 20 \
-  --outdir /home/h00842601/bench-arm-final \
-  2>&1 | tee /home/h00842601/bench-arm-final.log
-预期最后：
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=gelu:16M op=gelu bytes=67108864 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=52488.013039710415 seconds=0.0012785560000000001 host_mem=pinned
+           us/unit=1278.56
+           stages: h2d=489.47us kernel=322.66us d2h=466.42us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=11659.19007650789 seconds=0.0057558769999999995 host_mem=pinned
+           us/unit=5755.88
+           stages: h2d=3287.54us kernel=127.35us d2h=2340.99us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-代码块
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=sigmoid:4M op=sigmoid bytes=16777216 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=95585.23481520728 seconds=0.00017552100000000002 host_mem=pinned
+           us/unit=175.52
+           stages: h2d=86.34us kernel=44.94us d2h=44.24us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=9854.024639149524 seconds=0.001702575 host_mem=pinned
+           us/unit=1702.58
+           stages: h2d=1017.26us kernel=59.61us d2h=625.70us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=sigmoid:16M op=sigmoid bytes=67108864 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=32455.48913779428 seconds=0.0020677200000000003 host_mem=pinned
+           us/unit=2067.72
+           stages: h2d=685.40us kernel=699.35us d2h=682.96us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=11637.192966514802 seconds=0.005766757 host_mem=pinned
+           us/unit=5766.76
+           stages: h2d=3307.87us kernel=114.84us d2h=2344.05us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-20 scene commands OK, 0 FAILED, 0 skipped runs
-二、PPU
-bash
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=tanh:4M op=tanh bytes=16777216 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=38842.26220794013 seconds=0.00043193200000000005 host_mem=pinned
+           us/unit=431.93
+           stages: h2d=330.11us kernel=60.28us d2h=41.54us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=10120.449716906127 seconds=0.001657754 host_mem=pinned
+           us/unit=1657.75
+           stages: h2d=982.41us kernel=51.68us d2h=623.66us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=tanh:16M op=tanh bytes=67108864 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=31180.794052735506 seconds=0.00215225 host_mem=pinned
+           us/unit=2152.25
+           stages: h2d=721.79us kernel=726.73us d2h=703.72us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=11765.983581695458 seconds=0.005703634 host_mem=pinned
+           us/unit=5703.63
+           stages: h2d=3246.64us kernel=109.07us d2h=2347.93us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-cd /home/s30027115/cpu-skill-main/host_cpu_bench
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=softmax:32x4096 op=softmax bytes=524288 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=1053.629205670395 seconds=0.000497602 host_mem=pinned
+           us/unit=497.60
+           stages: h2d=54.28us kernel=371.78us d2h=71.54us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=3471.3243375663756 seconds=0.000151034 host_mem=pinned
+           us/unit=151.03
+           stages: h2d=61.61us kernel=34.45us d2h=54.97us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-git pull --ff-only
-./run.sh deps
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=softmax:8x8192 op=softmax bytes=262144 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=518.0987918327658 seconds=0.0005059730000000001 host_mem=pinned
+           us/unit=505.97
+           stages: h2d=393.18us kernel=53.99us d2h=58.80us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=2068.458345826692 seconds=0.000126734 host_mem=pinned
+           us/unit=126.73
+           stages: h2d=45.17us kernel=37.55us d2h=44.01us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-# 确认 PPU 空闲
-ppu-smi
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=layer_norm:32x4096 op=layer_norm bytes=524288 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=4134.730798653008 seconds=0.00012680099999999998 host_mem=pinned
+           us/unit=126.80
+           stages: h2d=46.28us kernel=46.90us d2h=33.62us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=2910.6897987508673 seconds=0.000180125 host_mem=pinned
+           us/unit=180.12
+           stages: h2d=63.82us kernel=50.48us d2h=65.82us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-CUDA_VISIBLE_DEVICES=2 ./run.sh all-v2 \
-  --backend ppu \
-  --device 0 \
-  --cpu-range 64-79 \
-  --agent-range 64-79 \
-  --link-range 64-67 \
-  --iters 20 \
-  --outdir /home/s30027115/bench-ppu-final \
-  2>&1 | tee /home/s30027115/bench-ppu-final.log
-注意这里必须是：
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=layer_norm:8x8192 op=layer_norm bytes=262144 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=253.8838877132494 seconds=0.001032535 host_mem=pinned
+           us/unit=1032.54
+           stages: h2d=47.37us kernel=371.90us d2h=613.26us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=1712.5200065327454 seconds=0.000153075 host_mem=pinned
+           us/unit=153.07
+           stages: h2d=46.29us kernel=60.33us d2h=46.45us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-代码块
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=batch_norm:8x64x32x32 op=batch_norm bytes=2097152 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=1760.8683970121983 seconds=0.001190976 host_mem=pinned
+           us/unit=1190.98
+           stages: h2d=55.87us kernel=514.51us d2h=620.59us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=6025.415815498303 seconds=0.000348051 host_mem=pinned
+           us/unit=348.05
+           stages: h2d=159.65us kernel=59.25us d2h=129.15us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=conv2d:1x3x224x224 op=conv2d bytes=602112 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=529.1357182779749 seconds=0.0011379159999999999 host_mem=pinned
+           us/unit=1137.92
+           stages: h2d=551.80us kernel=510.00us d2h=76.11us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=815.1144467729096 seconds=0.0007386840000000001 host_mem=pinned
+           us/unit=738.68
+           stages: h2d=69.24us kernel=180.81us d2h=488.64us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-CUDA_VISIBLE_DEVICES=2 + --device 0
-不要写成 CUDA_VISIBLE_DEVICES=2 + --device 2，否则 C 侧会 hggcSetDevice(2) failed。
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=conv2d:1x64x56x56 op=conv2d bytes=802816 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=646.1581800401626 seconds=0.0012424450000000002 host_mem=pinned
+           us/unit=1242.45
+           stages: h2d=467.40us kernel=469.97us d2h=305.07us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=2984.3351548269584 seconds=0.00026901 host_mem=pinned
+           us/unit=269.01
+           stages: h2d=84.39us kernel=113.72us d2h=70.89us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-预期最后：
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=max_pool2d:1x64x112x112 op=max_pool2d bytes=3211264 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=2033.5807710380095 seconds=0.0015791180000000002 host_mem=pinned
+           us/unit=1579.12
+           stages: h2d=615.55us kernel=622.67us d2h=340.89us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=8409.246005871062 seconds=0.00038187299999999997 host_mem=pinned
+           us/unit=381.87
+           stages: h2d=240.94us kernel=57.01us d2h=83.92us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-代码块
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=avg_pool2d:1x64x112x112 op=avg_pool2d bytes=3211264 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=26412.765257443654 seconds=0.00012158000000000001 host_mem=pinned
+           us/unit=121.58
+           stages: h2d=51.83us kernel=35.35us d2h=34.40us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=9425.212057174722 seconds=0.00034071000000000004 host_mem=pinned
+           us/unit=340.71
+           stages: h2d=240.66us kernel=42.32us d2h=57.73us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=embedding:32x1024 op=embedding bytes=131072 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=264.5663696807974 seconds=0.000495422 host_mem=pinned
+           us/unit=495.42
+           stages: h2d=82.11us kernel=365.21us d2h=48.10us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=52.53068852346011 seconds=0.0024951509999999997 host_mem=pinned
+           us/unit=2495.15
+           stages: h2d=36.40us kernel=133.55us d2h=2325.20us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-20 scene commands OK, 0 FAILED, 0 skipped runs
-三、跑完先做完整性检查
-两边都执行：
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=embedding:8x1024 op=embedding bytes=32768 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=275.7065569494577 seconds=0.000118851 host_mem=pinned
+           us/unit=118.85
+           stages: h2d=48.04us kernel=34.98us d2h=35.83us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=46.61411767048905 seconds=0.000702963 host_mem=pinned
+           us/unit=702.96
+           stages: h2d=36.15us kernel=62.97us d2h=603.84us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-bash
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=dropout:4M op=dropout bytes=16777216 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=11741.211001058844 seconds=0.0014289169999999998 host_mem=pinned
+           us/unit=1428.92
+           stages: h2d=630.01us kernel=439.58us d2h=359.32us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=9707.2113173159 seconds=0.0017283249999999997 host_mem=pinned
+           us/unit=1728.32
+           stages: h2d=1047.04us kernel=67.33us d2h=613.95us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=dropout:16M op=dropout bytes=67108864 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=36927.825816129225 seconds=0.0018172979999999997 host_mem=pinned
+           us/unit=1817.30
+           stages: h2d=658.70us kernel=490.29us d2h=668.30us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=11620.206237477678 seconds=0.005775187 host_mem=pinned
+           us/unit=5775.19
+           stages: h2d=3300.02us kernel=134.88us d2h=2340.29us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-python3 - <<'PY'
-import json, glob, os, sys
-base = sys.argv[1] if len(sys.argv) > 1 else "."
-for f in sorted(glob.glob(os.path.join(base, "*.json"))):
-    d = json.load(open(f))
-    runs = d.get("runs", [])
-    skipped = sum(1 for r in runs if r.get("skipped"))
-    print(os.path.basename(f), "runs=", len(runs), "skipped=", skipped)
-PY /home/h00842601/bench-arm-final
-PPU：
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=cat:2048 op=cat bytes=33554432 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=20043.900798484152 seconds=0.0016740470000000001 host_mem=pinned
+           us/unit=1674.05
+           stages: h2d=499.13us kernel=472.28us d2h=702.63us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=1341.3820550624766 seconds=0.025014821 host_mem=pinned
+           us/unit=25014.82
+           stages: h2d=3097.97us kernel=93.30us d2h=21823.55us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-bash
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=transpose:2048 op=transpose bytes=16777216 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=1464.9783264237403 seconds=0.011452193999999999 host_mem=pinned
+           us/unit=11452.19
+           stages: h2d=54.20us kernel=19.12us d2h=11378.87us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=8344.237517003334 seconds=0.002010635 host_mem=pinned
+           us/unit=2010.64
+           stages: h2d=1111.19us kernel=24.38us d2h=875.07us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=transpose:4096 op=transpose bytes=67108864 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=2537.9912444438187 seconds=0.026441724000000003 host_mem=pinned
+           us/unit=26441.72
+           stages: h2d=362.19us kernel=49.85us d2h=26029.68us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=11847.053033186432 seconds=0.005664604 host_mem=pinned
+           us/unit=5664.60
+           stages: h2d=3304.76us kernel=16.98us d2h=2342.87us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-python3 - <<'PY'
-import json, glob, os, sys
-base = sys.argv[1]
-for f in sorted(glob.glob(os.path.join(base, "*.json"))):
-    d = json.load(open(f))
-    runs = d.get("runs", [])
-    skipped = sum(1 for r in runs if r.get("skipped"))
-    print(os.path.basename(f), "runs=", len(runs), "skipped=", skipped)
-PY /home/s30027115/bench-ppu-final
-两边都应该是：
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=reshape:2048 op=reshape bytes=16777216 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=14345.680532468688 seconds=0.001169496 host_mem=pinned
+           us/unit=1169.50
+           stages: h2d=563.98us kernel=47.50us d2h=558.01us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=9514.14570853869 seconds=0.0017633969999999999 host_mem=pinned
+           us/unit=1763.40
+           stages: h2d=1124.63us kernel=16.53us d2h=622.24us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-代码块
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=reshape:4096 op=reshape bytes=67108864 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=50759.44863307959 seconds=0.001322096 host_mem=pinned
+           us/unit=1322.10
+           stages: h2d=644.32us kernel=76.35us d2h=601.42us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=11862.969161768313 seconds=0.005657004 host_mem=pinned
+           us/unit=5657.00
+           stages: h2d=3296.36us kernel=15.99us d2h=2344.66us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=index_select:100k x 64 op=index_select bytes=26400000 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=14619.972100219908 seconds=0.001805749 host_mem=pinned
+           us/unit=1805.75
+           stages: h2d=604.82us kernel=344.96us d2h=855.96us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=1152.841297465238 seconds=0.022899943000000002 host_mem=pinned
+           us/unit=22899.94
+           stages: h2d=1692.35us kernel=155.89us d2h=21051.70us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-skipped=0
-再确认 graph 模式：
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=scaled_dot_product_attention:1x8x512x64 op=scaled_dot_product_attention bytes=3145728 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=2434.8569146317673 seconds=0.0012919560000000001 host_mem=pinned
+           us/unit=1291.96
+           stages: h2d=455.13us kernel=460.68us d2h=376.14us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=6557.356819010893 seconds=0.00047972499999999996 host_mem=pinned
+           us/unit=479.72
+           stages: h2d=241.15us kernel=147.04us d2h=91.53us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-ARM：
+scene=preprocess kind=cpu shape=8x64x128x128 iters=50
+  195.121.9.25: points=52.8  rate_mbs=1075.197 seconds=1.560385
+           解释  ipc=0.775  miss_rate=0.6001  mhz=2303.6  cpu_util=0.998  pmu=ok
+  localhost.localdomain: points=100.0  rate_mbs=2034.61 seconds=0.824591
+           解释  ipc=2.122  miss_rate=0.0  mhz=3014.2  cpu_util=0.995  pmu=ok
+  点评: 本场景按完成速率排名：localhost.localdomain（100.0 分，2034.610 MB/s）优于 195.121.9.25（52.8 分，1075.197 MB/s）。
+  点评: 195.121.9.25 miss_rate 更高（0.600 vs 0.000），更像卡在缓存/内存，而不只是频率。
+  点评: 195.121.9.25 实测 mhz=2304，低于 localhost.localdomain 的 3014，成绩差时先核对是否降频、没绑到 performance。
+  点评: preprocess 是访存型（layout+cast），IPC 中低、miss 偏高都正常；只把 rate_mbs 当好坏。
 
-bash
+scene=tokenize kind=cpu shape=8x64x128x128 iters=50
+  195.121.9.25: points=100.0  rate_mbs=208.754 seconds=0.031394
+           解释  ipc=4.581  miss_rate=0.0198  mhz=2300.1  cpu_util=0.999  pmu=ok
+  localhost.localdomain: points=91.0  rate_mbs=189.89 seconds=0.034513
+           解释  ipc=3.729  miss_rate=0.0  mhz=3012.3  cpu_util=0.995  pmu=ok
+  点评: 本场景按完成速率排名：195.121.9.25（100.0 分，208.754 MB/s）优于 localhost.localdomain（91.0 分，189.890 MB/s）。
+  点评: tokenize（step=5）是稳态 BPE，对应 serving / Agent 的 prompt encode，不是词表加载。
 
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=add:4M op=add
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=284395.4613528471 seconds=0.0005309330299496651
+           steps(us): dispatch=167.351  device_span=4.862  sync=911.684  e2e=1079.035
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.228  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=1183125.3810000208 seconds=0.0001276237890124321
+           steps(us): dispatch=43.971  device_span=99.31  sync=29.231  e2e=73.202
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.29  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-python3 - <<'PY'
-import json, glob, os
-for f in sorted(glob.glob("/home/h00842601/bench-arm-final/graph-*.json")):
-    d = json.load(open(f))
-    for r in d["runs"]:
-        print(os.path.basename(f), r.get("graph_mode"))
-PY
-PPU：
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=add:16M op=add
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=1193039.444321222 seconds=0.0005062529817223549
+           steps(us): dispatch=29.59  device_span=5.1  sync=563.663  e2e=593.253
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.135  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=1650570.802244691 seconds=0.0003659217618405819
+           steps(us): dispatch=28.241  device_span=139.27  sync=94.823  e2e=123.064
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.052  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-bash
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=mul:4M op=mul
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=15923.111063991502 seconds=0.009482753928750753
+           steps(us): dispatch=34.2  device_span=5.691  sync=671.203  e2e=705.403
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.934  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=1104135.4044432342 seconds=0.00013675400987267494
+           steps(us): dispatch=29.331  device_span=59.15  sync=14.511  e2e=43.842
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.049  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=mul:16M op=mul
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=1028938.7318293849 seconds=0.0005869929445907474
+           steps(us): dispatch=34.72  device_span=6.016  sync=555.273  e2e=589.993
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.905  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=1656363.1440672115 seconds=0.0003646421246230602
+           steps(us): dispatch=25.561  device_span=136.65  sync=97.313  e2e=122.874
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.039  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-python3 - <<'PY'
-import json, glob, os
-for f in sorted(glob.glob("/home/s30027115/bench-ppu-final/graph-*.json")):
-    d = json.load(open(f))
-    for r in d["runs"]:
-        print(os.path.basename(f), r.get("graph_mode"))
-PY
-ARM 应该是 npu-graph，PPU 应该是 cuda-graph。
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=matmul:1024 op=matmul
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=53287.761576457306 seconds=0.0007083941018208861
+           steps(us): dispatch=74.031  device_span=6.329  sync=815.424  e2e=889.455
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.973  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=195512.57706967692 seconds=0.000193075742572546
+           steps(us): dispatch=47.881  device_span=83.77  sync=23.541  e2e=71.422
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.076  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-四、把结果放到同一台机器对比
-在 ARM 机器上：
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=matmul:2048 op=matmul
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=175385.03399259332 seconds=0.0008609340293332934
+           steps(us): dispatch=64.69  device_span=5.142  sync=789.243  e2e=853.933
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.813  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=150643.6836068888 seconds=0.001002331729978323
+           steps(us): dispatch=44.092  device_span=360.35  sync=300.12  e2e=344.211
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.01  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-bash
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=relu:4M op=relu
+  195.121.9.25: points=14.9  rate_mbs=159536.6081794827 seconds=0.0006309730233624578
+           steps(us): dispatch=61.551  device_span=5.004  sync=643.263  e2e=704.814
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.83  pmu=unavailable
+  localhost.localdomain: points=100.0  rate_mbs=1072221.8028380445 seconds=9.388290345668793e-05
+           steps(us): dispatch=29.83  device_span=50.9  sync=12.35  e2e=42.18
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.129  pmu=unavailable
+  点评: 本场景按完成速率排名：localhost.localdomain（100.0 分，1072221.803 MB/s）优于 195.121.9.25（14.9 分，159536.608 MB/s）。
 
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=relu:16M op=relu
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=599388.7713826081 seconds=0.0006717729847878218
+           steps(us): dispatch=27.02  device_span=5.626  sync=825.354  e2e=852.374
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.96  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=1509085.8975813456 seconds=0.0002668192610144615
+           steps(us): dispatch=28.37  device_span=104.92  sync=63.252  e2e=91.622
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.052  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-mkdir -p /home/h00842601/bench-ppu-final
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=gelu:4M op=gelu
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=158906.9925041028 seconds=0.0006334730423986912
+           steps(us): dispatch=55.94  device_span=4.608  sync=619.253  e2e=675.193
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.919  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=837229.9849488141 seconds=0.00012023374438285828
+           steps(us): dispatch=25.331  device_span=55.23  sync=16.011  e2e=41.342
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.117  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-scp -r root@<PPU_IP>:/home/s30027115/bench-ppu-final/*.json \
-  /home/h00842601/bench-ppu-final/
-然后：
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=gelu:16M op=gelu
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=704194.0397023374 seconds=0.00057179294526577
+           steps(us): dispatch=25.91  device_span=4.887  sync=528.033  e2e=553.943
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.846  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=1191348.0384717402 seconds=0.0003379811532795429
+           steps(us): dispatch=25.1  device_span=125.66  sync=94.343  e2e=119.443
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.039  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-bash
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=sigmoid:4M op=sigmoid
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=216451.30082512053 seconds=0.000465062097646296
+           steps(us): dispatch=26.57  device_span=5.155  sync=535.193  e2e=561.763
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.243  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=915420.0457080951 seconds=0.0001099640503525734
+           steps(us): dispatch=29.911  device_span=53.38  sync=13.46  e2e=43.371
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.09  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=sigmoid:16M op=sigmoid
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=663927.0559233065 seconds=0.0006064720219001174
+           steps(us): dispatch=25.59  device_span=5.035  sync=751.394  e2e=776.984
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.958  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=1440057.437106358 seconds=0.0002796091139316559
+           steps(us): dispatch=25.991  device_span=108.07  sync=67.612  e2e=93.604
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.031  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-cd /home/h00842601/host_cpu_bench
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=tanh:4M op=tanh
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=171800.01622354283 seconds=0.0005859329830855131
+           steps(us): dispatch=57.761  device_span=4.988  sync=534.752  e2e=592.513
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.934  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=896986.2203319675 seconds=0.00011222390457987785
+           steps(us): dispatch=27.301  device_span=49.55  sync=12.22  e2e=39.521
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.088  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-./run.sh compare \
-  /home/h00842601/bench-arm-final/*.json \
-  /home/h00842601/bench-ppu-final/*.json \
-  > /home/h00842601/compare-arm-ppu.txt
-如果输出太长：
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=tanh:16M op=tanh
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=527016.4228554107 seconds=0.0007640239782631397
+           steps(us): dispatch=53.56  device_span=5.056  sync=706.494  e2e=760.054
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.85  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=1479204.41431686 seconds=0.0002722092904150486
+           steps(us): dispatch=25.781  device_span=105.53  sync=64.712  e2e=90.493
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.054  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-bash
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=softmax:32x4096 op=softmax
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=5940.79470122625 seconds=0.0005295129958540201
+           steps(us): dispatch=31.03  device_span=4.788  sync=443.822  e2e=474.852
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.518  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=37296.89132397927 seconds=8.434290066361427e-05
+           steps(us): dispatch=25.781  device_span=44.4  sync=12.4  e2e=38.181
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.018  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=softmax:8x8192 op=softmax
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=2606.656068714315 seconds=0.0006034029647707939
+           steps(us): dispatch=27.87  device_span=5.694  sync=475.873  e2e=503.743
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.448  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=19000.071554892318 seconds=8.278200402855873e-05
+           steps(us): dispatch=23.421  device_span=41.92  sync=11.731  e2e=35.152
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.006  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-less /home/h00842601/compare-arm-ppu.txt
-或者只挑核心场景：
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=layer_norm:32x4096 op=layer_norm
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=5364.813069401523 seconds=0.0005863630212843418
+           steps(us): dispatch=34.21  device_span=4.858  sync=429.532  e2e=463.742
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.531  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=26261.68951637709 seconds=0.000119783915579319
+           steps(us): dispatch=37.432  device_span=57.48  sync=13.091  e2e=50.523
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.004  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-bash
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=layer_norm:8x8192 op=layer_norm
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=2770.4292480383074 seconds=0.0005677329609170556
+           steps(us): dispatch=30.35  device_span=4.754  sync=442.542  e2e=472.892
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.159  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=13824.44795736826 seconds=0.00011377409100532532
+           steps(us): dispatch=35.001  device_span=55.28  sync=12.541  e2e=47.542
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.002  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=batch_norm:8x64x32x32 op=batch_norm
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=53509.94219945726 seconds=0.00023515091743320227
+           steps(us): dispatch=44.07  device_span=66.154  sync=335.482  e2e=379.552
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.569  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=58854.555435280105 seconds=0.0002137967385351658
+           steps(us): dispatch=69.733  device_span=95.44  sync=13.851  e2e=83.584
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.033  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-./run.sh compare \
-  /home/h00842601/bench-arm-final/dataloader.json \
-  /home/h00842601/bench-arm-final/preprocess.json \
-  /home/h00842601/bench-arm-final/tokenize.json \
-  /home/h00842601/bench-arm-final/agent.json \
-  /home/h00842601/bench-arm-final/torch-ops.json \
-  /home/h00842601/bench-arm-final/graph-transformer.json \
-  /home/h00842601/bench-ppu-final/dataloader.json \
-  /home/h00842601/bench-ppu-final/preprocess.json \
-  /home/h00842601/bench-ppu-final/tokenize.json \
-  /home/h00842601/bench-ppu-final/agent.json \
-  /home/h00842601/bench-ppu-final/torch-ops.json \
-  /home/h00842601/bench-ppu-final/graph-transformer.json
-五、参数对齐说明
-两边现在都是：
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=conv2d:1x3x224x224 op=conv2d
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=7063.546111610058 seconds=0.0005114530213177204
+           steps(us): dispatch=130.091  device_span=5.301  sync=373.312  e2e=503.403
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.257  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=11110.408813663693 seconds=0.00032516103237867355
+           steps(us): dispatch=100.073  device_span=144.72  sync=23.591  e2e=123.664
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.027  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-项	ARM	PPU
-CPU 范围	0-15（16 逻辑核，NUMA0）	64-79（16 逻辑核，NUMA4）
-agent	16 worker	16 worker
-link CPU	0-3	64-67
-C iters	20	20
-设备	NPU0	物理 PPU2 → 逻辑 0
-numpy	2048 / 16M，3 iter	同
-codec	128M	同
-torch-ops	top20，3 iter	同
-graph	4 block，3 iter	同
-pinned	5 size，20 iter	同
-pipeline	add，32M	同
-六、唯一要单独说明的
-PPU 的 h2d/d2h 512M 仍然会是：
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=conv2d:1x64x56x56 op=conv2d
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=7488.570198787481 seconds=0.0006432330701500177
+           steps(us): dispatch=55.66  device_span=5.086  sync=397.401  e2e=453.061
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.433  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=20328.91426831238 seconds=0.00023694802075624466
+           steps(us): dispatch=79.722  device_span=105.05  sync=13.861  e2e=93.583
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.004  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-代码块
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=max_pool2d:1x64x112x112 op=max_pool2d
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=40332.20732372999 seconds=0.00047772203106433153
+           steps(us): dispatch=70.261  device_span=4.428  sync=486.452  e2e=556.713
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.039  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=193889.62520133844 seconds=9.937398135662079e-05
+           steps(us): dispatch=29.561  device_span=49.23  sync=12.2  e2e=41.761
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.007  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=avg_pool2d:1x64x112x112 op=avg_pool2d
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=65451.19446369189 seconds=0.0002943809377029538
+           steps(us): dispatch=61.361  device_span=5.064  sync=454.582  e2e=515.943
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.652  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=243913.89600421154 seconds=7.899338379502296e-05
+           steps(us): dispatch=21.261  device_span=39.08  sync=11.8  e2e=33.061
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.009  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-32M  ≈ 20 GB/s
-512M ≈ 9 GB/s
-这个不是失败，是 PPU 大块拷贝特性；对比表里保留原值，不要强行改。
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=embedding:32x1024 op=embedding
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=492.87906222193703 seconds=0.0007977940840646625
+           steps(us): dispatch=63.75  device_span=86.847  sync=897.085  e2e=960.835
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.953  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=1227.725852043292 seconds=0.00032027997076511383
+           steps(us): dispatch=44.572  device_span=133.41  sync=71.963  e2e=116.535
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.044  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-跑完后把两边的 tail -1 和 compare-arm-ppu.txt 发我，我可以直接给你整理成最终对照表和结论。
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=embedding:8x1024 op=embedding
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=114.11405232144672 seconds=0.0008614539401605725
+           steps(us): dispatch=56.54  device_span=4.738  sync=766.504  e2e=823.044
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.802  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=700.0959495554207 seconds=0.0001404150389134884
+           steps(us): dispatch=43.991  device_span=68.17  sync=13.56  e2e=57.551
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.058  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
+
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=dropout:4M op=dropout
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=92081.73394177282 seconds=0.0010931950528174639
+           steps(us): dispatch=95.691  device_span=5.946  sync=756.564  e2e=852.255
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.822  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=751813.8039326824 seconds=0.0001338939182460308
+           steps(us): dispatch=38.912  device_span=65.7  sync=12.941  e2e=51.853
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.061  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
+
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=dropout:16M op=dropout
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=322363.3943439632 seconds=0.001249066088348627
+           steps(us): dispatch=158.411  device_span=4.878  sync=725.043  e2e=883.454
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.788  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=1211820.8449550418 seconds=0.0003322712145745754
+           steps(us): dispatch=38.271  device_span=133.65  sync=78.812  e2e=117.083
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.038  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
+
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=cat:2048 op=cat
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=220664.78151618154 seconds=0.0006842729635536671
+           steps(us): dispatch=72.74  device_span=5.274  sync=777.034  e2e=849.774
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.981  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=866963.7293777441 seconds=0.00017416523769497871
+           steps(us): dispatch=31.261  device_span=76.46  sync=30.101  e2e=61.362
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.042  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
+
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=transpose:2048 op=transpose
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=190884.4148362742 seconds=0.0005273520946502686
+           steps(us): dispatch=12.67  device_span=4.376  sync=512.843  e2e=525.513
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.769  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=2253442.949169017 seconds=4.467088729143143e-05
+           steps(us): dispatch=9.46  device_span=28.31  sync=11.92  e2e=21.38
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.207  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
+
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=transpose:4096 op=transpose
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=472545.54538741347 seconds=0.0008520939154550433
+           steps(us): dispatch=37.95  device_span=4.598  sync=740.974  e2e=778.924
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.73  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=9097032.450186584 seconds=4.426203668117523e-05
+           steps(us): dispatch=9.081  device_span=27.92  sync=11.49  e2e=20.571
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.22  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
+
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=reshape:2048 op=reshape
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=204532.86774370642 seconds=0.0004921619547531009
+           steps(us): dispatch=42.7  device_span=5.559  sync=914.884  e2e=957.584
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.002  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=2524026.5991848283 seconds=3.9882026612758636e-05
+           steps(us): dispatch=9.101  device_span=26.73  sync=11.2  e2e=20.301
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.249  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
+
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=reshape:4096 op=reshape
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=473011.8084340699 seconds=0.000851253978908062
+           steps(us): dispatch=38.541  device_span=5.981  sync=839.064  e2e=877.605
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.748  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=10006030.39280622 seconds=4.0241051465272903e-05
+           steps(us): dispatch=8.3  device_span=26.84  sync=11.18  e2e=19.48
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.239  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
+
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=index_select:100k x 64 op=index_select
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=171901.47459668593 seconds=0.0008935350924730301
+           steps(us): dispatch=74.24  device_span=4.896  sync=590.103  e2e=664.343
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.76  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=392314.22905485204 seconds=0.0003915228880941868
+           steps(us): dispatch=40.801  device_span=151.66  sync=94.643  e2e=135.445
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.024  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
+
+scene=torch-ops kind=torch shape=1x0x0x0 iters=3 variant=scaled_dot_product_attention:1x8x512x64 op=scaled_dot_product_attention
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=12539.962799640101 seconds=0.0010034249862655997
+           steps(us): dispatch=151.581  device_span=14.106  sync=723.243  e2e=874.824
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.821  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=36711.483771172694 seconds=0.0003427513875067234
+           steps(us): dispatch=47.522  device_span=139.49  sync=76.803  e2e=124.325
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.989  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
+
+scene=codec kind=codec shape=1x0x0x0 iters=1 variant=video-decode bytes=1865631
+  localhost.localdomain: points=100.0  rate_mbs=35.1236560047839 seconds=0.05311608221381903
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=2.503  pmu=unavailable
+
+scene=codec kind=codec shape=1x0x0x0 iters=1 variant=video-encode bytes=1865631
+  localhost.localdomain: points=100.0  rate_mbs=10.338436316788863 seconds=0.18045581970363855
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=4.667  pmu=unavailable
+
