@@ -1,191 +1,697 @@
-这次 arm_info (1).txt 采集完整了：ARM 的 launch / graph / operator 都成功，且 checksum 与 PPU 一致；内存信息在 Docker 里没采到，按你说明用同一台服务器之前 arm_info.txt 的数据补：32 × 64GB DDR4-3200，总容量 2TB。
+CPU 分数（越高越好，100 = 本轮该集合里最快）
+  points = 100 * rate / best_rate_in_this_compare; single-core score = geometric mean of kind=cpu scenes with cpu_util>=0.2; multi-core score = geometric mean of kind=mt scenes with cpu_util>=1.0; scenes with different method/host_mem/build.native/checksum get points=null; IPC/miss/mhz are explain-only
 
-官方 compare 结果：
+  cpu= 96.6  mt=100.0  localhost.localdomain  (x86_64 localhost.localdomain  n=3/1)
+  cpu= 96.6  mt=100.0  localhost.localdomain  (x86_64 localhost.localdomain  n=3/1)
+  cpu= 96.6  mt=100.0  localhost.localdomain  (x86_64 localhost.localdomain  n=3/1)
+  cpu= 96.6  mt=100.0  localhost.localdomain  (x86_64 localhost.localdomain  n=3/1)
+  cpu= 96.6  mt=100.0  localhost.localdomain  (x86_64 localhost.localdomain  n=3/1)
+  cpu= 96.6  mt=100.0  localhost.localdomain  (x86_64 localhost.localdomain  n=3/1)
+  cpu= 96.6  mt=100.0  localhost.localdomain  (x86_64 localhost.localdomain  n=3/1)
+  cpu= 96.6  mt=100.0  localhost.localdomain  (x86_64 localhost.localdomain  n=3/1)
+  cpu= 96.6  mt=100.0  localhost.localdomain  (x86_64 localhost.localdomain  n=3/1)
+  cpu= 96.6  mt=100.0  localhost.localdomain  (x86_64 localhost.localdomain  n=3/1)
+  cpu= 96.6  mt=100.0  localhost.localdomain  (x86_64 localhost.localdomain  n=3/1)
+  cpu= 96.6  mt=100.0  localhost.localdomain  (x86_64 localhost.localdomain  n=3/1)
+  cpu= 96.6  mt=100.0  localhost.localdomain  (x86_64 localhost.localdomain  n=3/1)
+  cpu= 96.6  mt=100.0  localhost.localdomain  (x86_64 localhost.localdomain  n=3/1)
+  cpu= 96.6  mt=100.0  localhost.localdomain  (x86_64 localhost.localdomain  n=3/1)
+  cpu= 96.6  mt=100.0  localhost.localdomain  (x86_64 localhost.localdomain  n=3/1)
+  cpu= 96.6  mt=100.0  localhost.localdomain  (x86_64 localhost.localdomain  n=3/1)
+  cpu= 96.6  mt=100.0  localhost.localdomain  (x86_64 localhost.localdomain  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
+  cpu= 80.8  mt= 96.1  195.121.9.25  (aarch64 195.121.9.25  n=3/1)
 
-代码块
+  idle_check  localhost.localdomain  cpu=240 busy_pct=0.0 threshold=5.0
+  idle_check  localhost.localdomain  cpu=240 busy_pct=0.0 threshold=5.0
+  idle_check  localhost.localdomain  cpu=240 busy_pct=0.99 threshold=5.0
+  idle_check  localhost.localdomain  cpu=240 busy_pct=1.0 threshold=5.0
+  idle_check  195.121.9.25  cpu=368 busy_pct=1.0 threshold=5.0
+  idle_check  195.121.9.25  cpu=-1 busy_pct=0.926 threshold=5.0
+  idle_check  195.121.9.25  cpu=368 busy_pct=0.0 threshold=5.0
+  idle_check  195.121.9.25  cpu=-1 busy_pct=0.923 threshold=5.0
+  idle_check  195.121.9.25  cpu=368 busy_pct=0.0 threshold=5.0
+  idle_check  195.121.9.25  cpu=368 busy_pct=1.0 threshold=5.0
+  device_check  195.121.9.25  ok=True backend=ascend device_id=3
+           ascend: 8 NPU(s) probed (per-device); ascend npu3 util=0.0% mem=-1/-1MB procs=0 idle | claimed ascend id=3
+  device_check  195.121.9.25  ok=True backend=ascend device_id=3
+           ascend: 8 NPU(s) probed (per-device); ascend npu3 util=0.0% mem=-1/-1MB procs=0 idle | claimed ascend id=3
 
+  build  localhost.localdomain  native=False cc=gcc 13.3.0
+  build  localhost.localdomain  native=False cc=python 3.12.3
+  build  localhost.localdomain  native=False cc=python 3.12.3
+  build  localhost.localdomain  native=False cc=python 3.12.3
+  build  localhost.localdomain  native=False cc=python 3.12.3
+  build  localhost.localdomain  native=False cc=python 3.12.3
+  build  localhost.localdomain  native=False cc=gcc 13.3.0
+  build  localhost.localdomain  native=False cc=python 3.12.3
+  build  localhost.localdomain  native=False cc=python 3.12.3
+  build  localhost.localdomain  native=False cc=python 3.12.3
+  build  localhost.localdomain  native=False cc=python 3.12.3
+  build  localhost.localdomain  native=False cc=python 3.12.3
+  build  localhost.localdomain  native=False cc=python 3.12.3
+  build  localhost.localdomain  native=False cc=python 3.12.3
+  build  localhost.localdomain  native=False cc=python 3.12.3
+  build  localhost.localdomain  native=False cc=gcc 13.3.0
+  build  localhost.localdomain  native=False cc=gcc 13.3.0
+  build  localhost.localdomain  native=False cc=python 3.12.3
+  build  195.121.9.25  native=False cc=gcc 12.3.1 (openEuler 12.3.1-111.oe2403sp3)
+  build  195.121.9.25  native=False cc=python 3.11.6
+  build  195.121.9.25  native=False cc=python 3.11.6
+  build  195.121.9.25  native=False cc=python 3.11.6
+  build  195.121.9.25  native=False cc=python 3.11.6
+  build  195.121.9.25  native=False cc=python 3.11.6
+  build  195.121.9.25  native=False cc=gcc 12.3.1 (openEuler 12.3.1-111.oe2403sp3)
+  build  195.121.9.25  native=False cc=gcc 12.3.1 (openEuler 12.3.1-111.oe2403sp3)
+  build  195.121.9.25  native=False cc=python 3.11.6
+  build  195.121.9.25  native=False cc=python 3.11.6
+  build  195.121.9.25  native=False cc=python 3.11.6
+  build  195.121.9.25  native=False cc=python 3.11.6
+  build  195.121.9.25  native=False cc=gcc 12.3.1 (openEuler 12.3.1-111.oe2403sp3)
+  build  195.121.9.25  native=False cc=python 3.11.6
+  build  195.121.9.25  native=False cc=python 3.11.6
+  build  195.121.9.25  native=False cc=python 3.11.6
+  build  195.121.9.25  native=False cc=python 3.11.6
+  build  195.121.9.25  native=False cc=gcc 12.3.1 (openEuler 12.3.1-111.oe2403sp3)
+  build  195.121.9.25  native=False cc=gcc 12.3.1 (openEuler 12.3.1-111.oe2403sp3)
+  build  195.121.9.25  native=False cc=python 3.11.6
 
-CPU 总分：PPU 100.0  vs  ARM 38.1
-MT  总分：PPU 100.0  vs  ARM 19.8
-100 = 本轮对比里最快，不是绝对性能。
+  host_info  localhost.localdomain  Hygon C86-4G (OPN:7490)  sockets=2 cores/socket=64 threads/core=2  cpus=256  numa=8  mem=1507GiB
+  host_info  localhost.localdomain  Hygon C86-4G (OPN:7490)  sockets=2 cores/socket=64 threads/core=2  cpus=256  numa=8  mem=1507GiB
+  host_info  localhost.localdomain  Hygon C86-4G (OPN:7490)  sockets=2 cores/socket=64 threads/core=2  cpus=256  numa=8  mem=1507GiB
+  host_info  localhost.localdomain  Hygon C86-4G (OPN:7490)  sockets=2 cores/socket=64 threads/core=2  cpus=256  numa=8  mem=1507GiB
+  host_info  localhost.localdomain  Hygon C86-4G (OPN:7490)  sockets=2 cores/socket=64 threads/core=2  cpus=256  numa=8  mem=1507GiB
+  host_info  localhost.localdomain  Hygon C86-4G (OPN:7490)  sockets=2 cores/socket=64 threads/core=2  cpus=256  numa=8  mem=1507GiB
+  host_info  localhost.localdomain  Hygon C86-4G (OPN:7490)  sockets=2 cores/socket=64 threads/core=2  cpus=256  numa=8  mem=1507GiB
+  host_info  localhost.localdomain  Hygon C86-4G (OPN:7490)  sockets=2 cores/socket=64 threads/core=2  cpus=256  numa=8  mem=1507GiB
+  host_info  localhost.localdomain  Hygon C86-4G (OPN:7490)  sockets=2 cores/socket=64 threads/core=2  cpus=256  numa=8  mem=1507GiB
+  host_info  localhost.localdomain  Hygon C86-4G (OPN:7490)  sockets=2 cores/socket=64 threads/core=2  cpus=256  numa=8  mem=1507GiB
+  host_info  localhost.localdomain  Hygon C86-4G (OPN:7490)  sockets=2 cores/socket=64 threads/core=2  cpus=256  numa=8  mem=1507GiB
+  host_info  localhost.localdomain  Hygon C86-4G (OPN:7490)  sockets=2 cores/socket=64 threads/core=2  cpus=256  numa=8  mem=1507GiB
+  host_info  localhost.localdomain  Hygon C86-4G (OPN:7490)  sockets=2 cores/socket=64 threads/core=2  cpus=256  numa=8  mem=1507GiB
+  host_info  localhost.localdomain  Hygon C86-4G (OPN:7490)  sockets=2 cores/socket=64 threads/core=2  cpus=256  numa=8  mem=1507GiB
+  host_info  localhost.localdomain  Hygon C86-4G (OPN:7490)  sockets=2 cores/socket=64 threads/core=2  cpus=256  numa=8  mem=1507GiB
+  host_info  localhost.localdomain  Hygon C86-4G (OPN:7490)  sockets=2 cores/socket=64 threads/core=2  cpus=256  numa=8  mem=1507GiB
+  host_info  localhost.localdomain  Hygon C86-4G (OPN:7490)  sockets=2 cores/socket=64 threads/core=2  cpus=256  numa=8  mem=1507GiB
+  host_info  localhost.localdomain  Hygon C86-4G (OPN:7490)  sockets=2 cores/socket=64 threads/core=2  cpus=256  numa=8  mem=1507GiB
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  host_info  195.121.9.25  Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz  sockets=2 cores/socket=96 threads/core=2  cpus=384  numa=4  mem=2261GiB  dimm=24x96GB total=2304GB DDR5@5600MT/s  gov=performance
+  WARN: 两台机器硬件口径不同（不直接改分，但会解释速率差异）：
+         CPU model: localhost.localdomain=Hygon C86-4G (OPN:7490) vs 195.121.9.25=Kunpeng 950 7592C To Be Filled By O.E.M. CPU @ 2.3GHz
+         cores/socket: localhost.localdomain=64 vs 195.121.9.25=96
+         NUMA nodes: localhost.localdomain=8 vs 195.121.9.25=4
+         memory total: localhost.localdomain=1507GiB vs 195.121.9.25=2261GiB
+         DIMM total: localhost.localdomain=None vs 195.121.9.25=2304.0
+         DIMM speed: localhost.localdomain=None vs 195.121.9.25=5600
+         DIMM configured speed: localhost.localdomain=None vs 195.121.9.25=5600
+         DIMM type: localhost.localdomain=None vs 195.121.9.25=DDR5
+         CPU max MHz: localhost.localdomain=None vs 195.121.9.25=2300.0
+         CPU governor: localhost.localdomain= vs 195.121.9.25=performance
 
-一、总体分数
-场景	PPU	ARM	PPU/ARM 倍率
-CPU 总分	100.0	38.1	约 2.63×（单核综合）
-MT 总分（agent）	100.0	19.8	5.05×
-dataloader	100.0	51.0	1.96×
-preprocess	100.0	22.7	4.41×
-tokenize	100.0	47.6	2.10×
-h2d	100.0	75.5	1.32×
-d2h	100.0	59.3	1.69×
-launch	100.0	62.8	1.59×
-graph	100.0	54.8	1.82×
-operator	100.0	70.2	1.42×
-dispatch	100.0	75.4	1.33×
-这次和上一版最大的不同：ARM 的设备 Add 路径全部可用了，launch/graph/operator 不再是 skip；因此设备场景终于能真正对比。
+scene=agent kind=mt shape=16x64x128x128 iters=50
+  195.121.9.25: points=96.1  rate_mbs=60478.956 seconds=56.812934
+           解释  ipc=3.294  miss_rate=0.0589  mhz=2304.5  cpu_util=15.942  pmu=ok
+  localhost.localdomain: points=100.0  rate_mbs=62964.84 seconds=54.56993
+           解释  ipc=2.968  miss_rate=0.0  mhz=3019.0  cpu_util=15.819  pmu=ok
+  点评: 本场景按完成速率排名：localhost.localdomain（100.0 分，62964.840 MB/s）优于 195.121.9.25（96.1 分，60478.956 MB/s）。
+  点评: 195.121.9.25 miss_rate 更高（0.059 vs 0.000），更像卡在缓存/内存，而不只是频率。
+  点评: 195.121.9.25 实测 mhz=2304，低于 localhost.localdomain 的 3019，成绩差时先核对是否降频、没绑到 performance。
+  点评: agent（step=5）是并发 serving/agent 微观模型：encode + 内存受限 decode + 共享权重。n=worker 线程，cpu_util>1 属正常，看聚合吞吐随核数扩展。
 
-二、硬件信息
-项	PPU	ARM
-CPU	Hygon C86-4G (OPN:7490)	Kunpeng-920
-架构	x86_64	aarch64
-sockets	2	4
-cores/socket	64	48
-threads/core	2（SMT）	1
-逻辑 CPU	256	192
-NUMA	8	8
-L3	16MiB（lscpu 单实例）	192MiB（总量）
-内存总量	1507GiB	2014GiB*
-可用内存	1462GiB（约 97% free）	979GiB（约 49% free）
-DIMM	24 × 64GB	32 × 64GB*
-内存类型/速率	DDR5 5600 / 配置 4400 MT/s	DDR4 3200 / 配置 3200 MT/s*
-通道	每 socket 12 通道（P0/P1 A–L）	32 条；4 socket，约 8 通道/socket*
-OS / 内核	Alibaba Cloud Linux V3 / 5.10.134	openEuler 22.03 / 5.10.0
-glibc / gcc	2.32 / gcc 10.2.1	2.38 / gcc 11.4.0
-build.native	false	false
-设备	8 × PPU 147456MB，全部 idle，选中 0	8 × Ascend 65536MB；0–3、7 busy，选中 4
-* ARM 的 host_info.memory.dimms 在 Docker 里是 dmidecode not installed，所以 DIMM 容量/速率用同一台服务器之前 arm_info.txt 的数据补；CPU/NUMA/总内存来自本次报告。
+scene=codec kind=codec shape=1x0x0x0 iters=1 variant=base64-encode bytes=134217728
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=383.89810071835257 seconds=0.34961810894310474
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=2.907  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=448.11260590033686 seconds=0.29951785830780864
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=2.707  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-两边 --cpu 64 --n 8 都在同一 NUMA 节点内：
+scene=codec kind=codec shape=1x0x0x0 iters=1 variant=base64-decode bytes=134217728
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=394.8344420065879 seconds=0.4532455960288644
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=3.056  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=553.8141230220773 seconds=0.3231354430317879
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=2.938  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-PPU：node 4，64-79,192-207；
-ARM：node 2，48-71。
-所以 agent 不是跨 NUMA，也不是单核绑核问题。
+scene=codec kind=codec shape=1x0x0x0 iters=1 variant=gzip-decode bytes=134217728
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=332.31853017980006 seconds=0.40394661389291286
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.998  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=162.92059125661814 seconds=0.8239529267884791
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.996  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-三、CPU 场景数据
-场景（倍率）	平台	points	rate_mbs	units/s	seconds	IPC	miss_rate	MHz	cpu_util
-dataloader（1.96×）	PPU	100.0	82,194.5	39,492.8 batches/s	0.1621	4.533	0.0000	3018.1	0.994
-ARM	51.0	41,957.5	20,159.7 batches/s	0.3175	2.485	0.0298	2602.0	0.998
-preprocess（4.41×）	PPU	100.0	2,070.7	493.7 samples/s	12.963	2.432	0.0000	3014.7	0.995
-ARM	22.7	469.8	112.0 samples/s	57.134	0.346	0.8837	2601.9	0.998
-tokenize（2.10×）	PPU	100.0	198.7	198,667,647 tokens/s	0.5278	3.742	0.0000	3016.3	0.994
-ARM	47.6	94.6	94,628,354 tokens/s	1.1081	1.761	0.0171	2602.4	0.998
-agent（5.05×）	PPU	100.0	31,727.8	945.6 tokens/s	433.184	2.978	0.0000	3014.3	7.958
-ARM	19.8	6,278.0	187.1 tokens/s	2189.233	0.605	0.0626	2603.6	7.987
-解读
-dataloader 1.96×、tokenize 2.10×：比较正常的 x86 vs Kunpeng 单核差距。
-preprocess 4.41×：ARM IPC 0.346，miss_rate 88.4%，这是最大异常；更像访存模式/编译向量化问题，不是单纯主频差。
-agent 5.05×：两边 cpu_util 7.96 / 7.99，8 线程都在跑；IPC 2.978 vs 0.605（约 4.9×），说明差距主要来自每周期有效工作和内存子系统，不是绑核。
-PPU 的 miss_rate=0：所有场景都是 0，连 preprocess/agent 也是 0；PPU 的 PMU 缓存 miss 事件很可能没映射上，不能据此说“PPU 没有 cache miss”。
-四、设备场景数据
-场景（倍率）	平台	points	rate_mbs	units/s	seconds	IPC	miss_rate	MHz	cpu_util	method	host_mem
-h2d（1.32×）	PPU	100.0	28,998.0	864.2 copies/s	0.9257	2.472	0.0000	3016.8	0.994	—	pinned
-ARM	75.5	21,895.7	652.5 copies/s	1.2260	0.643	0.0214	2625.0	0.504	—	pinned
-d2h（1.69×）	PPU	100.0	33,411.6	995.7 copies/s	0.8034	2.485	0.0000	3016.0	0.994	—	pinned
-ARM	59.3	19,828.4	590.9 copies/s	1.3538	0.627	0.0209	2619.6	0.469	—	pinned
-launch（1.59×）	PPU	100.0	3.866（名义）	322,191.4 launches/s	0.1589	0.890	0.0000	3017.9	0.994	add	—
-ARM	62.8	2.426（名义）	202,159.6 launches/s	0.2533	1.248	0.0045	2456.0	0.997	add	—
-graph（1.82×）	PPU	100.0	0.0	380,130.8 graph_ops/s	0.1347	0.841	0.0000	3017.7	0.994	add	—
-ARM	54.8	0.0	208,449.6 graph_ops/s	0.2456	0.729	0.0040	1885.8	0.998	add	—
-operator（1.42×）	PPU	100.0	19,680.0	293.3 ops/s	2.728	2.397	0.0000	3016.6	0.994	add	pinned
-ARM	70.2	13,821.2	206.0 ops/s	3.884	0.616	0.0204	2598.0	0.504	add	pinned
-dispatch（1.33×）	PPU	100.0	17.5（名义）	273,425.1 launches/s	0.1873	0.901	0.0000	3020.1	0.993	copy	—
-ARM	75.4	13.2（名义）	206,181.7 launches/s	0.2483	1.350	0.0034	2492.3	0.998	copy	—
-关键变化
-所有 device Add 场景这次都可比：
+scene=codec kind=codec shape=1x0x0x0 iters=1 variant=tar.gz-decode bytes=134217728
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=245.81191036960038 seconds=0.5461046610726044
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.851  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=158.42500174870727 seconds=0.8473357646726072
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.022  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-launch：两边 method=add，checksum 20,825,200 一致；
-graph：两边 method=add，checksum 370,800 一致；
-operator：两边 method=add、host_mem=pinned，checksum 1,812,172,845,168 一致；
-h2d/d2h：两边 pinned，checksum 一致；
-dispatch：两边 method=copy，checksum 一致。
-所以这次 compare 的 points 是有效的，不再被 method/host_mem/checksum 门槛挡掉。
+scene=codec kind=codec shape=1x0x0x0 iters=1 variant=video-decode bytes=1865632
+  195.121.9.25: points=100.0  rate_mbs=19.265440431562492 seconds=0.0968382740393281
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.89  pmu=unavailable
 
-PPU 的设备优势没有上一版那么大：
+scene=codec kind=codec shape=1x0x0x0 iters=1 variant=video-encode bytes=1865632
+  195.121.9.25: points=100.0  rate_mbs=6.776869522810577 seconds=0.2752940710633993
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=3.725  pmu=unavailable
 
-场景	上一版旧 ARM 数据	本版 arm_info (1)
-launch	PPU 5.93×	1.59×
-graph	无 ARM 数据	1.82×
-operator	PPU 3.48×	1.42×
-dispatch	无 ARM 数据	1.33×
-上一版 ARM 的 launch/operator 是旧环境/旧数据，不能再用；本版 ARM 的 Add 路径是正常的。
+scene=codec kind=codec shape=1x0x0x0 iters=1 variant=zstd-decode bytes=134217728
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=4260.446965593539 seconds=0.031503927893936634
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.715  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=3476.0261898365075 seconds=0.038613291922956705
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.814  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-ARM 的 launch/graph MHz 偏低：
+scene=d2h kind=copy shape=1x1x1x256 iters=2000 variant=1K bytes=1024 host_mem=pinned
+  195.121.9.25: points=100.0  rate_mbs=3.287 seconds=0.622991 host_mem=pinned
+           解释  ipc=0.596  miss_rate=0.0595  mhz=2304.5  cpu_util=0.058  pmu=ok  cpu_util < 0.2; not a CPU-compute score
+  点评: 195.121.9.25 的 cpu_util=0.06，核大部分时间在等，不能当成 CPU 算力对比。
+  点评: 拷贝场景（step=3）看 Host↔设备路径；cpu_util 低时应记为互连/DMA，而不是 CPU 弱。
 
-launch 2456MHz，graph 1885.8MHz；
-其它场景约 2600MHz；
-这不一定是降频，也可能是 PMU 在等待/调度时采样到的频率；但如果成绩差，先查 governor/频率。
-五、这轮数据说明什么
-1. CPU 单核：PPU 约 2.6×，不是 5×
-dataloader 1.96×、preprocess 4.41×、tokenize 2.10×，几何平均约 2.63×，对应 cpu=38.1。
+scene=d2h kind=copy shape=1x1x1x8192 iters=2000 variant=32K bytes=32768 host_mem=pinned
+  195.121.9.25: points=100.0  rate_mbs=114.929 seconds=0.570233 host_mem=pinned
+           解释  ipc=0.787  miss_rate=0.0613  mhz=2511.6  cpu_util=0.05  pmu=ok  cpu_util < 0.2; not a CPU-compute score
+  点评: 195.121.9.25 的 cpu_util=0.05，核大部分时间在等，不能当成 CPU 算力对比。
+  点评: 拷贝场景（step=3）看 Host↔设备路径；cpu_util 低时应记为互连/DMA，而不是 CPU 弱。
 
-2. agent 5.05× 是真实的，但不是绑核
-两边 cpu_util 7.958 / 7.987，8 线程都在跑；
-都在同一 NUMA 节点内；
-频率 3014 vs 2604MHz（1.16×），解释不了 5×；
-IPC 2.978 vs 0.605（4.9×） 才是主因，配合 ARM 6.26% 的 miss_rate。
-3. 理论内存带宽并不支持“ARM 天生只有 1/5”
-按 DMI 粗算：
+scene=d2h kind=copy shape=1x1x1x131072 iters=500 variant=512K bytes=524288 host_mem=pinned
+  195.121.9.25: points=100.0  rate_mbs=1357.237 seconds=0.193145 host_mem=pinned
+           解释  ipc=0.544  miss_rate=0.061  mhz=2357.4  cpu_util=0.055  pmu=ok  cpu_util < 0.2; not a CPU-compute score
+  点评: 195.121.9.25 的 cpu_util=0.06，核大部分时间在等，不能当成 CPU 算力对比。
+  点评: 拷贝场景（step=3）看 Host↔设备路径；cpu_util 低时应记为互连/DMA，而不是 CPU 弱。
 
-PPU：24 通道 × 4400 MT/s × 8B ≈ 845 GB/s
-ARM：32 通道 × 3200 MT/s × 8B ≈ 819 GB/s
-两者理论带宽接近，每个 NUMA 节点也接近（PPU 3 通道 ≈106GB/s，ARM 4 通道 ≈102GB/s）。所以 5× agent 不能简单归因于内存规格，更可能是：
+scene=d2h kind=copy shape=1x1x1x8388608 iters=50 variant=32M bytes=33554432 host_mem=pinned
+  195.121.9.25: points=100.0  rate_mbs=24760.313 seconds=0.067758 host_mem=pinned
+           解释  ipc=2.541  miss_rate=0.0166  mhz=2226.6  cpu_util=0.137  pmu=ok  cpu_util < 0.2; not a CPU-compute score
+  点评: 195.121.9.25 的 cpu_util=0.14，核大部分时间在等，不能当成 CPU 算力对比。
+  点评: 拷贝场景（step=3）看 Host↔设备路径；cpu_util 低时应记为互连/DMA，而不是 CPU 弱。
 
-ARM 上 agent/preprocess 的实际内存访问效率、预取/缓存行为；
-gcc 11.4 对 ARM 的向量化/代码生成；
-实际可达带宽、内存延迟、后台负载（ARM 可用内存只有 49%，PPU 97%）。
-4. preprocess 是最值得先查的异常
-4.41× 慢；
-IPC 0.346；
-miss_rate 88.4%；
-相比之下 dataloader/tokenize 只有约 2×。
-这更像访存模式/编译向量化问题，而不是 CPU 型号本身。建议在 ARM 上：
+scene=d2h kind=copy shape=1x1x1x134217728 iters=10 variant=512M bytes=536870912 host_mem=pinned
+  195.121.9.25: points=100.0  rate_mbs=22565.255 seconds=0.237919 host_mem=pinned
+           解释  ipc=3.159  miss_rate=0.0096  mhz=2293.6  cpu_util=0.478  pmu=ok
+  点评: 拷贝场景（step=3）看 Host↔设备路径；cpu_util 低时应记为互连/DMA，而不是 CPU 弱。
 
-bash
+scene=dataloader kind=cpu shape=8x64x128x128 iters=50
+  195.121.9.25: points=100.0  rate_mbs=28513.73 seconds=0.029197
+           解释  ipc=4.181  miss_rate=0.0168  mhz=2302.0  cpu_util=0.998  pmu=ok
+  localhost.localdomain: points=99.1  rate_mbs=28264.951 seconds=0.029454
+           解释  ipc=3.85  miss_rate=0.0  mhz=3012.5  cpu_util=0.994  pmu=ok
+  点评: 本场景按完成速率排名：195.121.9.25（100.0 分，28513.730 MB/s）优于 localhost.localdomain（99.1 分，28264.951 MB/s）。
+  点评: dataloader（step=2）是内存态 decode+pad/collate，不含磁盘。cpu_util 应接近 1。
 
+scene=graph-layers kind=graph shape=1x0x0x0 iters=1 variant=attention
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=1744.5938352882365 seconds=0.0017195979598909616
+           graph_mode=npu-graph
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.519  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=3803.077280535534 seconds=0.0007888348773121834
+           graph_mode=cuda-graph
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.039  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-perf stat -e cycles,instructions,cache-misses,cache-references,LLC-load-misses,LLC-loads \
-  ./host-cpu-bench --scene preprocess ...
+scene=graph-layers kind=graph shape=1x0x0x0 iters=1 variant=cnn
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=1729.2581074605541 seconds=0.0017348480178043246
+           graph_mode=npu-graph
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.521  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=3823.8237721678115 seconds=0.000784554984420538
+           graph_mode=cuda-graph
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.054  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-perf record -g ./host-cpu-bench --scene preprocess ...
-确认是 L1/L2/L3 还是 TLB/预取问题。
+scene=graph-layers kind=graph shape=1x0x0x0 iters=1 variant=mlp
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=1660.8085999218893 seconds=0.001806349027901888
+           graph_mode=npu-graph
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.527  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=3969.546518756674 seconds=0.0007557538338005543
+           graph_mode=cuda-graph
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.063  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-六、优势 / 劣势
-PPU（Hygon C86-4G + PPU）
-优势
+scene=graph-layers kind=graph shape=1x0x0x0 iters=1 variant=transformer
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=1392.848152721747 seconds=0.0021538600558415055
+           graph_mode=npu-graph
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.467  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=2063.4747751299833 seconds=0.0014538583345711231
+           graph_mode=cuda-graph
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=1.025  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
 
-CPU 单核和多核都强：CPU 100 vs 38.1，MT 100 vs 19.8。
-h2d/d2h 快：1.32×/1.69×，两边 pinned，可比。
-launch/graph 快：1.59×/1.82×；graph 380k vs 208k graph_ops/s。
-operator 快：1.42×，且 checksum 一致。
-dispatch 略快：1.33×。
-硬件规格强：DDR5-4400、每 socket 12 通道、2×64C/128T、1.5TB 内存；单卡 144GB。
-不足
+scene=h2d kind=copy shape=1x1x1x256 iters=2000 variant=1K bytes=1024 host_mem=pinned
+  195.121.9.25: points=100.0  rate_mbs=4.89 seconds=0.418846 host_mem=pinned
+           解释  ipc=0.69  miss_rate=0.0408  mhz=2087.4  cpu_util=0.067  pmu=ok  cpu_util < 0.2; not a CPU-compute score
+  点评: 195.121.9.25 的 cpu_util=0.07，核大部分时间在等，不能当成 CPU 算力对比。
+  点评: 拷贝场景（step=3）看 Host↔设备路径；cpu_util 低时应记为互连/DMA，而不是 CPU 弱。
 
-graph 状态与最新测试冲突：这份文件 graph 成功，但你最新反馈是 hggcGraphInstantiateWithParams 失败；graph 数据只能代表那次成功运行。
-miss_rate=0 全场景不可信，不能用来分析 cache。
-内存容量和 L3 小于 ARM：1.5TB vs 2TB，L3 16MiB vs 192MiB。
-编译器更老：gcc 10.2.1 vs ARM gcc 11.4；虽然 native=false 相同，但编译器差异会影响 CPU 代码。
-只测一张卡，没有 PCIe/NUMA/功耗/时钟锁定信息。
-ARM（Kunpeng-920 + Ascend）
-优势
+scene=h2d kind=copy shape=1x1x1x8192 iters=2000 variant=32K bytes=32768 host_mem=pinned
+  195.121.9.25: points=100.0  rate_mbs=497.62 seconds=0.131699 host_mem=pinned
+           解释  ipc=1.041  miss_rate=0.032  mhz=2189.3  cpu_util=0.138  pmu=ok  cpu_util < 0.2; not a CPU-compute score
+  点评: 195.121.9.25 的 cpu_util=0.14，核大部分时间在等，不能当成 CPU 算力对比。
+  点评: 拷贝场景（step=3）看 Host↔设备路径；cpu_util 低时应记为互连/DMA，而不是 CPU 弱。
 
-内存容量大：2TB、32×64GB DDR4-3200。
-L3 总量大：192MiB；agent 权重 33.5MB 在单 socket 内可容纳。
-设备 Add 路径这次正常：launch/graph/operator 都成功，checksum 与 PPU 一致。
-设备差距不大：h2d 75.5、d2h 59.3、launch 62.8、graph 54.8、operator 70.2、dispatch 75.4。
-agent 8 线程确实在跑，扩展正常。
-不足
+scene=h2d kind=copy shape=1x1x1x131072 iters=500 variant=512K bytes=524288 host_mem=pinned
+  195.121.9.25: points=100.0  rate_mbs=10725.806 seconds=0.02444 host_mem=pinned
+           解释  ipc=1.132  miss_rate=0.0259  mhz=2176.3  cpu_util=0.177  pmu=ok  cpu_util < 0.2; not a CPU-compute score
+  点评: 195.121.9.25 的 cpu_util=0.18，核大部分时间在等，不能当成 CPU 算力对比。
+  点评: 拷贝场景（step=3）看 Host↔设备路径；cpu_util 低时应记为互连/DMA，而不是 CPU 弱。
 
-CPU 单核弱：CPU 38.1；preprocess 只有 22.7。
-agent 只有 19.8：5.05× 慢；IPC 0.605，memory stall 明显。
-preprocess 异常：IPC 0.346、miss 88.4%，需要单独查。
-launch/graph MHz 偏低：2456/1886 vs 其它场景 2600，先查频率/governor。
-Docker 里内存信息缺失：DIMM 容量/速率是借用同一台服务器旧数据，报告本身没采到。
-可用内存只有 49%，NPU 0–3、7 有其它进程，整机不是完全干净。
-编译器 gcc 11.4 与 PPU gcc 10.2.1 不同，CPU 对比不是同编译器。
-共同不足
-只有一次 800 iters，没有 3–5 次中位数/方差。
-只测一张卡，没有 PCIe 拓扑、功耗、频率锁定。
-PPU 的 miss_rate=0 和 ARM 的 88% miss 都需要 perf stat 复核。
-PPU graph 的成功/失败状态不一致，不能把 graph 数字当当前能力。
-七、建议
-PPU graph 单独定位：用最新诊断跑 --scene graph，拿 rc + hggcGetErrorString；如果仍失败，不要用这份 graph 数据。
-ARM 重点查 preprocess/agent：
-perf stat/perf record 看 LLC、TLB、内存 stall；
-检查 gcc 11.4 是否对 NHWC→NCHW 做了向量化；
-对比同 NUMA 内的实际 STREAM 带宽。
-检查 ARM 频率：launch/graph 的 mhz 低于 2600，确认 governor、频率锁定、是否有其它进程。
-重复 3–5 次：tokenize 这轮 94.6，之前有 100.3/129.8，波动较大；用中位数。
-统一编译器：如果要做严格的 CPU 对比，尽量用同一 gcc 版本；至少把 build.cc 记录在报告里（现在已有）。
-Docker 内存信息：容器里加 dmidecode 或挂载 host 的 DMI 数据；否则 DIMM 信息只能借用 host 报告。
-总结： 这轮是可比性最好的一次。CPU 上 PPU 单核约 2.6×、agent 约 5.05×；设备上 PPU 只领先 1.3–1.8×，不是上一版的 3–6×。ARM 的真 Add 路径已经正常，checksum 全部一致；剩余最大问题是 ARM 的 preprocess/agent IPC 与 miss 异常，以及 PPU 最新 graph 状态不一致。
+scene=h2d kind=copy shape=1x1x1x8388608 iters=50 variant=32M bytes=33554432 host_mem=pinned
+  195.121.9.25: points=100.0  rate_mbs=25062.615 seconds=0.066941 host_mem=pinned
+           解释  ipc=2.493  miss_rate=0.0168  mhz=2276.5  cpu_util=0.133  pmu=ok  cpu_util < 0.2; not a CPU-compute score
+  点评: 195.121.9.25 的 cpu_util=0.13，核大部分时间在等，不能当成 CPU 算力对比。
+  点评: 拷贝场景（step=3）看 Host↔设备路径；cpu_util 低时应记为互连/DMA，而不是 CPU 弱。
+
+scene=h2d kind=copy shape=1x1x1x134217728 iters=10 variant=512M bytes=536870912 host_mem=pinned
+  195.121.9.25: points=100.0  rate_mbs=23909.453 seconds=0.224543 host_mem=pinned
+           解释  ipc=3.094  miss_rate=0.0098  mhz=2297.2  cpu_util=0.495  pmu=ok
+  点评: 拷贝场景（step=3）看 Host↔设备路径；cpu_util 低时应记为互连/DMA，而不是 CPU 弱。
+
+scene=numpy-compute kind=compute shape=1x0x0x0 iters=3 variant=matmul op=matmul
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=1029.1333266783295 seconds=0.036680122022517025
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=17.316  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=4287.341591945527 seconds=0.008804695215076208
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=16.163  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
+
+scene=numpy-compute kind=compute shape=1x0x0x0 iters=3 variant=add op=add
+  195.121.9.25: points=100.0  rate_mbs=19942.02543166234 seconds=0.015143390977755189
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=16.804  pmu=unavailable
+  localhost.localdomain: points=77.5  rate_mbs=15451.579380531695 seconds=0.019544273149222136
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=16.223  pmu=unavailable
+  点评: 本场景按完成速率排名：195.121.9.25（100.0 分，19942.025 MB/s）优于 localhost.localdomain（77.5 分，15451.579 MB/s）。
+
+scene=numpy-compute kind=compute shape=1x0x0x0 iters=3 variant=mul op=mul
+  195.121.9.25: points=100.0  rate_mbs=17521.844730880188 seconds=0.017235051025636494
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.998  pmu=unavailable
+  localhost.localdomain: points=86.1  rate_mbs=15088.374924257254 seconds=0.020014739129692316
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.994  pmu=unavailable
+  点评: 本场景按完成速率排名：195.121.9.25（100.0 分，17521.845 MB/s）优于 localhost.localdomain（86.1 分，15088.375 MB/s）。
+
+scene=numpy-compute kind=compute shape=1x0x0x0 iters=3 variant=exp op=exp
+  195.121.9.25: points=96.0  rate_mbs=2398.082845396935 seconds=0.08395314298104495
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.998  pmu=unavailable
+  localhost.localdomain: points=100.0  rate_mbs=2498.276840017641 seconds=0.08058618195354939
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.994  pmu=unavailable
+  点评: 本场景按完成速率排名：localhost.localdomain（100.0 分，2498.277 MB/s）优于 195.121.9.25（96.0 分，2398.083 MB/s）。
+
+scene=numpy-compute kind=compute shape=1x0x0x0 iters=3 variant=tanh op=tanh
+  195.121.9.25: points=100.0  rate_mbs=2888.4407690362054 seconds=0.06970078602898866
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.998  pmu=unavailable
+  localhost.localdomain: points=86.5  rate_mbs=2497.3991588283293 seconds=0.08061450300738215
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.995  pmu=unavailable
+  点评: 本场景按完成速率排名：195.121.9.25（100.0 分，2888.441 MB/s）优于 localhost.localdomain（86.5 分，2497.399 MB/s）。
+
+scene=numpy-compute kind=compute shape=1x0x0x0 iters=3 variant=sum op=sum
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=15456.363851849317 seconds=0.006512741092592478
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.997  pmu=unavailable
+  localhost.localdomain: points=None  rate_mbs=13635.525591356676 seconds=0.007382428739219904
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.995  pmu=unavailable
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=alloc:1K bytes=1024 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）; checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=157.0534580000357 seconds=6.520072929561138e-06 host_mem=pageable
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=33.23594788029744 seconds=3.081001341342926e-05 host_mem=pinned
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=199.204933014947 seconds=5.140434950590134e-06 host_mem=pageable
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=21.71703228932035 seconds=4.715193063020706e-05 host_mem=pinned
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）；checksum 不同：两边执行路径/工作量不一致
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=free:1K bytes=1024 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）
+  195.121.9.25: points=None  rate_mbs=0.0 seconds=1.2599630281329155e-06 host_mem=pageable
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=0.0 seconds=6.100162863731384e-07 host_mem=pinned
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=0.0 seconds=7.69738107919693e-07 host_mem=pageable
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=0.0 seconds=8.698552846908569e-07 host_mem=pinned
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=h2d:1K bytes=1024 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）
+  195.121.9.25: points=None  rate_mbs=1.5406766964093295 seconds=0.0006646430119872093 host_mem=pageable
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=1.0908540644931501 seconds=0.0009387140162289143 host_mem=pinned
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=7.293198246042511 seconds=0.00014040479436516762 host_mem=pageable
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=13.430708024454745 seconds=7.624318823218346e-05 host_mem=pinned
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=d2h:1K bytes=1024 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）
+  195.121.9.25: points=None  rate_mbs=2.109852451540109 seconds=0.00048534199595451355 host_mem=pageable
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=2.7866902485906704 seconds=0.0003674610052257776 host_mem=pinned
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=12.955168495248643 seconds=7.904181256890297e-05 host_mem=pageable
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=13.781449797899274 seconds=7.430277764797211e-05 host_mem=pinned
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=alloc:32K bytes=32768 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）; checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=12459.606777506795 seconds=2.6299385353922844e-06 host_mem=pageable
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=10469.202436608495 seconds=3.1299423426389694e-06 host_mem=pinned
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=12092.927337629146 seconds=2.7096830308437347e-06 host_mem=pageable
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=10403.42167026375 seconds=3.1497329473495483e-06 host_mem=pinned
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）；checksum 不同：两边执行路径/工作量不一致
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=free:32K bytes=32768 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）
+  195.121.9.25: points=None  rate_mbs=0.0 seconds=5.100155249238014e-07 host_mem=pageable
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=0.0 seconds=4.5995693653821945e-07 host_mem=pinned
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=0.0 seconds=7.296912372112274e-07 host_mem=pageable
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=0.0 seconds=6.700865924358368e-07 host_mem=pinned
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=h2d:32K bytes=32768 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）
+  195.121.9.25: points=None  rate_mbs=33.84026225236476 seconds=0.0009683140087872744 host_mem=pageable
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=764.8922036850048 seconds=4.284002352505922e-05 host_mem=pinned
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=754.8107756086112 seconds=4.341220483183861e-05 host_mem=pageable
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=832.90419924797 seconds=3.934185951948166e-05 host_mem=pinned
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=d2h:32K bytes=32768 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）
+  195.121.9.25: points=None  rate_mbs=96.24566700779847 seconds=0.00034046208020299673 host_mem=pageable
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=837.8403428772953 seconds=3.911007661372423e-05 host_mem=pinned
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=669.394368289185 seconds=4.8951711505651474e-05 host_mem=pageable
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=863.8865667067373 seconds=3.793090581893921e-05 host_mem=pinned
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=alloc:512K bytes=524288 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）; checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=283405.6778912904 seconds=1.8499558791518211e-06 host_mem=pageable
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=283387.84466212534 seconds=1.850072294473648e-06 host_mem=pinned
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=21173.880220457817 seconds=2.4761073291301727e-05 host_mem=pageable
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=204004.33173448523 seconds=2.569984644651413e-06 host_mem=pinned
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）；checksum 不同：两边执行路径/工作量不一致
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=free:512K bytes=524288 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）
+  195.121.9.25: points=None  rate_mbs=0.0 seconds=5.699694156646729e-07 host_mem=pageable
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=0.0 seconds=4.799803718924522e-07 host_mem=pinned
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=0.0 seconds=5.899928510189056e-07 host_mem=pageable
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=0.0 seconds=6.398186087608337e-07 host_mem=pinned
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=h2d:512K bytes=524288 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）
+  195.121.9.25: points=None  rate_mbs=626.3490862223767 seconds=0.000837053987197578 host_mem=pageable
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=7320.414666464832 seconds=7.16199865564704e-05 host_mem=pinned
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=4275.574678610823 seconds=0.0001226239837706089 host_mem=pageable
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=11171.52601969205 seconds=4.6930741518735886e-05 host_mem=pinned
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=d2h:512K bytes=524288 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）
+  195.121.9.25: points=None  rate_mbs=7669.513404739881 seconds=6.836000829935074e-05 host_mem=pageable
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=14877.211224210307 seconds=3.524101339280605e-05 host_mem=pinned
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=9904.987303973116 seconds=5.293171852827072e-05 host_mem=pageable
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=11072.42864574543 seconds=4.7350767999887466e-05 host_mem=pinned
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=alloc:32M bytes=33554432 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）; checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=7839803.512898456 seconds=4.2800093069672585e-06 host_mem=pageable
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=4199527.583292708 seconds=7.990049198269844e-06 host_mem=pinned
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=6515742.294776013 seconds=5.1497481763362885e-06 host_mem=pageable
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=849024.9206198576 seconds=3.952113911509514e-05 host_mem=pinned
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）；checksum 不同：两边执行路径/工作量不一致
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=free:32M bytes=33554432 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）
+  195.121.9.25: points=None  rate_mbs=0.0 seconds=5.800975486636162e-07 host_mem=pageable
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=0.0 seconds=4.5995693653821945e-07 host_mem=pinned
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=0.0 seconds=4.639849066734314e-06 host_mem=pageable
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=0.0 seconds=9.899958968162537e-07 host_mem=pinned
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=h2d:32M bytes=33554432 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）
+  195.121.9.25: points=None  rate_mbs=17578.726259203493 seconds=0.001908809063024819 host_mem=pageable
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=37526.8794274267 seconds=0.000894143944606185 host_mem=pinned
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=11305.34036516683 seconds=0.0029680160805583 host_mem=pageable
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=20171.780522224115 seconds=0.0016634343191981316 host_mem=pinned
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=d2h:32M bytes=33554432 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）
+  195.121.9.25: points=None  rate_mbs=23083.406337794433 seconds=0.0014536170056089759 host_mem=pageable
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=43910.621922118466 seconds=0.000764152966439724 host_mem=pinned
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=1589.0273367680331 seconds=0.02111633401364088 host_mem=pageable
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=1581.943108957191 seconds=0.021210896782577038 host_mem=pinned
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=alloc:512M bytes=536870912 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）; checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=8912193.87549789 seconds=6.0240039601922035e-05 host_mem=pageable
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=30783976.94667433 seconds=1.743994653224945e-05 host_mem=pinned
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=75084435.33746968 seconds=7.150229066610336e-06 host_mem=pageable
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=12031782.605500214 seconds=4.46210615336895e-05 host_mem=pinned
+           mode=alloc direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）；checksum 不同：两边执行路径/工作量不一致
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=free:512M bytes=536870912 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）
+  195.121.9.25: points=None  rate_mbs=0.0 seconds=1.1760974302887917e-05 host_mem=pageable
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=0.0 seconds=4.199100658297539e-07 host_mem=pinned
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=0.0 seconds=7.220078259706497e-06 host_mem=pageable
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=0.0 seconds=7.902272045612335e-07 host_mem=pinned
+           mode=free direction=-
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=h2d:512M bytes=536870912 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）
+  195.121.9.25: points=None  rate_mbs=37447.03227555009 seconds=0.01433680800255388 host_mem=pageable
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=329759.50503728265 seconds=0.0016280680429190397 host_mem=pinned
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=11665.486476234384 seconds=0.046022162307053804 host_mem=pageable
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=28379.82632005262 seconds=0.018917343113571405 host_mem=pinned
+           mode=copy direction=h2d
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）
+
+scene=pinned kind=copy shape=1x0x0x0 iters=1 variant=d2h:512M bytes=536870912 host_mem=pageable+pinned
+  不可直接对比: host 内存类型不同（pageable vs pinned）
+  195.121.9.25: points=None  rate_mbs=31403.01149390604 seconds=0.017096160096116364 host_mem=pageable
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  195.121.9.25: points=None  rate_mbs=80089.5594645358 seconds=0.0067033820087090135 host_mem=pinned
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=1667.2706939836398 seconds=0.3220058470033109 host_mem=pageable
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=1869.8674486359464 seconds=0.28711709612980485 host_mem=pinned
+           mode=copy direction=d2h
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：host 内存类型不同（pageable vs pinned）
+
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=add:4M op=add bytes=33554432 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=24744.517656255186 seconds=0.0013560349999999998 host_mem=pinned
+           us/unit=1356.03
+           stages: h2d=363.43us kernel=355.63us d2h=636.97us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=2553.103395171399 seconds=0.013142606 host_mem=pinned
+           us/unit=13142.61
+           stages: h2d=1828.27us kernel=61.60us d2h=11252.74us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
+
+scene=pipeline kind=operator shape=1x0x0x0 iters=1 variant=add:16M op=add bytes=134217728 method=unknown host_mem=pinned
+  不可直接对比: checksum 不同：两边执行路径/工作量不一致
+  195.121.9.25: points=None  rate_mbs=62117.70629888462 seconds=0.0021606999999999998 host_mem=pinned
+           us/unit=2160.70
+           stages: h2d=83.34us kernel=373.71us d2h=1703.65us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  localhost.localdomain: points=None  rate_mbs=2738.1354838172674 seconds=0.049017928 host_mem=pinned
+           us/unit=49017.93
+           stages: h2d=5483.61us kernel=150.81us d2h=43383.51us
+           解释  ipc=0.0  miss_rate=0.0  mhz=0.0  cpu_util=0.0  pmu=unavailable  cpu_util < 0.2; not a CPU-compute score
+  点评: 不可直接对比：checksum 不同：两边执行路径/工作量不一致
