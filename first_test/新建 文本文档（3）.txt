@@ -1,25 +1,6 @@
-PPU
-bash
-
-
-cd /home/s30027115/cpu-skill-main/host_cpu_bench
-
-CUDA_VISIBLE_DEVICES=7 ./run.sh run --scene pipeline \
-  --backend ppu \
-  --device 0 \
-  --cpu-range 240-255 \
-  --out /home/s30027115/pipeline-ppu.json
-如果 PPU7 忙，改成 CUDA_VISIBLE_DEVICES=6。
-
-跑完看 stages
-两边分别执行：
-
-bash
-
-
-python3 - <<'PY'
+root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench# python3 - <<'PY'
 import json
-p = "/home/h00842601/pipeline-arm.json"   # PPU 改成 /home/s30027115/pipeline-ppu.json
+p = "/home/s30027115/pipeline-ppu.json"
 d = json.load(open(p))
 for r in d["runs"]:
     stages = {s["name"]: s["us"] for s in r.get("stages", [])}
@@ -29,3 +10,38 @@ for r in d["runs"]:
           "d2h=", stages.get("d2h"),
           "total=", r.get("stage_total_us"))
 PY
+add:4M h2d= 1645.224 kernel= 61.422 d2h= 11306.216 total= 13012.862
+add:16M h2d= 5268.381 kernel= 138.715 d2h= 42633.172 total= 48040.268
+mul:4M h2d= 1606.112 kernel= 57.852 d2h= 620.37 total= 2284.334
+mul:16M h2d= 5338.033 kernel= 138.665 d2h= 2340.836 total= 7817.534
+matmul:1024 h2d= 254.218 kernel= 93.233 d2h= 5582.521 total= 5929.972
+matmul:2048 h2d= 1086.146 kernel= 364.702 d2h= 616.05 total= 2066.898
+relu:4M h2d= 956.511 kernel= 52.231 d2h= 863.358 total= 1872.1
+relu:16M h2d= 3030.199 kernel= 102.633 d2h= 2341.376 total= 5474.208
+gelu:4M h2d= 892.409 kernel= 54.962 d2h= 619.04 total= 1566.411
+gelu:16M h2d= 3254.436 kernel= 127.954 d2h= 2341.045 total= 5723.435
+sigmoid:4M h2d= 617.57 kernel= 55.841 d2h= 626.82 total= 1300.231
+sigmoid:16M h2d= 2567.333 kernel= 1236.231 d2h= 3398.65 total= 7202.214
+tanh:4M h2d= 1224.42 kernel= 402.703 d2h= 1318.933 total= 2946.056
+tanh:16M h2d= 4310.8 kernel= 1713.226 d2h= 3604.227 total= 9628.253
+softmax:32x4096 h2d= 1153.698 kernel= 1058.315 d2h= 1450.717 total= 3662.73
+softmax:8x8192 h2d= 483.336 kernel= 294.269 d2h= 460.585 total= 1238.19
+layer_norm:32x4096 h2d= 966.871 kernel= 795.226 d2h= 496.316 total= 2258.413
+layer_norm:8x8192 h2d= 360.432 kernel= 397.633 d2h= 453.235 total= 1211.3
+batch_norm:8x64x32x32 h2d= 1390.595 kernel= 1707.306 d2h= 1410.626 total= 4508.527
+conv2d:1x3x224x224 h2d= 94.343 kernel= 276.649 d2h= 510.186 total= 881.178
+conv2d:1x64x56x56 h2d= 84.323 kernel= 130.604 d2h= 61.022 total= 275.949
+max_pool2d:1x64x112x112 h2d= 232.858 kernel= 49.862 d2h= 81.293 total= 364.013
+avg_pool2d:1x64x112x112 h2d= 233.998 kernel= 43.042 d2h= 57.822 total= 334.862
+embedding:32x1024 h2d= 37.961 kernel= 137.014 d2h= 2328.335 total= 2503.31
+embedding:8x1024 h2d= 42.581 kernel= 64.402 d2h= 605.61 total= 712.593
+dropout:4M h2d= 954.721 kernel= 76.082 d2h= 634.39 total= 1665.193
+dropout:16M h2d= 3136.641 kernel= 548.148 d2h= 2477.851 total= 6162.64
+cat:2048 h2d= 1605.722 kernel= 123.854 d2h= 33394.142 total= 35123.718
+transpose:2048 h2d= 813.756 kernel= 46.742 d2h= 693.652 total= 1554.15
+transpose:4096 h2d= 2703.097 kernel= 40.881 d2h= 2420.888 total= 5164.866
+reshape:2048 h2d= 987.382 kernel= 26.49 d2h= 659.871 total= 1673.743
+reshape:4096 h2d= 3072.74 kernel= 23.681 d2h= 2365.046 total= 5461.467
+index_select:100k x 64 h2d= 1528.13 kernel= 175.406 d2h= 21995.223 total= 23698.759
+scaled_dot_product_attention:1x8x512x64 h2d= 245.368 kernel= 165.925 d2h= 100.793 total= 512.086
+root@localhost:/home/s30027115/cpu-skill-main/host_cpu_bench#
