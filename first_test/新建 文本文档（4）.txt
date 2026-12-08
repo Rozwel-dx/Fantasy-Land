@@ -1,59 +1,79 @@
-x86：
-  Running (#3) 998.specrand_is train base mytest-m64 threads:4 [2026-12-08 09:36:39]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-Success: 3x600.perlbench_s 3x602.gcc_s 3x605.mcf_s 3x620.omnetpp_s 3x623.xalancbmk_s 3x625.x264_s 3x631.deepsjeng_s 3x641.leela_s 3x648.exchange2_s 3x657.xz_s 3x998.specrand_is
-Producing Raw Reports
- label: mytest-m64
-  workload: train
-   metric: SPECspeed2017_int_base
-    format: raw -> /home/sq/cpu2017/result/CPU2017.030.intspeed.train.rsf
-Parsing flags for 600.perlbench_s base: done
-Parsing flags for 602.gcc_s base: done
-Parsing flags for 605.mcf_s base: done
-Parsing flags for 620.omnetpp_s base: done
-Parsing flags for 623.xalancbmk_s base: done
-Parsing flags for 625.x264_s base: done
-Parsing flags for 631.deepsjeng_s base: done
-Parsing flags for 641.leela_s base: done
-Parsing flags for 648.exchange2_s base: done
-Parsing flags for 657.xz_s base: done
-Doing flag reduction: done
-    format: CSV -> /home/sq/cpu2017/result/CPU2017.030.intspeed.train.csv
-    format: Text -> /home/sq/cpu2017/result/CPU2017.030.intspeed.train.txt
-The log for this run is in /home/sq/cpu2017/result/CPU2017.030.log
-
-runcpu finished at 2026-12-08 09:36:44; 1195 total seconds elapsed
-[speccpu] wrote w24-spec.json
-result scene=speccpu kind=spec step=1 skipped=1 spec_score=None spec_metric=SPECspeed2017_int_base seconds=359.100 runcpu_seconds=1195.469 size=train suite=intspeed reason=invalid run: #; 'reportable' flag not set during run                                       #; Input set must be 'refspeed' for a valid run (set to 'train' for this run) #; Unknown flags were used! See                                               #; https://www.spec.org/cpu2017/Docs/runcpu.html#flagsurl                #; for information about how to get rid of this error.                        #; #
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench#
-
-arm：
-  Running (#3) 998.specrand_is test base mytest-64 threads:8 [2026-12-08 17:30:26]
-/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_test_mytest-64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/s30027115/cpu2017/bin/specinvoke -d /home/s30027115/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_test_mytest-64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-Success: 3x600.perlbench_s 3x602.gcc_s 3x605.mcf_s 3x620.omnetpp_s 3x623.xalancbmk_s 3x625.x264_s 3x631.deepsjeng_s 3x641.leela_s 3x648.exchange2_s 3x657.xz_s 3x998.specrand_is
-Producing Raw Reports
- label: mytest-64
-  workload: test
-   metric: SPECspeed2017_int_base
-    format: raw -> /home/s30027115/cpu2017/result/CPU2017.014.intspeed.test.rsf
-Parsing flags for 600.perlbench_s base: done
-Parsing flags for 602.gcc_s base: done
-Parsing flags for 605.mcf_s base: done
-Parsing flags for 620.omnetpp_s base: done
-Parsing flags for 623.xalancbmk_s base: done
-Parsing flags for 625.x264_s base: done
-Parsing flags for 631.deepsjeng_s base: done
-Parsing flags for 641.leela_s base: done
-Parsing flags for 648.exchange2_s base: done
-Parsing flags for 657.xz_s base: done
-Doing flag reduction: done
-    format: CSV -> /home/s30027115/cpu2017/result/CPU2017.014.intspeed.test.csv
-    format: Text -> /home/s30027115/cpu2017/result/CPU2017.014.intspeed.test.txt
-The log for this run is in /home/s30027115/cpu2017/result/CPU2017.014.log
-
-runcpu finished at 2026-12-08 17:30:35; 785 total seconds elapsed
-[speccpu] wrote w24-spec-test.json
-result scene=speccpu kind=spec step=1 skipped=1 spec_score=None spec_metric=SPECspeed2017_int_base seconds=129.270 runcpu_seconds=785.376 size=test suite=intspeed reason=SPEC test size only validates build/run; no score (use train/ref)
-(base) [root@master-node host_cpu_bench]#
+场景	kind	测什么	主要单位	用显卡							
+speccpu	spec	SPEC CPU 2017 真实 benchmark	spec_score	否							
+dataloader	cpu	内存态 varint decode + pad/collate	batches/s	否							
+h2d	copy	Host→Device 真实拷贝	copies/s、MB/s	是							
+d2h	copy	Device→Host 真实拷贝	copies/s、MB/s	是							
+preprocess	cpu	NHWC fp32 → NCHW fp16	samples/s、MB/s	否							
+launch	launch	极小真 Add 的下发开销	launches/s、us/launch	是							
+dispatch	launch	64 次异步 D2D copy + 1 sync	launches/s、us/launch	是							
+graph	launch	64 节点 Add 图的 replay	graph_ops/s、us/graph	是							
+operator	operator	完整 Add：H2D A+B → Add → D2H	ops/s、MB/s	是							
+tokenize	cpu	稳态 BPE encode（单核）	tokens/s、MB/s	否							
+agent	mt	多会话 serving 微观模型	tokens/s、MB/s	否							
+											
+											
+											
+											
+场景	PPU	ARM	ARM/PPU 倍率								
+CPU 总分（19/20/21行）	96	80.8	0.842x								
+MT 总分（agent）	100	95.9	0.959x								
+dataloader	99.8	100	0.998x								
+preprocess	100	52.8	0.528x								
+tokenize	88.7	100	1.128x								
+h2d	99.9	100	1.001x								
+d2h	100	92.2	0.921x								
+launch	100	59.3	0.593x								
+graph	28	100	3.568x								
+operator	93.4	100	1.071x								
+dispatch	97.8	100	1.023x								
+											
+											
+硬件信息											
+项	ARM	PPU									
+CPU	Kunpeng 950 7592C @ 2.3GHz	Hygon C86-4G (OPN:7490)									
+架构	aarch64	x86_64									
+sockets	2	2									
+cores/socket	96	64									
+threads/core	2（SMT）	2（SMT）									
+逻辑 CPU	384	256									
+NUMA	4	8									
+L1/L2											
+L3	约 546MiB（559104KB）	16MiB									
+内存总量	约 2261GiB	1507GiB									
+可用内存	约 2228GiB（98% free）	1462GiB（97% free）									
+DIMM	24 × 96GB	24 × 64GB									
+内存类型/配置速率	DDR5-5600 / 5600 MT/s	DDR5-5600 / 4400 MT/s									
+通道	24 条，2 socket，约 12 通道/socket	24 条，2 socket，12 通道/socket									
+频率	max 2300 / min 1200MHz，governor=performance	max 未暴露；实测约 3015MHz									
+OS / 内核	openEuler 24.03 LTS-SP3 / 6.6.0	Alibaba Cloud Linux V3 / 5.10.134									
+glibc / gcc	2.38 / gcc 12.3.1	2.32 / gcc 10.2.1									
+build.native	FALSE	FALSE									
+											
+											
+CPU 场景数据											
+场景（倍率）	平台	points	rate_mbs	units/s	seconds	IPC	miss_rate	MHz	cpu_util		
+dataloader（1.002x）	PPU	99.8	82,194.50	39,492.8 batches/s	0.1621	4.533	/	3018.1	0.994		
+	ARM	100	82,346.30	39,565.7 batches/s	0.1618	5.13	0.0226	2299.6	0.998		
+preprocess（0.528x）	PPU	100	2,070.70	493.7 samples/s	12.963	2.432	/	3014.7	0.995		
+（直接写类型转换）	ARM	52.8	1,092.60	260.5 samples/s	24.568	0.762	0.6203	2299.7	0.998		
+tokenize（1.128x）	PPU	88.7	198.7	198,667,647 tokens/s	0.5278	3.742	0	3016.3	0.994		
+	ARM	100	224.1	224,082,297 tokens/s	0.4679	4.889	0.0197	2299.8	0.998		
+agent（0.959x）	PPU	100	31,727.80	945.6 tokens/s	433.184	2.978	0	3014.3	7.958		
+	ARM	95.9	30,438.80	907.1 tokens/s	451.528	3.316	0.0589	2302.6	7.977		
+											
+											
+											
+显卡场景数据											
+场景（倍率）	平台	points	rate_mbs	units/s	seconds	IPC	miss_rate	MHz	cpu_util	method	host_mem
+h2d（1.001x）	PPU	99.9	28,998.00	864.2 copies/s	0.9257	2.472	0	3016.8	0.994	—	pinned
+	ARM	100	29,029.40	865.1 copies/s	0.9247	0.899	0.0381	2173.4	0.04	—	pinned
+d2h（0.921x）	PPU	100	33,411.60	995.7 copies/s	0.8034	2.485	0	3016	0.994	—	pinned
+	ARM	92.2	30,807.70	918.1 copies/s	0.8713	0.914	0.039	2150.3	0.04	—	pinned
+launch（0.593x）	PPU	100	3.866（名义）	322,191.4 launches/s	0.1589	0.89	0	3017.9	0.994	add	—
+	ARM	59.3	2.294（名义）	191,174.4 launches/s	0.2678	1.931	0.0085	2130.9	0.779	add	—
+graph（3.568x）	PPU	28	 	380,130.8 graph_ops/s	0.1347	0.841	0	3017.7	0.994	add	—
+	ARM	100	0	1,356,261.9 graph_ops/s	0.03775	1.329	0.0007	2283.4	0.997	add	—
+operator（1.071×）	PPU	93.4	19,680.00	293.3 ops/s	2.728	2.397	0	3016.6	0.994	add	pinned
+	ARM	100	21,070.80	314.0 ops/s	2.548	1.026	0.0264	2050.8	0.04	add	pinned
+dispatch（1.023）	PPU	97.8	17.5（名义）	273,425.1 launches/s	0.1873	0.901	0	3020.1	0.993	copy	—
+	ARM	100	17.9（名义）	279,615.8 launches/s	0.1831	2.057	0.0024	2209.3	0.998	copy	—
