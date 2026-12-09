@@ -1,4 +1,48 @@
-python3 - <<'PY'
+  Running (#3) 648.exchange2_s train base mytest-m64 threads:4 [2026-12-09 08:52:02]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#3) 657.xz_s train base mytest-m64 threads:4 [2026-12-09 08:52:26]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/657.xz_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/657.xz_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
+  Running (#3) 998.specrand_is train base mytest-m64 threads:4 [2026-12-09 08:52:48]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
+Success: 3x600.perlbench_s 3x602.gcc_s 3x605.mcf_s 3x620.omnetpp_s 3x623.xalancbmk_s 3x625.x264_s 3x631.deepsjeng_s 3x641.leela_s 3x648.exchange2_s 3x657.xz_s 3x998.specrand_is
+Producing Raw Reports
+ label: mytest-m64
+  workload: train
+   metric: SPECspeed2017_int_base
+    format: raw -> /home/sq/cpu2017/result/CPU2017.033.intspeed.train.rsf
+Parsing flags for 600.perlbench_s base: done
+Parsing flags for 602.gcc_s base: done
+Parsing flags for 605.mcf_s base: done
+Parsing flags for 620.omnetpp_s base: done
+Parsing flags for 623.xalancbmk_s base: done
+Parsing flags for 625.x264_s base: done
+Parsing flags for 631.deepsjeng_s base: done
+Parsing flags for 641.leela_s base: done
+Parsing flags for 648.exchange2_s base: done
+Parsing flags for 657.xz_s base: done
+Doing flag reduction: done
+    format: CSV -> /home/sq/cpu2017/result/CPU2017.033.intspeed.train.csv
+    format: Text -> /home/sq/cpu2017/result/CPU2017.033.intspeed.train.txt
+The log for this run is in /home/sq/cpu2017/result/CPU2017.033.log
+
+runcpu finished at 2026-12-09 08:52:53; 1169 total seconds elapsed
+[speccpu] wrote w24-spec.json
+result scene=speccpu kind=spec step=1 skipped=1 spec_score=None spec_metric=SPECspeed2017_int_base seconds=348.400 runcpu_seconds=1169.335 size=train suite=intspeed reason=invalid run: #; 'reportable' flag not set during run                                       #; Input set must be 'refspeed' for a valid run (set to 'train' for this run) #; Unknown flags were used! See                                               #; https://www.spec.org/cpu2017/Docs/runcpu.html#flagsurl                #; for information about how to get rid of this error.                        #; #
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# grep -n 'fno-unsafe\|fno-tree-loop\|march=native\|fcommon' /home/sq/cpu2017/config/host_cpu_bench.flags.xml
+11:<flag name="fcommon" class="portability" regexp="-fcommon">
+12:<example>-fcommon</example>
+18:<flag name="F-fno-unsafe-math-optimizations" class="optimization" regexp="-fno-unsafe-math-optimizations">
+19:<example>-fno-unsafe-math-optimizations</example>
+24:<flag name="F-fno-tree-loop-vectorize" class="optimization" regexp="-fno-tree-loop-vectorize">
+25:<example>-fno-tree-loop-vectorize</example>
+30:<flag name="F-march-native" class="optimization" regexp="-march=native">
+31:<example>-march=native</example>
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# ls -l /home/sq/cpu2017/config/host_cpu_bench.flags.xml                                                  -rw-rw-r-- 1 root root 1224 Dec  9 08:33 /home/sq/cpu2017/config/host_cpu_bench.flags.xml
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# grep -n -- '--flagsurl' /home/sq/cpu2017/result/host_cpu_bench-runcpu.log | head
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# python3 - <<'PY'
 import json
 d = json.load(open("w24-spec-train.json"))
 r = d["runs"][0]
@@ -6,3 +50,23 @@ for k in ("skipped", "skip_reason", "spec_score",
           "spec_reportable", "spec_flags"):
     print(k, "=", r.get(k))
 PY
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'w24-spec-train.json'
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# python3 - <<'PY'
+import json
+d = json.load(open("w24-spec.json"))
+r = d["runs"][0]
+for k in ("skipped", "skip_reason", "spec_score",
+          "spec_reportable", "spec_flags"):
+    print(k, "=", r.get(k))
+PY
+skipped = True
+skip_reason = invalid run: #; 'reportable' flag not set during run                                       #; Input set must be 'refspeed' for a valid run (set to 'train' for this run) #; Unknown flags were used! See                                               #; https://www.spec.org/cpu2017/Docs/runcpu.html#flagsurl                #; for information about how to get rid of this error.                        #; #
+spec_score = None
+spec_reportable = False
+spec_flags = ['$[top]/config/flags/gcc.xml', '/home/sq/cpu2017/config/host_cpu_bench.flags.xml']
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# find /home -name speccpu.py
+/home/sq/cpu-skill-main/host_cpu_bench/speccpu.py
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# find /usr -name speccpu.py
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench#
