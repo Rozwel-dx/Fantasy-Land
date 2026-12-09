@@ -1,72 +1,560 @@
-  Running (#3) 648.exchange2_s train base mytest-m64 threads:4 [2026-12-09 08:52:02]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/648.exchange2_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#3) 657.xz_s train base mytest-m64 threads:4 [2026-12-09 08:52:26]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/657.xz_s/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/657.xz_s/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-  Running (#3) 998.specrand_is train base mytest-m64 threads:4 [2026-12-09 08:52:48]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-m64.0001 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_train_mytest-m64.0001 -f compare.cmd -E -e compare.err -o compare.stdout
-Success: 3x600.perlbench_s 3x602.gcc_s 3x605.mcf_s 3x620.omnetpp_s 3x623.xalancbmk_s 3x625.x264_s 3x631.deepsjeng_s 3x641.leela_s 3x648.exchange2_s 3x657.xz_s 3x998.specrand_is
-Producing Raw Reports
- label: mytest-m64
-  workload: train
-   metric: SPECspeed2017_int_base
-    format: raw -> /home/sq/cpu2017/result/CPU2017.033.intspeed.train.rsf
-Parsing flags for 600.perlbench_s base: done
-Parsing flags for 602.gcc_s base: done
-Parsing flags for 605.mcf_s base: done
-Parsing flags for 620.omnetpp_s base: done
-Parsing flags for 623.xalancbmk_s base: done
-Parsing flags for 625.x264_s base: done
-Parsing flags for 631.deepsjeng_s base: done
-Parsing flags for 641.leela_s base: done
-Parsing flags for 648.exchange2_s base: done
-Parsing flags for 657.xz_s base: done
-Doing flag reduction: done
-    format: CSV -> /home/sq/cpu2017/result/CPU2017.033.intspeed.train.csv
-    format: Text -> /home/sq/cpu2017/result/CPU2017.033.intspeed.train.txt
-The log for this run is in /home/sq/cpu2017/result/CPU2017.033.log
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# ./run.sh run --scene speccpu --spec-root /home/sq/cpu2017 --spec-size train --spec-suite intspeed --iters 3 --label w24 --out w24-spec.json
+cmd: python speccpu.py --suite intspeed --size train --iters 3 --copies 1 --out w24-spec.json --label w24 --root /home/sq/cpu2017
+[speccpu] [info] train uses reportable=0: it will not auto-add test/ref runs; the score is train-size, not a SPEC-official ref score
+[speccpu] runcpu suite=intspeed size=train iters=3 copies=1 timeout=7200s
+[speccpu] config /home/sq/cpu2017/config/host_cpu_bench.cfg (from Example-gcc-linux-x86.cfg, gcc_dir=/usr)
+[speccpu] + cd /home/sq/cpu2017 && source ./shrc && runcpu --config=host_cpu_bench.cfg --action=run --tune=base --size=train --iterations=3 --output_format=text,csv --flagsurl=/home/sq/cpu2017/config/flags/gcc.xml,/home/sq/cpu2017/config/host_cpu_bench.flags.xml intspeed
+SPEC CPU(r) 2017 Benchmark Suites
+Copyright 1995-2017 Standard Performance Evaluation Corporation (SPEC)
 
-runcpu finished at 2026-12-09 08:52:53; 1169 total seconds elapsed
+runcpu v5825
+Using 'linux-x86_64' tools
+Reading file manifests... read 32271 entries from 2 files in 0.08s (388376 files/s)
+Loading runcpu modules.................
+Locating benchmarks...found 47 benchmarks in 53 benchsets.
+Reading config file '/home/sq/cpu2017/config/host_cpu_bench.cfg'
+1 configuration selected:
+
+ Action    Run Mode   Workload      Report Type      Benchmarks
+--------   --------   --------   -----------------   --------------------------
+validate   speed      train      SPECspeed2017_int   intspeed
+-------------------------------------------------------------------------------
+
+Setting up environment for running intspeed...
+Starting runcpu for intspeed...
+Running "specperl /home/sq/cpu2017/bin/sysinfo" to gather system information.
+sysinfo: r5974 of 2018-05-19 (9bcde8f2999c33d61f64985e45859ea9)
+sysinfo: Getting system information for Linux...
+sysinfo: ...getting CPU info
+sysinfo: ...getting info from numactl
+sysinfo: ...getting memory info
+sysinfo: ...getting OS info
+sysinfo: ...getting CPU vulnerability status from the kernel
+sysinfo: ...getting disk info
+sysinfo: ...trying to get DIMM info from dmidecode
+Retrieving flags file (/home/sq/cpu2017/config/flags/gcc.xml)...
+Retrieving flags file (/home/sq/cpu2017/config/host_cpu_bench.flags.xml)...
+ERROR: Flag named 'F-fno-unsafe-math-optimizations' in /home/sq/cpu2017/config/host_cpu_bench.flags.xml clashes
+       with previously-read flag.
+ERROR: Flag named 'F-fno-tree-loop-vectorize' in /home/sq/cpu2017/config/host_cpu_bench.flags.xml clashes
+       with previously-read flag.
+ERROR: Found 2 duplicate flags in /home/sq/cpu2017/config/host_cpu_bench.flags.xml
+ERROR: Flag descriptions in /home/sq/cpu2017/config/host_cpu_bench.flags.xml
+       could not be merged with previously read flag descriptions.
+The log for this run is in /home/sq/cpu2017/result/CPU2017.034.log
+The debug log for this run is in /home/sq/cpu2017/result/CPU2017.034.log.debug
+*
+* Temporary files were NOT deleted; keeping temporaries such as
+* /home/sq/cpu2017/result/CPU2017.034.log.debug and
+* /home/sq/cpu2017/tmp/CPU2017.034
+* (These may be large!)
+*
+runcpu finished at 2026-12-09 09:11:14; 1 total seconds elapsed
 [speccpu] wrote w24-spec.json
-result scene=speccpu kind=spec step=1 skipped=1 spec_score=None spec_metric=SPECspeed2017_int_base seconds=348.400 runcpu_seconds=1169.335 size=train suite=intspeed reason=invalid run: #; 'reportable' flag not set during run                                       #; Input set must be 'refspeed' for a valid run (set to 'train' for this run) #; Unknown flags were used! See                                               #; https://www.spec.org/cpu2017/Docs/runcpu.html#flagsurl                #; for information about how to get rid of this error.                        #; #
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# grep -n 'fno-unsafe\|fno-tree-loop\|march=native\|fcommon' /home/sq/cpu2017/config/host_cpu_bench.flags.xml
-11:<flag name="fcommon" class="portability" regexp="-fcommon">
-12:<example>-fcommon</example>
-18:<flag name="F-fno-unsafe-math-optimizations" class="optimization" regexp="-fno-unsafe-math-optimizations">
-19:<example>-fno-unsafe-math-optimizations</example>
-24:<flag name="F-fno-tree-loop-vectorize" class="optimization" regexp="-fno-tree-loop-vectorize">
-25:<example>-fno-tree-loop-vectorize</example>
-30:<flag name="F-march-native" class="optimization" regexp="-march=native">
-31:<example>-march=native</example>
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# ls -l /home/sq/cpu2017/config/host_cpu_bench.flags.xml                                                  -rw-rw-r-- 1 root root 1224 Dec  9 08:33 /home/sq/cpu2017/config/host_cpu_bench.flags.xml
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# grep -n -- '--flagsurl' /home/sq/cpu2017/result/host_cpu_bench-runcpu.log | head
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# python3 - <<'PY'
-import json
-d = json.load(open("w24-spec-train.json"))
-r = d["runs"][0]
-for k in ("skipped", "skip_reason", "spec_score",
-          "spec_reportable", "spec_flags"):
-    print(k, "=", r.get(k))
-PY
-Traceback (most recent call last):
-  File "<stdin>", line 2, in <module>
-FileNotFoundError: [Errno 2] No such file or directory: 'w24-spec-train.json'
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# python3 - <<'PY'
-import json
-d = json.load(open("w24-spec.json"))
-r = d["runs"][0]
-for k in ("skipped", "skip_reason", "spec_score",
-          "spec_reportable", "spec_flags"):
-    print(k, "=", r.get(k))
-PY
-skipped = True
-skip_reason = invalid run: #; 'reportable' flag not set during run                                       #; Input set must be 'refspeed' for a valid run (set to 'train' for this run) #; Unknown flags were used! See                                               #; https://www.spec.org/cpu2017/Docs/runcpu.html#flagsurl                #; for information about how to get rid of this error.                        #; #
-spec_score = None
-spec_reportable = False
-spec_flags = ['$[top]/config/flags/gcc.xml', '/home/sq/cpu2017/config/host_cpu_bench.flags.xml']
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# find /home -name speccpu.py
-/home/sq/cpu-skill-main/host_cpu_bench/speccpu.py
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# find /usr -name speccpu.py
+result scene=speccpu kind=spec step=1 skipped=1 spec_score=None spec_metric=None seconds=0.000 runcpu_seconds=1.770 size=train suite=intspeed reason=no new intspeed/train result file (runcpu rc=1); refusing to reuse an old result
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# cat w24-spec.json
+{
+  "schema": "host_cpu_bench/v1",
+  "label": "w24",
+  "host": "ubuntu1",
+  "machine": "x86_64",
+  "spec_check": {
+    "installed": true,
+    "root": "/home/sq/cpu2017",
+    "action": "user-input",
+    "suite": "intspeed",
+    "size": "train"
+  },
+  "runs": [
+    {
+      "scene": "speccpu",
+      "kind": "spec",
+      "step": 1,
+      "backend": "intspeed-train",
+      "skipped": true,
+      "skip_reason": "no new intspeed/train result file (runcpu rc=1); refusing to reuse an old result",
+      "bind_cpu": -1,
+      "n": 1,
+      "c": 0,
+      "h": 0,
+      "w": 0,
+      "iters": 3,
+      "seconds": 0.0,
+      "runcpu_seconds": 1.7701752185821533,
+      "rate_mbs": 0.0,
+      "units_s": 0.0,
+      "unit_name": "spec_ratio",
+      "ipc": 0.0,
+      "miss_rate": 0.0,
+      "mhz": 0.0,
+      "cpu_util": 0.0,
+      "pmu": "unavailable",
+      "cycles": 0,
+      "instructions": 0,
+      "misses": 0,
+      "refs": 0,
+      "bytes_in": 0,
+      "units_done": 0,
+      "checksum": 0,
+      "spec_suite": "intspeed",
+      "spec_size": "train",
+      "spec_score": null,
+      "spec_metric": null,
+      "spec_config": "host_cpu_bench.cfg",
+      "spec_flags": [
+        "/home/sq/cpu2017/config/flags/gcc.xml",
+        "/home/sq/cpu2017/config/host_cpu_bench.flags.xml"
+      ],
+      "spec_result": "",
+      "spec_runcpu_rc": 1,
+      "spec_progress": {
+        "last": null,
+        "started": 0,
+        "completed": [],
+        "phases": [],
+        "started_by_phase": {},
+        "completed_by_phase": {}
+      },
+      "spec_reportable": false,
+      "spec_cmd": "cd /home/sq/cpu2017 && source ./shrc && runcpu --config=host_cpu_bench.cfg --action=run --tune=base --size=train --iterations=3 --output_format=text,csv --flagsurl=/home/sq/cpu2017/config/flags/gcc.xml,/home/sq/cpu2017/config/host_cpu_bench.flags.xml intspeed",
+      "spec_runcpu_log": "/home/sq/cpu2017/result/host_cpu_bench-runcpu.log",
+      "spec_timed_out": false,
+      "benchmarks": []
+    }
+  ],
+  "idle_check": {
+    "cpu": "all",
+    "window_s": 1.0,
+    "busy_pct": 0.0,
+    "threshold_pct": 5.0,
+    "warn": false
+  },
+  "host_info": {
+    "collected_at": "2026-12-09T09:11:17+00:00",
+    "cpu": {
+      "model": "INTEL(R) XEON(R) PLATINUM 8563C",
+      "vendor": "GenuineIntel",
+      "architecture": "x86_64",
+      "sockets": 2,
+      "cores_per_socket": 52,
+      "threads_per_core": 2,
+      "logical_cpus": 208,
+      "numa_nodes": 2,
+      "max_mhz": 4000.0,
+      "min_mhz": 800.0,
+      "cache_kb": {
+        "l1d": 5017,
+        "l1i": 3379,
+        "l2": 212992,
+        "l3": 655360
+      },
+      "isa_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cat_l2 cdp_l3 invpcid_single intel_ppin cdp_l2 ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local split_lock_detect avx_vnni avx512_bf16 wbnoinvd dtherm ida arat pln pts avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq la57 rdpid bus_lock_detect cldemote movdiri movdir64b enqcmd fsrm md_clear serialize tsxldtrk pconfig arch_lbr amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities"
+    },
+    "cpu_clock": {
+      "governor": "ondemand",
+      "cur_mhz_avg": 810.0
+    },
+    "memory": {
+      "total_kb": 2113383712,
+      "available_kb": 2077360956,
+      "swap_total_kb": 71303160,
+      "hugepages_total": 0,
+      "hugepages_free": 0,
+      "anon_hugepages_kb": 0,
+      "transparent_hugepage": "always [madvise] never",
+      "dimms": {
+        "source": "dmidecode -t 17",
+        "dimm_count": 32,
+        "total_gb": 2048.0,
+        "types": [
+          "DDR5"
+        ],
+        "speeds_mts": [
+          5600
+        ],
+        "configured_speeds_mts": [
+          4400
+        ],
+        "channel_labels": [],
+        "dimms": [
+          {
+            "locator": "CPU1_A0",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU1_A1",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU1_B0",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU1_B1",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU1_C0",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU1_C1",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU1_D0",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU1_D1",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU1_E0",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU1_E1",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU1_F0",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU1_F1",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU1_G0",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU1_G1",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU1_H0",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU1_H1",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU2_A0",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU2_A1",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU2_B0",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU2_B1",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU2_C0",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU2_C1",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU2_D0",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU2_D1",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU2_E0",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU2_E1",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU2_F0",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU2_F1",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU2_G0",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU2_G1",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU2_H0",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          },
+          {
+            "locator": "CPU2_H1",
+            "bank": "Not Specified",
+            "size_gb": 64.0,
+            "type": "DDR5",
+            "speed_mts": 5600,
+            "configured_mts": 4400,
+            "manufacturer": "Samsung",
+            "part": "M321R8GA0PB0-CWMJH",
+            "rank": "2"
+          }
+        ]
+      }
+    },
+    "numa": [
+      {
+        "node": 0,
+        "cpulist": "0-51,104-155",
+        "mem_total_kb": 1056507048,
+        "distance": "10 21"
+      },
+      {
+        "node": 1,
+        "cpulist": "52-103,156-207",
+        "mem_total_kb": 1056876664,
+        "distance": "21 10"
+      }
+    ],
+    "os": {
+      "sysname": "Linux",
+      "release": "5.15.0-142-generic",
+      "version": "#152-Ubuntu SMP Mon May 19 10:54:31 UTC 2025",
+      "machine": "x86_64",
+      "distro": "Ubuntu 22.04.5 LTS",
+      "glibc": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.10) 2.35",
+      "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0"
+    }
+  }
+}
 root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench#
