@@ -1,31 +1,4 @@
-  Running (#3) 998.specrand_is refspeed (ref) base mytest-m64 threads:4 [2026-12-10 10:21:41]
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_refspeed_mytest-m64.0006 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
-/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_refspeed_mytest-m64.0006 -f compare.cmd -E -e compare.err -o compare.stdout
-Success: 3x600.perlbench_s 3x602.gcc_s 3x605.mcf_s 3x620.omnetpp_s 3x623.xalancbmk_s 3x625.x264_s 3x631.deepsjeng_s 3x641.leela_s 3x648.exchange2_s 3x657.xz_s 3x998.specrand_is
-Producing Raw Reports
- label: mytest-m64
-  workload: refspeed (ref)
-   metric: SPECspeed2017_int_base
-    format: raw -> /home/sq/cpu2017/result/CPU2017.037.intspeed.rsf
-Parsing flags for 600.perlbench_s base: done
-Parsing flags for 602.gcc_s base: done
-Parsing flags for 605.mcf_s base: done
-Parsing flags for 620.omnetpp_s base: done
-Parsing flags for 623.xalancbmk_s base: done
-Parsing flags for 625.x264_s base: done
-Parsing flags for 631.deepsjeng_s base: done
-Parsing flags for 641.leela_s base: done
-Parsing flags for 648.exchange2_s base: done
-Parsing flags for 657.xz_s base: done
-Doing flag reduction: done
-    format: CSV -> /home/sq/cpu2017/result/CPU2017.037.intspeed.csv
-    format: Text -> /home/sq/cpu2017/result/CPU2017.037.intspeed.txt
-The log for this run is in /home/sq/cpu2017/result/CPU2017.037.log
-
-runcpu finished at 2026-12-10 10:21:47; 12464 total seconds elapsed
-[speccpu] wrote w24-spec.json
-result scene=speccpu kind=spec step=1 skipped=1 spec_score=None spec_metric=None seconds=0.000 runcpu_seconds=12464.629 size=ref suite=intspeed reason=no new intspeed/ref result file (runcpu rc=0); refusing to reuse an old result
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench#  ./run.sh report w24-spec.json
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# ./run.sh report ../../w24-spec.json
 报告  label=w24  host=ubuntu1  machine=x86_64
   本命令只解读一份结果，不打相对分。多机对比请用: ./run.sh compare a.json b.json
 
@@ -43,4 +16,3 @@ scene=speccpu kind=spec shape=1x0x0x0 iters=3 suite=intspeed size=ref
            log     /home/sq/cpu2017/result/host_cpu_bench-runcpu.log
   点评: 该场景未跑：no new intspeed/ref result file (runcpu rc=0); refusing to reuse an old result
 
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench#
