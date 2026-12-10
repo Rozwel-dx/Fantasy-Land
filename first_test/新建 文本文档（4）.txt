@@ -1,263 +1,46 @@
-模型	责任人	产品形态	场景	组网	并行策略	特性开关	卡数	P卡数	D卡数	序列长度	PrefixCache	卡TTFT(s)	卡TPOT(ms)	*总请求数	最大并发数	系统并发数	请求频率(req/s)		预估测试时长			
-优先测特性兼容																						
-DeepSeek-v4-flash-0731	沈权	A5	PD分离	1P1D	"P: PCP4TP1
-D: DP4TP1"	vllm官方配置 + 特性全开	8	4	4	16k/1k	0						0	特性兼容性测试	3h/单机			
-PD配比测算																						
-DeepSeek-v4-flash-0731	沈权	A5	纯P	1P1D	P: PCP4TP1	开启关键特性（fused_mc2:3/2，enable_force_eplb，单跑+叠加）	8	4	4	16k/1k	0%	<= 5s	<= 20ms				0	PD配比测算	"9h/单机
-（初次寻优确定可达最大并发）"			
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	64k/1k	0%	<= 10s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	128k/1k	0%	<= 10s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	256k/1k	0%	<= 20s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	1M/1k	0%				1		0					
-DeepSeek-v4-flash-0731	沈权	A5	纯P	1P1D	P: DP4TP1	开启关键特性	8	4	4	16k/1k	0%	<= 5s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	64k/1k	0%	<= 10s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	128k/1k	0%	<= 10s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	256k/1k	0%	<= 20s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	1M/1k	0%				1		0					
-DeepSeek-v4-flash-0731	沈权	A5	纯D	1P1D	D: DP4TP1	开启关键特性	8	4	4	16k/1k	100%	<= 5s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	64k/1k	100%	<= 10s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	128k/1k	100%	<= 10s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	256k/1k	100%	<= 20s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	1M/1k	100%				1		0					
-测试性能																						
-DeepSeek-v4-flash-0731	沈权	A5	PD分离	1P1D	"P: PCP4TP1
-D: DP4TP1"	vllm官方配置	8	4	4	16k/1k	0	<= 5s	<= 20ms				0	通用配置/对照组测试	1.5h/单机			
-DeepSeek-v4-flash-0731	沈权	A5				vllm官方配置	8	4	4	64k/1k	0	<= 10s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				vllm官方配置	8	4	4	128k/1k	0	<= 10s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				vllm官方配置	8	4	4	256k/1k	0	<= 20s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				vllm官方配置	8	4	4	1M/1k	0				1		0					
-DeepSeek-v4-flash-0731	沈权	A5				vllm官方配置	8	4	4	128k/1k	90%	<= 10s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				vllm官方配置	8	4	4	256k/1k	90%	<= 20s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				vllm官方配置	8	4	4	1M/1k	95%				1		0					
-DeepSeek-v4-flash-0731	沈权	A5	PD分离	1P1D	"P: PCP4TP1
-D: DP4TP1"	开启关键特性（fused_mc2:3/2，enable_force_eplb，单跑+叠加）	8	4	4	16k/1k	0%	<= 5s	<= 20ms				0	特性效果测试	4.5h/单机			
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	64k/1k	0%	<= 10s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	128k/1k	0%	<= 10s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	256k/1k	0%	<= 20s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	1M/1k	0%				1		0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	128k/1k	90%	<= 10s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	256k/1k	90%	<= 20s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	1M/1k	95%				1		0					
-DeepSeek-v4-flash-0731	沈权	A5	PD分离	1P1D	"P: DP4TP1
-D: DP4TP1"	开启关键特性（fused_mc2:3/2，enable_force_eplb，单跑+叠加）	8	4	4	16k/1k	0	<= 5s	<= 20ms				0	并行策略测试	4.5h/单机			
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	64k/1k	0	<= 10s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	128k/1k	0	<= 10s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	256k/1k	0	<= 20s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	1M/1k	0				1		0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	128k/1k	90%	<= 10s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	256k/1k	90%	<= 20s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5				开启关键特性	8	4	4	1M/1k	95%				1		0					
-DeepSeek-v4-flash-0731	沈权	A5	PD分离	3P1D	"P: DP4TP1
-D: DP4TP1
-（待测试确定最优并行策略和PD配比）"	开启关键特性+较优PD配比	16	12	4	16k/1k	0	<= 5s	<= 20ms				0	PD配比测试	"8h/多机
-（可能需要重新寻优最大并发）"			采集profiling+保存日志
-DeepSeek-v4-flash-0731	沈权	A5	PD分离	3P1D		开启关键特性+较优PD配比	16	12	4	64k/1k	0	<= 10s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5	PD分离	3P1D		开启关键特性+较优PD配比	16	12	4	128k/1k	0	<= 10s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5	PD分离	3P1D		开启关键特性+较优PD配比	16	12	4	256k/1k	0	<= 20s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5	PD分离	3P1D		开启关键特性+较优PD配比	16	12	4	1M/1k	0				1		0					
-DeepSeek-v4-flash-0731	沈权	A5	PD分离	3P1D		开启关键特性+较优PD配比	16	12	4	128k/1k	90%	<= 10s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5	PD分离	3P1D		开启关键特性+较优PD配比	16	12	4	256k/1k	90%	<= 20s	<= 20ms				0					
-DeepSeek-v4-flash-0731	沈权	A5	PD分离	3P1D		开启关键特性+较优PD配比	16	12	4	1M/1k	95%				1		0					
-																						
-																						
-优先测特性兼容																						
-DeepSeek-v4.1-flash	沈权	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	vllm官方配置 + 特性全开	16	8	8	16k/1k	0						0	特性兼容性测试				
-PD配比测算																						
-DeepSeek-v4.1-flash	沈权	A5	纯P	1P1D	P: PCP8TP1	开启关键特性（fused_mc2:3/2，enable_force_eplb，单跑+叠加）	16	8	8	16k/1k	0	<= 5s	<= 20ms				0	PD配比测算				
-DeepSeek-v4.1-flash	沈权	A5	纯P	1P1D		开启关键特性	16	8	8	64k/1k	0	<= 10s	<= 20ms				0					
-DeepSeek-v4.1-flash	沈权	A5	纯P	1P1D		开启关键特性	16	8	8	128k/1k	0	<= 10s	<= 20ms				0					
-DeepSeek-v4.1-flash	沈权	A5	纯P	1P1D		开启关键特性	16	8	8	256k/1k	0	<= 20s	<= 20ms				0					
-DeepSeek-v4.1-flash	沈权	A5	纯P	1P1D		开启关键特性	16	8	8	1M/1k	0				1		0					
-DeepSeek-v4.1-flash	沈权	A5	纯P	1P1D	P: DP8TP1	开启关键特性	16	8	8	16k/1k	0	<= 5s	<= 20ms				0					
-DeepSeek-v4.1-flash	沈权	A5	纯P	1P1D		开启关键特性	16	8	8	64k/1k	0	<= 10s	<= 20ms				0					
-DeepSeek-v4.1-flash	沈权	A5	纯P	1P1D		开启关键特性	16	8	8	128k/1k	0	<= 10s	<= 20ms				0					
-DeepSeek-v4.1-flash	沈权	A5	纯P	1P1D		开启关键特性	16	8	8	256k/1k	0	<= 20s	<= 20ms				0					
-DeepSeek-v4.1-flash	沈权	A5	纯P	1P1D		开启关键特性	16	8	8	1M/1k	0				1		0					
-DeepSeek-v4.1-flash	沈权	A5	纯D	1P1D	D: DP8TP1	开启关键特性	16	8	8	16k/1k	100%	<= 5s	<= 20ms				0					
-DeepSeek-v4.1-flash	沈权	A5	纯D	1P1D		开启关键特性	16	8	8	64k/1k	100%	<= 10s	<= 20ms				0					
-DeepSeek-v4.1-flash	沈权	A5	纯D	1P1D		开启关键特性	16	8	8	128k/1k	100%	<= 10s	<= 20ms				0					
-DeepSeek-v4.1-flash	沈权	A5	纯D	1P1D		开启关键特性	16	8	8	256k/1k	100%	<= 20s	<= 20ms				0					
-DeepSeek-v4.1-flash	沈权	A5	纯D	1P1D		开启关键特性	16	8	8	1M/1k	100%				1		0					
-测试性能																						
-DeepSeek-v4.1-flash	沈权	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	vllm官方配置	16	8	8	"16k/1k
-64k/1k
-128k/1k
-256k/1k
+  Running (#3) 998.specrand_is refspeed (ref) base mytest-m64 threads:4 [2026-12-10 10:21:41]
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_refspeed_mytest-m64.0006 -f speccmds.cmd -q -e speccmds.err -o speccmds.stdout
+/home/sq/cpu2017/bin/specinvoke -d /home/sq/cpu2017/benchspec/CPU/998.specrand_is/run/run_base_refspeed_mytest-m64.0006 -f compare.cmd -E -e compare.err -o compare.stdout
+Success: 3x600.perlbench_s 3x602.gcc_s 3x605.mcf_s 3x620.omnetpp_s 3x623.xalancbmk_s 3x625.x264_s 3x631.deepsjeng_s 3x641.leela_s 3x648.exchange2_s 3x657.xz_s 3x998.specrand_is
+Producing Raw Reports
+ label: mytest-m64
+  workload: refspeed (ref)
+   metric: SPECspeed2017_int_base
+    format: raw -> /home/sq/cpu2017/result/CPU2017.037.intspeed.rsf
+Parsing flags for 600.perlbench_s base: done
+Parsing flags for 602.gcc_s base: done
+Parsing flags for 605.mcf_s base: done
+Parsing flags for 620.omnetpp_s base: done
+Parsing flags for 623.xalancbmk_s base: done
+Parsing flags for 625.x264_s base: done
+Parsing flags for 631.deepsjeng_s base: done
+Parsing flags for 641.leela_s base: done
+Parsing flags for 648.exchange2_s base: done
+Parsing flags for 657.xz_s base: done
+Doing flag reduction: done
+    format: CSV -> /home/sq/cpu2017/result/CPU2017.037.intspeed.csv
+    format: Text -> /home/sq/cpu2017/result/CPU2017.037.intspeed.txt
+The log for this run is in /home/sq/cpu2017/result/CPU2017.037.log
 
-1M/1k"	"0
-0
-90%
-90%
+runcpu finished at 2026-12-10 10:21:47; 12464 total seconds elapsed
+[speccpu] wrote w24-spec.json
+result scene=speccpu kind=spec step=1 skipped=1 spec_score=None spec_metric=None seconds=0.000 runcpu_seconds=12464.629 size=ref suite=intspeed reason=no new intspeed/ref result file (runcpu rc=0); refusing to reuse an old result
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench#  ./run.sh report w24-spec.json
+报告  label=w24  host=ubuntu1  machine=x86_64
+  本命令只解读一份结果，不打相对分。多机对比请用: ./run.sh compare a.json b.json
 
-95%"	"<= 5s
-<= 10s
-<= 10s
-<= 20s
+  idle_check  w24  cpu=all busy_pct=0.0 threshold=5.0
+  host_info  w24  INTEL(R) XEON(R) PLATINUM 8563C  sockets=2 cores/socket=52 threads/core=2  cpus=208  numa=2  mem=2015GiB  dimm=32x64GB total=2048GB DDR5@4400MT/s(raw 5600)  gov=ondemand
 
-暂无限制"	"<= 20ms
+  spec_check  w24  installed=True action=user-input root=/home/sq/cpu2017
 
-暂无限制"				0	通用配置/对照组测试				
-DeepSeek-v4.1-flash	沈权	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	开启关键特性（fused_mc2:3/2，deepep_megamoe，enable_force_eplb，单跑+叠加）	16	8	8	"16k/1k
-64k/1k
-128k/1k
-256k/1k
+scene=speccpu kind=spec shape=1x0x0x0 iters=3 suite=intspeed size=ref
+  w24: skipped (no new intspeed/ref result file (runcpu rc=0); refusing to reuse an old result)
+           进度  phase=refspeed benchmark=998.specrand_is iteration=3 started=55 completed=11
+           phases  refspeed=11/33 test=11/11 train=11/11
+           runcpu  seconds=12464.62883901596 rc=0 benchmarks=0/10
+           cmd     cd /home/sq/cpu2017 && source ./shrc && runcpu --config=host_cpu_bench.cfg --action=run --tune=base --size=ref --iterations=3 --output_format=text,csv --flagsurl=/home/sq/cpu2017/config/flags/gcc.xml,/home/sq/cpu2017/config/host_cpu_bench.flags.xml intspeed
+           log     /home/sq/cpu2017/result/host_cpu_bench-runcpu.log
+  点评: 该场景未跑：no new intspeed/ref result file (runcpu rc=0); refusing to reuse an old result
 
-1M/1k"	"0
-0
-90%
-90%
-
-95%"	"<= 5s
-<= 10s
-<= 10s
-<= 20s
-
-暂无限制"	"<= 20ms
-
-暂无限制"				0	特性效果测试				
-DeepSeek-v4.1-flash	沈权	A5	PD分离	1P1D	"P: PCP8TP1
-D: DP8TP1"	开启关键特性	16	8	8	"16k/1k
-64k/1k
-128k/1k
-256k/1k
-
-1M/1k"	"0
-0
-90%
-90%
-
-95%"	"<= 5s
-<= 10s
-<= 10s
-<= 20s
-
-暂无限制"	"<= 20ms
-
-暂无限制"				0	并行策略测试				
-DeepSeek-v4.1-flash	沈权	A5	PD分离	1P1D	"P: PCP8TP1
-D: DP8TP1
-（待测试确定最优并行策略和PD配比）"	开启关键特性+较优PD配比	16	8	8	"16k/1k
-64k/1k
-128k/1k
-256k/1k
-
-1M/1k"	"0
-0
-90%
-90%
-
-95%"	"<= 5s
-<= 10s
-<= 10s
-<= 20s
-
-暂无限制"	"<= 20ms
-
-暂无限制"				0	测试最优PD配比				
-																						
-																						
-																						
-																						
-纯HBM不开KV POOL																						
-DeepSeek-v4-flash-0731	林泽恬	A5	PD分离	3P1D	"P: DP4TP1
-D: DP4TP1"	基于上面case最优配置	16	12	4	16k/1k	80%		20				0					
-DeepSeek-v4-flash-0731	林泽恬	A5	PD分离	3P1D	"P: DP4TP1
-D: DP4TP1"	基于上面case最优配置	16	12	4	64k/1k	80%		20				0					
-DeepSeek-v4-flash-0731	林泽恬	A5	PD分离	3P1D	"P: DP4TP1
-D: DP4TP1"	基于上面case最优配置	16	12	4	128k/1k	90%		20				0					
-DeepSeek-v4-flash-0731	林泽恬	A5	PD分离	3P1D	"P: DP4TP1
-D: DP4TP1"	基于上面case最优配置	16	12	4	1M/1k	95%		20				0					
-DeepSeek-v4.1-flash	林泽恬	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	基于上面case最优配置	16	8	8	16k/1k	80%		20				0					
-DeepSeek-v4.1-flash	林泽恬	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	基于上面case最优配置	16	8	8	64k/1k	80%		20				0					
-DeepSeek-v4.1-flash	林泽恬	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	基于上面case最优配置	16	8	8	128k/1k	90%		20				0					
-DeepSeek-v4.1-flash	林泽恬	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	基于上面case最优配置	16	8	8	1M/1k	95%		20				0					
-DeepSeek-v4-pro-0813	林泽恬	A5	PD分离	3P1D	"P: PP2PCP8EP8
-D: DP8TP1EP32"	基于上面case最优配置	48	16	32	16k/1k	80%		20				0					
-DeepSeek-v4-pro-0813	林泽恬	A5	PD分离	3P1D	"P: PP2PCP8EP8
-D: DP8TP1EP32"	基于上面case最优配置	48	16	32	64k/1k	80%		20				0					
-DeepSeek-v4-pro-0813	林泽恬	A5	PD分离	3P1D	"P: PP2PCP8EP8
-D: DP8TP1EP32"	基于上面case最优配置	48	16	32	128k/1k	90%		20				0					
-DeepSeek-v4-pro-0813	林泽恬	A5	PD分离	3P1D	"P: PP2PCP8EP8
-D: DP8TP1EP32"	基于上面case最优配置	48	16	32	1M/1k	95%		20				0					
-mooncake池化																						
-DeepSeek-v4-flash-0731	林泽恬	A5	PD分离	3P1D	"P: DP4TP1
-D: DP4TP1"	开启mooncake	16	12	4	16k/1k	80%		20				0					
-DeepSeek-v4-flash-0731	林泽恬	A5	PD分离	3P1D	"P: DP4TP1
-D: DP4TP1"	开启mooncake	16	12	4	64k/1k	80%		20				0					
-DeepSeek-v4-flash-0731	林泽恬	A5	PD分离	3P1D	"P: DP4TP1
-D: DP4TP1"	开启mooncake	16	12	4	128k/1k	90%		20				0					
-DeepSeek-v4-flash-0731	林泽恬	A5	PD分离	3P1D	"P: DP4TP1
-D: DP4TP1"	开启mooncake	16	12	4	1M/1k	95%		20				0					
-DeepSeek-v4.1-flash	林泽恬	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	开启mooncake	16	8	8	16k/1k	80%		20				0					
-DeepSeek-v4.1-flash	林泽恬	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	开启mooncake	16	8	8	64k/1k	80%		20				0					
-DeepSeek-v4.1-flash	林泽恬	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	开启mooncake	16	8	8	128k/1k	90%		20				0					
-DeepSeek-v4.1-flash	林泽恬	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	开启mooncake	16	8	8	1M/1k	95%		20				0					
-DeepSeek-v4-pro-0813	林泽恬	A5	PD分离	3P1D	"P: PP2PCP8EP8
-D: DP8TP1EP32"	开启mooncake	48	16	32	16k/1k	80%		20				0					
-DeepSeek-v4-pro-0813	林泽恬	A5	PD分离	3P1D	"P: PP2PCP8EP8
-D: DP8TP1EP32"	开启mooncake	48	16	32	64k/1k	80%		20				0					
-DeepSeek-v4-pro-0813	林泽恬	A5	PD分离	3P1D	"P: PP2PCP8EP8
-D: DP8TP1EP32"	开启mooncake	48	16	32	128k/1k	90%		20				0					
-DeepSeek-v4-pro-0813	林泽恬	A5	PD分离	3P1D	"P: PP2PCP8EP8
-D: DP8TP1EP32"	开启mooncake	48	16	32	1M/1k	95%		20				0					
-memcache池化+layerwise																						
-DeepSeek-v4-flash-0731	林泽恬	A5	PD分离	3P1D	"P: DP4TP1
-D: DP4TP1"	开启memcache+layerwise	16	12	4	16k/1k	80%		20				0					
-DeepSeek-v4-flash-0731	林泽恬	A5	PD分离	3P1D	"P: DP4TP1
-D: DP4TP1"	开启memcache+layerwise	16	12	4	64k/1k	80%		20				0					
-DeepSeek-v4-flash-0731	林泽恬	A5	PD分离	3P1D	"P: DP4TP1
-D: DP4TP1"	开启memcache+layerwise	16	12	4	128k/1k	90%		20				0					
-DeepSeek-v4-flash-0731	林泽恬	A5	PD分离	3P1D	"P: DP4TP1
-D: DP4TP1"	开启memcache+layerwise	16	12	4	1M/1k	95%		20				0					
-DeepSeek-v4.1-flash	林泽恬	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	开启memcache+layerwise	16	8	8	16k/1k	80%		20				0					
-DeepSeek-v4.1-flash	林泽恬	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	开启memcache+layerwise	16	8	8	64k/1k	80%		20				0					
-DeepSeek-v4.1-flash	林泽恬	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	开启memcache+layerwise	16	8	8	128k/1k	90%		20				0					
-DeepSeek-v4.1-flash	林泽恬	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	开启memcache+layerwise	16	8	8	1M/1k	95%		20				0					
-DeepSeek-v4-pro-0813	林泽恬	A5	PD分离	3P1D	"P: PP2PCP8EP8
-D: DP8TP1EP32"	开启memcache+layerwise	48	16	32	16k/1k	80%		20				0					
-DeepSeek-v4-pro-0813	林泽恬	A5	PD分离	3P1D	"P: PP2PCP8EP8
-D: DP8TP1EP32"	开启memcache+layerwise	48	16	32	64k/1k	80%		20				0					
-DeepSeek-v4-pro-0813	林泽恬	A5	PD分离	3P1D	"P: PP2PCP8EP8
-D: DP8TP1EP32"	开启memcache+layerwise	48	16	32	128k/1k	90%		20				0					
-DeepSeek-v4-pro-0813	林泽恬	A5	PD分离	3P1D	"P: PP2PCP8EP8
-D: DP8TP1EP32"	开启memcache+layerwise	48	16	32	1M/1k	95%		20				0					
-memcache池化+SSD																						
-DeepSeek-v4-flash-0731	林泽恬	A5	PD分离	3P1D	"P: DP4TP1
-D: DP4TP1"	开启memcache+layerwise+SSD	16	12	4	16k/1k	80%		20				0					
-DeepSeek-v4-flash-0731	林泽恬	A5	PD分离	3P1D	"P: DP4TP1
-D: DP4TP1"	开启memcache+layerwise+SSD	16	12	4	64k/1k	80%		20				0					
-DeepSeek-v4-flash-0731	林泽恬	A5	PD分离	3P1D	"P: DP4TP1
-D: DP4TP1"	开启memcache+layerwise+SSD	16	12	4	128k/1k	90%		20				0					
-DeepSeek-v4-flash-0731	林泽恬	A5	PD分离	3P1D	"P: DP4TP1
-D: DP4TP1"	开启memcache+layerwise+SSD	16	12	4	1M/1k	95%		20				0					
-DeepSeek-v4.1-flash	林泽恬	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	开启memcache+layerwise+SSD	16	8	8	16k/1k	80%		20				0					
-DeepSeek-v4.1-flash	林泽恬	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	开启memcache+layerwise+SSD	16	8	8	64k/1k	80%		20				0					
-DeepSeek-v4.1-flash	林泽恬	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	开启memcache+layerwise+SSD	16	8	8	128k/1k	90%		20				0					
-DeepSeek-v4.1-flash	林泽恬	A5	PD分离	1P1D	"P: DP8TP1
-D: DP8TP1"	开启memcache+layerwise+SSD	16	8	8	1M/1k	95%		20				0					
-DeepSeek-v4-pro-0813	林泽恬	A5	PD分离	3P1D	"P: PP2PCP8EP8
-D: DP8TP1EP32"	开启memcache+layerwise+SSD	48	16	32	16k/1k	80%		20				0					
-DeepSeek-v4-pro-0813	林泽恬	A5	PD分离	3P1D	"P: PP2PCP8EP8
-D: DP8TP1EP32"	开启memcache+layerwise+SSD	48	16	32	64k/1k	80%		20				0					
-DeepSeek-v4-pro-0813	林泽恬	A5	PD分离	3P1D	"P: PP2PCP8EP8
-D: DP8TP1EP32"	开启memcache+layerwise+SSD	48	16	32	128k/1k	90%		20				0					
-DeepSeek-v4-pro-0813	林泽恬	A5	PD分离	3P1D	"P: PP2PCP8EP8
-D: DP8TP1EP32"	开启memcache+layerwise+SSD	48	16	32	1M/1k	95%		20				0					
+root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench#
