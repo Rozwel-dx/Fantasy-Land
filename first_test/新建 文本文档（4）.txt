@@ -1,18 +1,22 @@
-root@ubuntu1:/home/sq/cpu-skill-main/host_cpu_bench# ./run.sh report ../../w24-spec.json
-报告  label=w24  host=ubuntu1  machine=x86_64
-  本命令只解读一份结果，不打相对分。多机对比请用: ./run.sh compare a.json b.json
+for suite in intspeed fpspeed; do
+  ./run.sh run --scene speccpu \
+    --spec-root /home/sq/cpu2017 \
+    --spec-size ref \
+    --spec-suite "$suite" \
+    --spec-threads 1 \
+    --spec-iters 3 \
+    --spec-timeout 21600 \
+    --out "/home/sq/bench/spec-${suite}-ref-1t.json"
+done
 
-  idle_check  w24  cpu=all busy_pct=0.0 threshold=5.0
-  host_info  w24  INTEL(R) XEON(R) PLATINUM 8563C  sockets=2 cores/socket=52 threads/core=2  cpus=208  numa=2  mem=2015GiB  dimm=32x64GB total=2048GB DDR5@4400MT/s(raw 5600)  gov=ondemand
-
-  spec_check  w24  installed=True action=user-input root=/home/sq/cpu2017
-
-scene=speccpu kind=spec shape=1x0x0x0 iters=3 suite=intspeed size=ref
-  w24: skipped (no new intspeed/ref result file (runcpu rc=0); refusing to reuse an old result)
-           进度  phase=refspeed benchmark=998.specrand_is iteration=3 started=55 completed=11
-           phases  refspeed=11/33 test=11/11 train=11/11
-           runcpu  seconds=12464.62883901596 rc=0 benchmarks=0/10
-           cmd     cd /home/sq/cpu2017 && source ./shrc && runcpu --config=host_cpu_bench.cfg --action=run --tune=base --size=ref --iterations=3 --output_format=text,csv --flagsurl=/home/sq/cpu2017/config/flags/gcc.xml,/home/sq/cpu2017/config/host_cpu_bench.flags.xml intspeed
-           log     /home/sq/cpu2017/result/host_cpu_bench-runcpu.log
-  点评: 该场景未跑：no new intspeed/ref result file (runcpu rc=0); refusing to reuse an old result
-
+for suite in intrate fprate; do
+  ./run.sh run --scene speccpu \
+    --spec-root /home/sq/cpu2017 \
+    --spec-size ref \
+    --spec-suite "$suite" \
+    --spec-copies 1 \
+    --spec-threads 1 \
+    --spec-iters 3 \
+    --spec-timeout 21600 \
+    --out "/home/sq/bench/spec-${suite}-ref-1c.json"
+done
