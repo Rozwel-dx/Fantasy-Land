@@ -1,22 +1,314 @@
-for suite in intspeed fpspeed; do
-  ./run.sh run --scene speccpu \
-    --spec-root /home/sq/cpu2017 \
-    --spec-size ref \
-    --spec-suite "$suite" \
-    --spec-threads 1 \
-    --spec-iters 3 \
-    --spec-timeout 21600 \
-    --out "/home/sq/bench/spec-${suite}-ref-1t.json"
-done
+floatspeed报错：
+/home/sq/cpu2017/bin/specperl /home/sq/cpu2017/bin/harness/specpp -DSPEC -DNDEBUG -DDM_PARALLEL -DSTUBMPI -w -m literal.pm -I. -I./inc -I./netcdf/include -DDM_PARALLEL -DEM_CORE=1 -DNMM_CORE=0 -DNMM_MAX_DIM=2600 -DCOAMPS_CORE=0 -DDA_CORE=0 -DEXP_CORE=0 -DIWORDSIZE=4 -DDWORDSIZE=8 -DRWORDSIZE=4 -DLWORDSIZE=4 -DNETCDF -DINTIO -DCONFIG_BUF_LEN=32768 -DMAX_DOMAINS_F=21 -DNMM_NEST=0 -DMAX_HISTORY=25 -DSPEC_OPENMP -DSPEC_LP64 module_physics_init.F90 -o module_physics_init.fppized.f90
+/usr/bin/gcc     -std=c99   -m64 -c -o netcdf/fort-misc.o -DSPEC -DNDEBUG -I. -I./inc -I./netcdf/include -DDM_PARALLEL -DSTUBMPI -DSPEC_AUTO_BYTEORDER=0x12345678 -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize         -DSPEC_CASE_FLAG  -fopenmp -DSPEC_OPENMP    -DSPEC_LP64  netcdf/fort-misc.c
+/usr/bin/gfortran           -m64 -c -o c1fm1b.fppized.o -I. -I./inc -I./netcdf/include -g -O3 -march=native -fno-unsafe-math-optimizations -fno-tree-loop-vectorize -fconvert=big-endian -fopenmp c1fm1b.fppized.f90
+c1fm1b.fppized.f90:75:33:
+   73 |       call c1f2kb ( ido, l1, na, c, inc2, ch, 2, wa(iw) )
+      |                                 2
+   74 |     else if ( nbr == 2 ) then
+   75 |       call c1f2kb ( ido, l1, na, ch, 2, c, inc2, wa(iw) )
+      |                                 1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/COMPLEX(4)).
+c1fm1b.fppized.f90:79:33:
+   77 |       call c1f3kb ( ido, l1, na, c, inc2, ch, 2, wa(iw) )
+      |                                 2
+   78 |     else if ( nbr == 4 ) then
+   79 |       call c1f3kb ( ido, l1, na, ch, 2, c, inc2, wa(iw) )
+      |                                 1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/COMPLEX(4)).
+c1fm1b.fppized.f90:83:33:
+   81 |       call c1f4kb ( ido, l1, na, c, inc2, ch, 2, wa(iw) )
+      |                                 2
+   82 |     else if ( nbr == 6 ) then
+   83 |       call c1f4kb ( ido, l1, na, ch, 2, c, inc2, wa(iw) )
+      |                                 1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/COMPLEX(4)).
+c1fm1b.fppized.f90:87:33:
+   85 |       call c1f5kb ( ido, l1, na, c, inc2, ch, 2, wa(iw) )
+      |                                 2
+   86 |     else if ( nbr == 8 ) then
+   87 |       call c1f5kb ( ido, l1, na, ch, 2, c, inc2, wa(iw) )
+      |                                 1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/COMPLEX(4)).
+c1fm1b.fppized.f90:91:42:
+   89 |       call c1fgkb ( ido, ip, l1, lid, na, c, c, inc2, ch, ch, 2, wa(iw) )
+      |                                          2
+   90 |     else if ( nbr == 10 ) then
+   91 |       call c1fgkb ( ido, ip, l1, lid, na, ch, ch, 2, c, c, inc2, wa(iw) )
+      |                                          1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/COMPLEX(4)).
+specmake: *** [/home/sq/cpu2017/benchspec/Makefile.defaults:386: c1fm1b.fppized.o] Error 1
+specmake: *** Waiting for unfinished jobs....
+/home/sq/cpu2017/bin/specperl /home/sq/cpu2017/bin/harness/specpp -DSPEC -DNDEBUG -DDM_PARALLEL -DSTUBMPI -w -m literal.pm -I. -I./inc -I./netcdf/include -DDM_PARALLEL -DEM_CORE=1 -DNMM_CORE=0 -DNMM_MAX_DIM=2600 -DCOAMPS_CORE=0 -DDA_CORE=0 -DEXP_CORE=0 -DIWORDSIZE=4 -DDWORDSIZE=8 -DRWORDSIZE=4 -DLWORDSIZE=4 -DNETCDF -DINTIO -DCONFIG_BUF_LEN=32768 -DMAX_DOMAINS_F=21 -DNMM_NEST=0 -DMAX_HISTORY=25 -DSPEC_OPENMP -DSPEC_LP64 wrf_ext_read_field.F90 -o wrf_ext_read_field.fppized.f90
 
-for suite in intrate fprate; do
-  ./run.sh run --scene speccpu \
-    --spec-root /home/sq/cpu2017 \
-    --spec-size ref \
-    --spec-suite "$suite" \
-    --spec-copies 1 \
-    --spec-threads 1 \
-    --spec-iters 3 \
-    --spec-timeout 21600 \
-    --out "/home/sq/bench/spec-${suite}-ref-1c.json"
-done
+module_mp_etaold.fppized.f90:369:26:
+  369 |         DO 98  I=ITS,ITE
+      |                          1
+Warning: Fortran 2018 deleted feature: Shared DO termination label 98 at (1)
+module_mp_etaold.fppized.f90:385:26:
+  385 |         DO 100 I=ITS,ITE
+      |                          1
+Warning: Fortran 2018 deleted feature: Shared DO termination label 100 at (1)
+module_mp_etaold.fppized.f90:531:26:
+  531 |         DO 101 I=ITS,ITE
+      |                          1
+Warning: Fortran 2018 deleted feature: Shared DO termination label 101 at (1)
+module_mp_etaold.fppized.f90:2207:34:
+ 2181 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2207 |         CALL wrf_dm_bcast_bytes ( VENTR1 , size ( VENTR1 ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_etaold.fppized.f90:2208:34:
+ 2181 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2208 |         CALL wrf_dm_bcast_bytes ( VENTR2 , size ( VENTR2 ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_etaold.fppized.f90:2209:34:
+ 2181 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2209 |         CALL wrf_dm_bcast_bytes ( ACCRR , size ( ACCRR ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_etaold.fppized.f90:2210:34:
+ 2181 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2210 |         CALL wrf_dm_bcast_bytes ( MASSR , size ( MASSR ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_etaold.fppized.f90:2211:34:
+ 2181 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2211 |         CALL wrf_dm_bcast_bytes ( VRAIN , size ( VRAIN ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_etaold.fppized.f90:2212:34:
+ 2181 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2212 |         CALL wrf_dm_bcast_bytes ( RRATE , size ( RRATE ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_etaold.fppized.f90:2213:34:
+ 2181 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2213 |         CALL wrf_dm_bcast_bytes ( VENTI1 , size ( VENTI1 ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_etaold.fppized.f90:2214:34:
+ 2181 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2214 |         CALL wrf_dm_bcast_bytes ( VENTI2 , size ( VENTI2 ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_etaold.fppized.f90:2215:34:
+ 2181 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2215 |         CALL wrf_dm_bcast_bytes ( ACCRI , size ( ACCRI ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_etaold.fppized.f90:2216:34:
+ 2181 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2216 |         CALL wrf_dm_bcast_bytes ( MASSI , size ( MASSI ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_etaold.fppized.f90:2217:34:
+ 2181 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2217 |         CALL wrf_dm_bcast_bytes ( VSNOWI , size ( VSNOWI ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_etaold.fppized.f90:2218:34:
+ 2181 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2218 |         CALL wrf_dm_bcast_bytes ( VEL_RF , size ( VEL_RF ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+specmake: *** [/home/sq/cpu2017/benchspec/Makefile.defaults:386: module_mp_etaold.fppized.o] Error 1
+/usr/bin/gcc     -std=c99   -m64 -c -o netcdf/fort-lib.o -DSPEC -DNDEBUG -I. -I./inc -I./netcdf/include -DDM_PARALLEL -DSTUBMPI -DSPEC_AUTO_BYTEORDER=0x12345678 -g -O3 -march=native -fno-unsafe-math-optimizations  -fno-tree-loop-vectorize         -DSPEC_CASE_FLAG  -fopenmp -DSPEC_OPENMP    -DSPEC_LP64  netcdf/fort-lib.c
+
+ 2108 |        DO 100 i=its,ite
+      |                       1
+Warning: Fortran 2018 deleted feature: Shared DO termination label 100 at (1)
+module_cu_gd.fppized.f90:3792:24:
+ 3792 |         DO 100 i=its,itf
+      |                        1
+Warning: Fortran 2018 deleted feature: Shared DO termination label 100 at (1)
+module_cu_gd.fppized.f90:4014:24:
+ 4014 |         DO 100 i=its,itf
+      |                        1
+Warning: Fortran 2018 deleted feature: Shared DO termination label 100 at (1)
+/usr/bin/gfortran           -m64 -c -o module_cu_g3.fppized.o -I. -I./inc -I./netcdf/include -g -O3 -march=native -fno-unsafe-math-optimizations -fno-tree-loop-vectorize -fconvert=big-endian -fopenmp module_cu_g3.fppized.f90
+module_cu_g3.fppized.f90:2466:23:
+ 2466 |        DO 100 i=its,ite
+      |                       1
+Warning: Fortran 2018 deleted feature: Shared DO termination label 100 at (1)
+module_cu_g3.fppized.f90:4066:24:
+ 4066 |         DO 100 i=its,itf
+      |                        1
+Warning: Fortran 2018 deleted feature: Shared DO termination label 100 at (1)
+module_cu_g3.fppized.f90:4287:24:
+ 4287 |         DO 100 i=its,itf
+      |                        1
+Warning: Fortran 2018 deleted feature: Shared DO termination label 100 at (1)
+Error with make.diffwrf_621 'specmake --output-sync -j208 build TARGET=diffwrf_621':
+  ----------------------------------------------------------------------------
+  Please review this file:
+    "/home/sq/cpu2017/benchspec/CPU/621.wrf_s/build/build_base_mytest-m64.0000/make.diffwrf_621.out"
+  ----------------------------------------------------------------------------
+  Command returned exit code 2
+  Error with make!
+*** Error building 621.wrf_s base
+The log for this run is in /home/sq/cpu2017/result/CPU2017.039.log
+
+
+floatratio报错：
+/home/sq/cpu2017/bin/specperl /home/sq/cpu2017/bin/harness/specpp -DSPEC -DNDEBUG -DSTUBMPI -DSPEC_AUTO_SUPPRESS_OPENMP -w -m literal.pm -I. -I./inc -I./netcdf/include -DDM_PARALLEL -DEM_CORE=1 -DNMM_CORE=0 -DNMM_MAX_DIM=2600 -DCOAMPS_CORE=0 -DDA_CORE=0 -DEXP_CORE=0 -DIWORDSIZE=4 -DDWORDSIZE=8 -DRWORDSIZE=4 -DLWORDSIZE=4 -DNETCDF -DINTIO -DCONFIG_BUF_LEN=32768 -DMAX_DOMAINS_F=21 -DNMM_NEST=0 -DMAX_HISTORY=25 -DSPEC_AUTO_SUPPRESS_OPENMP -DSPEC_LP64 module_shcu_camuwshcu.F90 -o module_shcu_camuwshcu.fppized.f90
+/usr/bin/gfortran           -m64 -c -o module_mp_HWRF.fppized.o -I. -I./netcdf/include -I./inc -g -O3 -march=native -fno-unsafe-math-optimizations -fno-tree-loop-vectorize -fconvert=big-endian module_mp_HWRF.fppized.f90
+module_mp_HWRF.fppized.f90:423:26:
+  423 |         DO 98  I=ITS,ITE
+      |                          1
+Warning: Fortran 2018 deleted feature: Shared DO termination label 98 at (1)
+module_mp_HWRF.fppized.f90:439:26:
+  439 |         DO 100 I=ITS,ITE
+      |                          1
+Warning: Fortran 2018 deleted feature: Shared DO termination label 100 at (1)
+module_mp_HWRF.fppized.f90:592:26:
+  592 |         DO 101 I=ITS,ITE
+      |                          1
+Warning: Fortran 2018 deleted feature: Shared DO termination label 101 at (1)
+module_mp_HWRF.fppized.f90:2306:34:
+ 2279 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2306 |         CALL wrf_dm_bcast_bytes ( VENTR1 , size ( VENTR1 ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_HWRF.fppized.f90:2307:34:
+ 2279 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2307 |         CALL wrf_dm_bcast_bytes ( VENTR2 , size ( VENTR2 ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_HWRF.fppized.f90:2308:34:
+ 2279 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2308 |         CALL wrf_dm_bcast_bytes ( ACCRR , size ( ACCRR ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_HWRF.fppized.f90:2309:34:
+ 2279 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2309 |         CALL wrf_dm_bcast_bytes ( MASSR , size ( MASSR ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_HWRF.fppized.f90:2310:34:
+ 2279 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2310 |         CALL wrf_dm_bcast_bytes ( VRAIN , size ( VRAIN ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_HWRF.fppized.f90:2311:34:
+ 2279 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2311 |         CALL wrf_dm_bcast_bytes ( RRATE , size ( RRATE ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_HWRF.fppized.f90:2312:34:
+ 2279 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2312 |         CALL wrf_dm_bcast_bytes ( VENTI1 , size ( VENTI1 ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_HWRF.fppized.f90:2313:34:
+ 2279 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2313 |         CALL wrf_dm_bcast_bytes ( VENTI2 , size ( VENTI2 ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_HWRF.fppized.f90:2314:34:
+ 2279 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2314 |         CALL wrf_dm_bcast_bytes ( ACCRI , size ( ACCRI ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_HWRF.fppized.f90:2315:34:
+ 2279 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2315 |         CALL wrf_dm_bcast_bytes ( MASSI , size ( MASSI ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_HWRF.fppized.f90:2316:34:
+ 2279 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2316 |         CALL wrf_dm_bcast_bytes ( VSNOWI , size ( VSNOWI ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+module_mp_HWRF.fppized.f90:2317:34:
+ 2279 |         CALL wrf_dm_bcast_bytes ( etampnew_unit1 , 4 )
+      |                                  2
+......
+ 2317 |         CALL wrf_dm_bcast_bytes ( VEL_RF , size ( VEL_RF ) * 4 )
+      |                                  1
+Error: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(4)/INTEGER(4)).
+specmake: *** [/home/sq/cpu2017/benchspec/Makefile.defaults:386: module_mp_HWRF.fppized.o] Error 1
+
+Warning: Fortran 2018 deleted feature: Shared DO termination label 100 at (1)
+/usr/bin/gfortran           -m64 -c -o module_cu_nsas.fppized.o -I. -I./netcdf/include -I./inc -g -O3 -march=native -fno-unsafe-math-optimizations -fno-tree-loop-vectorize -fconvert=big-endian module_cu_nsas.fppized.f90
+/usr/bin/gfortran           -m64 -c -o module_cu_gd.fppized.o -I. -I./netcdf/include -I./inc -g -O3 -march=native -fno-unsafe-math-optimizations -fno-tree-loop-vectorize -fconvert=big-endian module_cu_gd.fppized.f90
+module_cu_gd.fppized.f90:2108:23:
+ 2108 |        DO 100 i=its,ite
+      |                       1
+Warning: Fortran 2018 deleted feature: Shared DO termination label 100 at (1)
+module_cu_gd.fppized.f90:3792:24:
+ 3792 |         DO 100 i=its,itf
+      |                        1
+Warning: Fortran 2018 deleted feature: Shared DO termination label 100 at (1)
+module_cu_gd.fppized.f90:4014:24:
+ 4014 |         DO 100 i=its,itf
+      |                        1
+Warning: Fortran 2018 deleted feature: Shared DO termination label 100 at (1)
+/usr/bin/gfortran           -m64 -c -o module_cu_g3.fppized.o -I. -I./netcdf/include -I./inc -g -O3 -march=native -fno-unsafe-math-optimizations -fno-tree-loop-vectorize -fconvert=big-endian module_cu_g3.fppized.f90
+module_cu_g3.fppized.f90:2466:23:
+ 2466 |        DO 100 i=its,ite
+      |                       1
+Warning: Fortran 2018 deleted feature: Shared DO termination label 100 at (1)
+module_cu_g3.fppized.f90:4066:24:
+ 4066 |         DO 100 i=its,itf
+      |                        1
+Warning: Fortran 2018 deleted feature: Shared DO termination label 100 at (1)
+module_cu_g3.fppized.f90:4287:24:
+ 4287 |         DO 100 i=its,itf
+      |                        1
+Warning: Fortran 2018 deleted feature: Shared DO termination label 100 at (1)
+Error with make.diffwrf_521 'specmake --output-sync -j208 build TARGET=diffwrf_521':
+  ----------------------------------------------------------------------------
+  Please review this file:
+    "/home/sq/cpu2017/benchspec/CPU/521.wrf_r/build/build_base_mytest-m64.0000/make.diffwrf_521.out"
+  ----------------------------------------------------------------------------
+  Command returned exit code 2
+  Error with make!
+*** Error building 521.wrf_r base
